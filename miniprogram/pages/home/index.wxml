@@ -18,5 +18,5 @@
  <block wx:else><view>{{answer}}</view><button bindtap="next">下一题</button></block>
  <view class="line">已答 {{learned.length}} / 30　·　答满三题免费领手册</view></block>
  <image wx:elif="{{open==='gift'}}" src="/gift.png" mode="widthFix" style="width:100%" show-menu-by-longpress="{{true}}"/>
- <block wx:else><view class="heading">想问黑勇什么？</view><textarea placeholder="草稿仅存本机" value="{{memo}}" maxlength="140" bindinput="write"/><button bindtap="copy">复制问题</button><view class="heading">我的心选</view><text wx:if="{{!saved.length}}">点视频下方的收藏试试</text><view wx:for="{{saved}}" wx:key="*this">{{item}}</view></block>
+ <block wx:else><view class="heading">想问黑勇什么？</view><textarea placeholder="草稿仅存本机" value="{{memo}}" maxlength="140" bindinput="write"/><button bindtap="copy">复制问题</button><view class="heading">我的心选</view><view selectable="true">反馈 · contact@heiyongstyle.com</view><text wx:if="{{!saved.length}}">点视频下方的收藏试试</text><view wx:for="{{saved}}" wx:key="*this">{{item}}</view></block>
 </view>
