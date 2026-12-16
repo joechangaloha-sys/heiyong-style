@@ -1107,6 +1107,27 @@ dialog.sheet .storyDetail.styleNote{padding:0;margin-bottom:14px}.storyDetail{di
  #main .tryStage .styling .primary{margin-top:3px}
  #main .studioEdit .briefs{margin-bottom:6px}
 }
+.modelControls{display:flex;align-items:center;gap:2px}
+.modelControls button{min-height:42px;min-width:54px;position:relative;text-align:center;color:var(--deep);font:500 15px system-ui;border-radius:24px}
+.modelControls button[aria-pressed=true]{background:var(--brand);color:var(--paper)}
+.stageArt.pair .fashionFigure{width:54%;left:45%;top:2%;height:97%}
+.stageArt.pair .manFigure{left:1%;height:99%;top:0}
+.stageArt .manFigure .tiltHead{animation-delay:-2.2s}
+#main .fittingHead .modelControls button{padding:0 14px}
+@media(max-width:820px){
+ .stageArt.pair .fashionFigure{width:60%;left:42%;top:3%;height:97%}
+ .stageArt.pair .manFigure{left:-2%;top:0}
+}
+@media(max-width:560px){
+ .fittingHead{gap:4px}
+ .fittingHead h2 i{display:none}
+ #main .fittingHead .modelControls button{font-size:13px;padding:0 5px;min-width:43px;min-height:38px}
+ #main .fittingHead .pill{font-size:12px}
+ #main .fittingHead h2{font-size:20px}
+ .stageArt.pair .fashionFigure{width:69%;left:38%;height:100%;top:6%}
+ .stageArt.pair .manFigure{width:65%;left:-5%;top:-6%}
+ .stageArt.man .fashionFigure{width:113%;left:-6.5%}
+}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="gifts()">赢礼物</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -1383,7 +1404,7 @@ function clue(i,b){
 }
 const briefs=[
  ['开幕酒会','选一件有结构的外套，用一抹红打破整身深色。',[0,9],[6],'把方巾折窄，领口露一点红就够了。'],
- ['周末看展','选一件舒服的针织内搭，加一条有垂感的半裙。',[1,2,5],[11],'上衣下摆只塞前面一小段，给裙子留出空间。'],
+ ['周末看展','选一件轻松的内搭，配直筒裤或有垂感的半裙。',[1,2,5],[3,11],'上衣下摆只塞前面一小段，腰线会更清楚。'],
  ['冬日漫步','用长大衣挡风，再加一件能护住颈部的暖配饰。',[7],[10],'让浅色围巾靠近脸，深色大衣会显得轻一些。']];
 let bi=0,kit=[],category=0,verdict=false;
 const sections=['外套','内搭','下装','配饰'],bins=[[0,7,9],[1,2,4,5],[3,11],[6,8,10]];
@@ -1440,7 +1461,7 @@ function croquis(){
  path('M146 81Q152 80 155 81L162 80Q155 91 146 81Z','#ae261d')+line('M148 82L159 82','#fff0d1',1.5)+
  dot(121,73,3,gold)+path('M121 75Q110 88 121 90Q132 88 121 75Z','none',gold,2.6)
  const acc=(a==null||a===8)&&t!==4?line('M123 121Q148 172 176 118',gold,1.4)+dot(149,146,3.5,gold):''
- return '<svg class="fashionFigure" viewBox="0 0 300 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="模特试穿 · '+(kit.filter(Number.isInteger).map(i=>items[i][0]).join('、')||'基础造型')+'"><defs>'+
+ return '<svg class="fashionFigure" viewBox="0 0 300 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="女模试穿 · '+(kit.filter(Number.isInteger).map(i=>items[i][0]).join('、')||'基础造型')+'"><defs>'+
  grad('hySkin',['#bd6e4c','#f4b585','#ffd2a4','#e89a71'])+grad('hyPants',[p===3?'#211e20':'#99623c',pants,p===3?'#413a3b':'#efbd85',pants,p===3?'#201a1c':'#935832'])+
  grad('hySkirt',['#643821','#986342','#af7651','#875439','#603923'])+grad('hyCoat',[trim,cloth,j===9?'#393b51':coat?'#473f39':'#67605e',cloth,trim])+grad('hySilk',['#8e1218','#e44335','#98151a'])+grad('hyWool',['#bb9166','#ffebc6','#e7c799'])+
  '<pattern id="hyRibs" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0V5" stroke="#ae7a4950" stroke-width="1"/></pattern></defs><ellipse cx="160" cy="641" rx="111" ry="11" fill="#482a1d2e"/>'+
@@ -1458,11 +1479,11 @@ function fittingRoom(){
 function dress(p){
  const target=category
  put(p)
- const model=main.querySelector('.fashionFigure')
+ const model=main.querySelector('.stageArt')
  if(!model)return
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&model.animate){
   model.querySelectorAll('.slot'+target).forEach(layer=>layer.animate([{opacity:.2,transform:'translate(20px,-10px)'},{opacity:1,transform:'translate(0,0)'}],{duration:360,easing:'cubic-bezier(.2,.8,.25,1)'}))
-  model.querySelector('.tiltHead').animate([{transform:'rotate(0)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:650,easing:'ease-in-out'})
+  model.querySelectorAll('.tiltHead').forEach(h=>h.animate([{transform:'rotate(0)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:650,easing:'ease-in-out'}))
  }
  const next=main.querySelector(kit.filter(Number.isInteger).length===4?'.styling .primary':'.styling .choices button')
  next?.focus({preventScroll:true})
@@ -1474,15 +1495,71 @@ function dropItem(e){
  const p=Number(data.slice(3))
  if(bins[category].includes(p)&&!verdict)dress(p)
 }
+function menswear(){
+ const [j,t,p,a]=kit,outer=j!=null,long=j===7,short=t==null||t===1||t===2
+ const P=(d,fill,stroke='none',w=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+ const L=(d,c,w=1)=>P(d,'none',c,w)
+ const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const grad=(id,...colors)=>'<linearGradient id="hm'+id+'">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+ const g=(k,s)=>'<g class="'+k+'">'+s+'</g>'
+ const slot=(k,s)=>g('fitted slot'+k,s)
+ const skin='url(#hmSkin)',dark='#39211c',gold='#eac782',shade='#38130935',silk='url(#hmSilk)',navy=j===9
+ const cloth=navy?'#2c2a3f':long?'#42382c':'#504844',seam=navy?'#1b1928':long?'#29221a':'#38312d'
+ const knit=t===1?'#282531':t===4?'#fffdf1':t===2?'#fffaf1':t===5?'#e6d1b2':'#f8e0b1'
+ const shoe=a===8?'#201c1c':'#6c4125'
+ const defs=grad('Skin','#ae5935','#e09762','#f8bd8e','#d58352')+grad('Suit',seam,cloth,navy?'#444255':long?'#564b40':'#6b625a',cloth,seam)+grad('Slacks',...(p===3?['#242121','#443e3d','#242021','#494340','#211f21']:['#9e6136','#d3a168','#91522a','#deb379','#a76339']))+grad('Silk','#7c0c15','#c42c23','#932021')+grad('Skirt','#522b1f','#a06a43','#77462c')+grad('Wool','#d0aa83','#ffeec5','#d4aa73')
+ const face=P('M112 43Q115 18 143 18Q190 10 184 58L179 80 161 101 143 100 119 84Z',skin)+
+ P('M125 80L121 120 160 149 178 109 172 76Z',skin)+P('M122 84L150 110 174 100 173 79Z','#a15432')+
+ P('M115 75Q95 53 108 31L104 23 119 26Q139 5 167 12Q191 12 191 33L181 47 173 32Q150 46 124 37L122 66Z',dark)+
+ P('M106 47L123 44 122 72 112 64Z','#786257')+P('M110 56Q99 50 106 69Q109 78 117 74Z',skin)+
+ L('M110 42Q126 24 149 21M119 36Q143 36 168 21M143 36Q167 31 180 22M110 49L117 61','#bd9070',1.7)+
+ P('M122 74L139 88 150 84 169 85 181 72 178 87 164 103 145 102 124 86Z','#593125')+
+ P('M143 88L154 86 171 87Q160 99 143 88Z','#b76044')+L('M146 88L166 88','#fff3da',2.3)+
+ L('M158 60L164 76 155 77','#aa6044',1.8)+L('M127 50L148 49M165 48L182 47',dark,3.3)+
+ P('M122 54Q137 50 155 55L159 55 187 51 186 65Q174 78 161 64L158 58H154Q146 79 125 67Z','#3c291e','#c38f5a',1.7)+
+ L('M106 52L124 55M127 57L143 55M166 56L177 54',gold,2)
+ const neck=P('M119 107Q145 135 176 106L213 128 208 174 204 267 94 268 85 132Z',knit)+P('M96 153L121 244 132 261 91 250Z M196 164L182 236 156 224 177 248 207 263Z',shade)+
+ (t===4?P('M119 101L154 137 176 101 190 116 180 154 152 136 120 156 106 117Z','#fff8e9','#d4b496',1.5)+L('M153 137L153 270','#cdb897',2)+[162,185,208,231,254].map(y=>dot(154,y,2,'#9b7352')).join(''):t===5?P('M117 102L144 111 176 104 182 129Q149 140 114 127Z','#dfc398')+Array.from({length:13},(_,k)=>L('M'+(104+8*k)+' 142v111','#79401718',1.2)).join(''):L('M115 111Q143 160 180 109',t===1?'#15121a':'#c4a56f',4))
+ const legs=P('M91 287L211 285 198 610H171L148 351 113 610H82Z',skin)
+ const slacks=P('M94 262L202 262Q219 318 211 393L226 607Q192 620 161 612L159 447 147 354 111 616Q82 625 51 611L78 439 84 305Z','url(#hmSlacks)')+
+ L('M117 286L108 416 82 612M182 281L186 451 197 607','#f9dcb349',2)+P('M144 293L123 340 100 563 146 367 161 509 160 334Z',shade)+L('M90 306L105 273M191 274L210 309M143 276V319L154 312',shade,2)
+ const skirt=P('M92 260H205L226 529Q134 552 69 524Z','url(#hmSkirt)')+L('M104 276L87 525M173 291L186 536','#fedaa744',2)
+ const belt=P('M90 258L205 258 208 274Q140 281 88 272Z','#492b1f')+P('M135 261H157V273H135Z','none',gold,2)
+ const shoes=P('M77 601L110 604 108 640 61 643Q30 650 28 637L61 619Z M170 600L205 596 216 615 242 631Q251 642 231 643L171 637Z',shoe)+
+ L('M28 638Q58 647 108 637M171 635L230 641Q244 642 245 634','#241811',4)+
+ L('M54 621L87 625M201 624L226 620',a===8?gold:'#b98a57',3)
+ const hands=P('M35 307L60 310 65 350 58 369 43 368 29 348Z M240 307L262 300 271 331 259 358 241 354 237 339Z',skin)+L('M41 341L52 363M50 337L56 356M260 337L253 351',shade,2)
+ const arms=P('M86 125L54 142 42 242 30 321 65 327 96 187Z M214 122L238 141 249 213 268 307 237 317 211 206Z',outer?'url(#hmSuit)':short?skin:knit)+
+ (!outer&&short?P('M97 118Q46 125 44 157L37 202 84 211 101 166Z M201 121Q244 120 247 162L254 196 210 202 195 149Z',knit):L('M35 313L65 318M239 309L265 301',gold,1.2))+
+ L('M63 217L78 234 49 225M226 229L242 208',shade,2)
+ const hem=long?480:336
+ const jacket=P('M117 107L66 125 87 207 73 '+hem+' 128 '+(hem+3)+' 148 248Z M179 107L232 124 210 213 228 '+hem+' 171 '+(hem+2)+' 151 252Z','url(#hmSuit)')+
+ P('M116 104L78 138 100 144 86 154 151 248Z M180 104L217 135 194 144 207 151 149 250Z',cloth,'#fff5dc48',1.5)+
+ P('M81 271L123 275 120 286 80 281Z M175 276L216 270 218 280 177 286Z M177 173L208 168 207 174 178 179Z',seam)+
+ [249,288,...(long?[327,366]:[])].map(y=>dot(161+(y-250)*.12,y,4,navy?gold:'#1c1716')+(long?dot(133-(y-250)*.11,y,4,'#1c1716'):'')).join('')
+ const scarf=a===6?P('M114 111Q142 143 179 105L183 122 151 149 116 126Z M145 135L166 132 159 149 172 196 148 178 137 156Z',silk)+L('M121 120L152 140 177 117',gold,1.5):a===10?P('M105 108Q149 129 191 103L198 140 202 342 162 345 154 156 135 153 119 252 87 242 104 148 92 129Z','url(#hmWool)')+L('M102 120Q135 151 192 119M119 146L168 155 186 337','#be905c',3)+Array.from({length:9},(_,i)=>L('M'+(164+i*4)+' 343l1 12','#cba470',3)).join(''):''
+ return '<svg class="fashionFigure manFigure" viewBox="0 0 300 680" role="img" aria-label="男模试穿 · '+(kit.filter(Number.isInteger).map(i=>items[i][0]).join('、')||'基础造型')+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs><ellipse cx="143" cy="640" rx="129" ry="11" fill="#4e271c30"/>'+
+ (p===11?legs:'')+slot(3,shoes)+slot(2,p===11?skirt:slacks)+g('tiltHead',face)+slot(1,neck)+belt+hands+slot(outer?0:1,arms)+slot(0,outer?jacket:'')+slot(3,scarf)+'</svg>'
+}
+let modelView='pair'
+try{const savedModel=localStorage.getItem('hy-figure');if(['pair','man','woman'].includes(savedModel))modelView=savedModel}catch{}
+function pickModel(kind){
+ modelView=kind
+ try{localStorage.setItem('hy-figure',kind)}catch{}
+ wardrobe()
+}
+function modelControls(){
+ return '<div class="modelControls" role="group" aria-label="切换试穿模特">'+[['pair','双人'],['man','男模'],['woman','女模']].map(([mode,label])=>'<button aria-pressed="'+(mode===modelView)+'" onclick="pickModel(&quot;'+mode+'&quot;)">'+label+'</button>').join('')+'</div>'
+}
 function wardrobe(){
  let b=briefs[bi],u=user(),total=kit.filter(Number.isInteger).length,met=b.slice(2,4).map(ids=>kit.some(p=>ids.includes(p))),score=met.filter(Boolean).length;
 
  const tabs=bins.map((_,k)=>'<button aria-pressed="'+(k===category&&!verdict)+'" onclick="category='+k+';verdict=false;wardrobe()">'+sections[k]+(kit[k]!=null?'<i>✓</i>':'')+'</button>').join('')
  show(`<div id=closet class="studioEdit scene${bi}">
- <div class="fittingHead"><h2>造型室 <i>Atelier</i></h2><button class=pill onclick="savedOnly()">我的心选　${u.saved.length}</button></div>
+ <div class="fittingHead"><h2>造型室 <i>Atelier</i></h2>${modelControls()}<button class=pill onclick="savedOnly()">我的心选　${u.saved.length}</button></div>
  <div class=briefs>${briefs.map((r,j)=>'<button class="'+(bi===j?'sel':'')+'" aria-pressed="'+(bi===j)+'" onclick="changeBrief('+j+')">'+r[0]+'</button>').join('')}</div>
  <div class=tryStage>
- <div class=stageArt ondragover="event.preventDefault()" ondrop="dropItem(event)">${fittingRoom()}${croquis()}<span>H<i>Y</i></span></div>
+ <div class="stageArt ${modelView}" ondragover="event.preventDefault()" ondrop="dropItem(event)">${fittingRoom()}${modelView!=="woman"?menswear():""}${modelView!=="man"?croquis():""}<span>H<i>Y</i></span></div>
  <div class=styling>
  <div class=sceneCaption><i>Look 0${bi+1}</i><h2>${b[0]}</h2><p>${b[1]}</p></div>
  <div class=slots>${tabs}</div>
