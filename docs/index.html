@@ -272,8 +272,279 @@ header .wordmark:after{margin-left:4px}
  .r0 .copyLive .scrollNext{margin-right:0}
  #closet .grid{gap:0}
 }
-</style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="gifts()">赢礼物</button></nav><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
+
+/* The fitting room */
+main:has(.gamesHub,.game,.match,.hunt,.gift,.board,.end,.result){--wine:#a22241;--r:var(--wine);--silk:#ffebd1;--lilac:#e3d8ef;--leaf:#255849}
+main:has(.gamesHub){background:radial-gradient(ellipse 60% 39% at 73% 13%,#fde2cd,transparent),radial-gradient(ellipse 54% 30% at 4% 19%,#fae4ed88,transparent);padding-top:1px}
+main>.gamesHub{display:grid;width:min(84%,1190px);grid-template-columns:49% 51%;align-items:center;gap:0;margin:2.5vw auto 4vw}
+.gamesHub .leadGame{padding:0 0 0 4%;background:none;overflow:visible;color:var(--ink);z-index:1}
+.gamesHub .leadGame:before{display:none}
+.gamesHub .eyebrow,.sideGames i{color:var(--wine);font:600 clamp(11px,1vw,14px) system-ui;letter-spacing:.17em}
+.leadGame h1{font-size:clamp(46px,6.3vw,94px);letter-spacing:-.05em;line-height:1.17;margin:2.1vw 0 2.5vw}
+.leadGame h1 span{position:relative;color:var(--wine);display:inline-block;transform:rotate(-4deg);margin-left:6%}
+.leadGame h1 svg{position:absolute;width:90%;left:0;bottom:-12%;color:#df8b32}
+.leadGame p{font-size:clamp(13px,1.25vw,18px)}
+.leadGame .play,.leadGame .play:hover{background:var(--wine);color:#fff6e6;min-width:0;padding:16px 29px;box-shadow:0 7px 16px #a423401a}
+.leadGame .day{color:var(--ink);border-color:#bd9980}
+.runway{position:relative;aspect-ratio:1.18}
+.runway img,.runway svg,.runway i,.runway b{position:absolute}
+.runway img{box-shadow:0 12px 24px #6126471f}
+.runway .plum{border-radius:50% 50% 46% 54%/55% 45% 55% 45%;width:61%;height:98%;top:0;right:6%;transform:rotate(11deg)}
+.runway .gold{border-radius:50%;width:43%;height:66%;bottom:0;left:2%;transform:rotate(-16deg);border:5px solid #fff5e6}
+.runway:before{content:'';position:absolute;inset:17% -2% 9% 2%;border:1px solid #a37561;border-radius:50%;transform:rotate(-34deg)}
+.runway i{left:17%;top:5%;color:var(--wine);font:normal clamp(34px,5.8vw,80px) Georgia}
+.runway b{color:var(--leaf);right:4%;bottom:0;font:normal clamp(27px,3.8vw,56px) Georgia}
+.runway svg{width:24%;right:-1%;top:0;transform:rotate(12deg);animation:tiltStamp 7s ease-in-out infinite}
+@keyframes tiltStamp{50%{transform:rotate(-12deg)}}
+main>.sideGames{width:min(84%,1190px);display:flex;gap:7%;margin:0 auto 5vw}
+.sideGames button{display:flex;align-items:center;flex:1;gap:5%;padding:1.4vw 0;text-align:left;background:none;color:var(--ink);font-size:14px;border-block:1px solid #d5bcaf;overflow:visible}
+.sideGames img{width:25%;aspect-ratio:1;border-radius:50%;transform:rotate(-7deg);transition:transform .45s}
+.sideGames .winterEdit img{transform:rotate(7deg);border-radius:48% 48% 10% 10%}
+.sideGames i{display:block;font-family:Georgia;font-style:italic}
+.sideGames strong{display:block;font:500 clamp(21px,2vw,32px)/1.3 var(--serif);letter-spacing:0;margin:5px 0;text-shadow:none}
+.sideGames b,.gallery .art b{margin-left:auto;border-radius:50%;font:24px/1 Georgia;background:#ffdb99;color:var(--ink);width:46px;height:46px;display:grid;place-items:center;flex:none}
+.sideGames .winterEdit b{background:var(--lilac)}
+.sideGames button:hover img{transform:rotate(0) scale(1.06)}
+main:has(.gamesHub)>.section,main:has(.gamesHub)>.gallery{width:min(84%,1190px)}
+main:has(.gamesHub) .section em,.closetHead em{color:var(--wine)}
+.gallery{gap:3%;align-items:start}
+.gallery button:nth-child(even){margin-top:14%}
+.gallery .art{border-radius:50% 50% 4% 4% / 35% 35% 4% 4%;aspect-ratio:.78}
+.gallery button:nth-child(even) .art{border-radius:50%}
+.gallery .art .catpic{inset:0;width:100%;height:100%;background-size:400% auto;background-position-y:30%}
+.gallery .art b{inset:auto 14% 9% auto;font-size:20px;background:var(--milk);color:var(--wine)}
+.gallery .meta{color:var(--wine)}
+.gallery h3{font-weight:500}
+main:has(.gamesHub)>details{margin-top:54px}
+main:has(.game,.match,.hunt,.board,.gift,.result,.end) :is(.primary,.outline),.pickLive,.prod .itemphoto,.profile .primary,.profile .outline{border-radius:60px}
+.hud>button{width:44px;height:44px;background:#f9e4d6;border-radius:50%;text-align:center;line-height:1}
+.meter b{border-radius:10px;height:5px}
+.questionPic,.poster{border-radius:50% 50% 5% 5%/40% 40% 5% 5%}
+.questionPic div:not(.catpic){border-radius:0 30px 30px 0;bottom:8%;padding:8px 18px;color:var(--wine)}
+.questionPic .catpic{inset:0;background-size:400% auto}
+.opt,.opt:last-child{border:0;border-radius:50px;gap:16px;padding:7px 12px 7px 4px}
+.opt .letter{border:1px solid #dba7a1;border-radius:50%;height:44px;width:44px;display:grid;place-items:center;flex:none}
+.opt:hover .letter,.opt.chosen .letter{color:#ffe6ae}
+.opt .arrow:empty:after{content:'↗';color:var(--wine)}
+.opt:is(:hover,.chosen) .arrow:after{color:#ffedce}
+.looks img,.options img{border-radius:50% 50% 10px 10px/40% 40% 10px 10px}
+.looks .opt{border-radius:50% 50% 20px 20px/35% 35% 20px 20px}
+.match .macro{border-radius:50%;width:95%;height:auto;aspect-ratio:1;transform:rotate(-4deg);outline:1px solid #b58b70;outline-offset:7px;margin:auto}
+.match .macro.open{transform:none}
+.options button{border-radius:50% 50% 10px 10px/40% 40% 10px 10px;transition:transform .3s}
+.options button:nth-child(1){transform:rotate(-5deg) translateY(5%)}
+.options button:nth-child(3){transform:rotate(5deg) translateY(5%)}
+.options b{left:50%;bottom:5%;transform:translateX(-50%);background:var(--milk);color:var(--ink);border-radius:50%;font-size:17px;width:32px;line-height:32px;text-align:center;text-shadow:none}
+.options{gap:6%;margin:24px 0 34px}
+.giftCover{border-radius:55% 55% 7% 7%/44% 44% 6% 6%;transform:rotate(-3deg)}
+.gift .sample,.assessment,.prod{background:none;border:0;border-top:1px solid var(--hair);padding:16px 0}
+.sample b,.styling h2,.hunt h1,.quizBody h1,.match h1{font-weight:500}
+.sample b,.styling .meta,.hunt .hud,.quizBody .meta,.match .meta{color:var(--wine)}
+.seals i{transform:rotate(-9deg);color:var(--wine)}
+.seals i:nth-child(2){transform:rotate(9deg)}
+.rack{gap:3%;width:46%}
+.rack button,.choices button{background:none;outline:0}
+.rack button{border-radius:50%;border:1px dashed #c8a699;aspect-ratio:1;align-content:center}
+.rack button.active{outline:0;border:1px solid #ac2347;background:#fbe3d6}
+.rack button strong{font:italic 34px Georgia;color:#b03451}
+.rack button span{top:auto;left:auto;position:relative;font-size:14px}
+.rack button .itemphoto{width:68%;margin:auto}
+.choices button .itemphoto,.rack button .itemphoto{border-radius:50%;mix-blend-mode:multiply;transition:transform .3s}
+.choices button.selected,.choices button:hover{outline:0;color:var(--wine)}
+.choices button.selected .itemphoto,.choices button:focus-visible .itemphoto{box-shadow:0 0 0 2px var(--wine)}
+.choices button:hover .itemphoto{transform:translateY(-6px) rotate(4deg)}
+.choices button span{display:block;padding-top:6px}
+.choices button.selected span:before{content:'✓ '}
+.briefs{border:0}
+.briefs .sel{border-bottom:0;color:var(--wine);position:relative}
+.briefs .sel:after{content:'';position:absolute;left:-7%;right:-7%;top:85%;height:4px;border-radius:50%;background:#dd8c40;transform:rotate(-4deg)}
+.hunt .choices button:nth-child(2){transform:translateY(-10px)}
+.hunt .choices{margin:34px auto 16px}
+.result video{border-radius:34px}
+@media(max-width:760px){
+ main>.gamesHub{width:92%;grid-template-columns:53% 47%;margin:28px auto 26px}
+ .gamesHub .leadGame{padding:0}
+ .leadGame h1{font-size:8.6vw;margin:12px 0 18px}
+ .gamesHub .eyebrow{letter-spacing:.07em;font-size:clamp(10px,2.5vw,14px)}
+ .leadGame .play{font-size:clamp(13px,3.4vw,18px);padding:12px 15px;margin-top:15px;min-height:44px;letter-spacing:0}
+ .leadGame p{font-size:clamp(10px,2.6vw,15px)}
+ .leadGame .day{font-size:clamp(12px,3.1vw,16px);margin:0 0 0 9px;padding:0;min-height:44px;border:0}
+ .runway{aspect-ratio:.85}
+ .runway .plum{width:74%;right:3%;height:92%}
+ .runway .gold{left:-2%;width:53%;height:56%;border:3px solid var(--milk)}
+ .runway i{left:8%;top:-2%}
+ .runway svg{width:36%;right:-5%;top:-5%}
+ main>.sideGames{width:90%;display:block}
+ .sideGames button{width:100%;padding:13px 0;flex-direction:row;justify-content:flex-start;gap:5%;font-size:12px}
+ .sideGames button+button{border-top:0}
+ .sideGames img{width:22%;max-width:94px}
+ .sideGames i{font-size:10px;letter-spacing:.12em}
+ .sideGames strong{font-size:21px;margin:2px 0}
+ .sideGames b{width:38px;height:38px;font-size:20px}
+ main:has(.gamesHub)>.section,main:has(.gamesHub)>.gallery{width:90%}
+ .gallery{gap:20px 6%}
+ .gallery .art b{width:30px;height:30px;font-size:16px}
+ .questionPic{width:92%;align-self:center;border-radius:50% / 38%;height:clamp(120px,21dvh,200px)}
+ .questionPic div:not(.catpic){bottom:10%;left:6%;border-radius:40px;padding:5px 12px}
+ .opt .letter{height:35px;width:35px;font-size:18px}
+ .opt{padding:4px 10px 4px 0;min-height:45px}
+ .match .macro{width:min(68%,29dvh);margin:8px auto 10px}
+ .match h1{font-size:clamp(21px,5.9vw,29px)}
+ .options{width:96%;margin:14px auto 24px}
+ .options img{height:clamp(105px,17dvh,185px)}
+ .board .rack{width:min(78%,36dvh);margin:0 auto 10px}
+ .rack button span{font-size:12px}
+ .rack button .itemphoto{width:62%}
+ .rack button strong{font-size:23px}
+ .giftCover{width:92%;margin:6px auto 15px;border-radius:50% 50% 8% 8% / 44% 44% 9% 9%;padding:7%}
+ .giftCover h1{font-size:29px}
+ .choices button{font-size:12px}
+ .hunt .choices{margin:22px 0 14px}
+}
+.atelier button.lens:not(.micBtn),.copyLive .atelier button.lens:not(.micBtn){background:transparent;color:#9e1f3e;flex:none}
+.atelier:has(.lens) input{padding-left:1px}
+.photoLaunch,.photoActions,.photoActions label,.pieceRow,.colorLine,.occasion{display:flex;align-items:center}
+.photoLaunch{padding:10px 0;gap:10px;color:#9e1f3e;margin-bottom:12px}
+.photoLaunch span{margin-left:10px}
+.photoActions{gap:10px;flex-wrap:wrap}
+.photoActions label{position:relative;background:#17365a;color:#fff6eb;padding:9px 15px;min-height:44px;gap:6px;border-radius:40px;font-size:14px;cursor:pointer;overflow:hidden}
+.photoActions label:focus-within{outline:2px solid #be2840}
+.photoActions input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.photoActions button{color:#a32943;min-height:44px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin-top:18px}
+.pieceRow{gap:12px;border-top:1px solid var(--hair);padding-top:12px}
+.pieceRow img{width:82px;height:98px;object-fit:contain;border-radius:15px}
+.pieceRow>div{flex:1}
+.photoDesk select{font:16px system-ui;color:var(--ink);background:transparent;border:none;min-height:44px;width:100%}
+.pieceRow button{font:22px system-ui;width:44px;height:44px;text-align:center}
+.colorDot{flex:none;width:15px;height:15px;border-radius:50%;border:1px solid #0002;margin-right:4px}
+.photoDesk .primary{margin:14px 0}
+.photoDesk .notice{color:#9f2845;font-size:14px}
+.occasion{justify-content:space-between;border-block:1px solid var(--hair)}
+.occasion select{width:98px}
+.outfit{margin-top:22px}
+.flatlay{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.flatlay figure{flex:1 0 76px;margin:0;text-align:center;font-size:13px}
+.flatlay img{width:100%;height:clamp(112px,20vh,210px);border-radius:20px;object-fit:contain;margin:0 auto 6px}
+.photoDesk .sourceLook{display:flex}
+@media(max-width:365px){.atelier input::placeholder{font-size:11px}.atelier:has(.lens) input{padding:0}.photoActions{gap:6px}.photoActions label{padding:8px 10px}}
+.gamesHub .runway{height:auto;width:96%;min-width:0;justify-self:center;overflow:visible}
+.sideGames .detailGame{flex-direction:row;justify-content:flex-start}
+.sideGames .detailGame img{margin:0}
+.sideGames button span{min-width:0}
+.pieceRow img{cursor:crosshair;touch-action:manipulation}
+.photoDesk .sampleHelp{font-size:13px;color:#7f3243;margin:14px 0 4px}
+@media(max-width:760px){
+ .gamesHub .runway svg{right:0;top:-2%}
+ .gamesHub .runway{width:94%}
+ .gamesHub .runway .plum{right:6%}
+ .gamesHub .runway:before{inset:15% 2% 11% 3%}
+ .gamesHub .runway .gold{left:-4%}
+ .questionPic .catpic{background-position-y:14%}
+ .board .rack{width:min(76%,32dvh)}
+ .board{gap:10px}
+ .game .quizBody h1{text-wrap:pretty}
+}
+@media(max-width:360px){.leadGame .play{padding-inline:10px}.leadGame .day{margin-left:5px}.leadGame p{letter-spacing:-.025em}.closetHead .pill{font-size:12px;padding:8px 10px}}
+
+/* Two seasonal colour stories */
+html[data-mood=pop] {
+ --paper:#fffaf0;--deep:#182e77;--brand:#007947;--berry:#bf1856;--punch:#f83c36;--night:#1439ac;--strong:#214bbb;--sun:#ffdb40;--rose:#ffb7d3;--aqua:#ace4ce;--cream:#fff7db;--tint:#fce2e8;--soft:#d7ebfe;--citrus:#ff9f38;--keyline:#d4cabb;--blend:#fff2d5
+}
+html[data-mood=cashmere] {
+ --paper:#f8f2e9;--deep:#493128;--brand:#7b3227;--berry:#933d2d;--punch:#cb683e;--night:#51362b;--strong:#805039;--sun:#ebc289;--rose:#e3bfad;--aqua:#bdcccf;--cream:#fff3da;--tint:#ead9c6;--soft:#d6e4e5;--citrus:#ca9165;--keyline:#d4bdac;--blend:#f1ddc5
+}
+html[data-mood] body,html[data-mood] main{--ink:var(--deep);--r:var(--berry);--wine:var(--berry);--milk:var(--paper);--hair:var(--keyline);--leaf:var(--brand)}
+html body:not(.watch),html body header,html .watch header,html dialog.sheet{background:var(--paper);color:var(--deep)}
+header .wordmark{color:var(--brand)}
+header nav button:hover,header nav .on,#player .star,.closetHead em,.styling .meta,.hunt h1,.match h1,.section h2 em{color:var(--berry)}
+.headTools,.headTools .paletteSwitch{display:flex;align-items:center;gap:clamp(9px,1.4vw,25px);justify-self:end}
+header .headTools{grid-column:3}
+.headTools .paletteSwitch{min-height:44px;min-width:44px;justify-content:center;gap:8px;font:500 13px system-ui;letter-spacing:0}
+.paletteSwitch i{width:26px;height:26px;display:block;border-radius:50%;background:conic-gradient(from -45deg,var(--sun) 0 25%,var(--brand) 25% 50%,var(--punch) 50% 75%,var(--strong) 75%);outline:1px solid #fff9;outline-offset:1px;transition:transform .35s}
+.paletteSwitch:hover i{transform:rotate(80deg)}
+.paletteStatus{position:fixed;z-index:40;top:82px;left:50%;transform:translateX(-50%);border-radius:100px;background:var(--brand);color:#fff9e9;padding:10px 22px;box-shadow:0 6px 25px #172b4219;white-space:nowrap;font-size:14px;pointer-events:none}
+.liveHead .points{background:var(--night);color:var(--cream)}
+.watch #main,.watch .reel:not(.r0),.watch #dock,#dock{background:var(--night)}
+#dock button{color:#fff8e8}
+#dock .current,.r0 .labelLive,#dock button:nth-child(3) svg{color:var(--sun)}
+#dock .current svg{transform:translateY(-2px)}
+.watch .r0 .shade{background:linear-gradient(180deg,#1219396b,transparent 21%,transparent 48%,color-mix(in srgb,var(--night) 32%,transparent) 58%,var(--night) 87%)}
+.watch .r0 .copyLive .atelier,.sheet .atelier{background:var(--cream)}
+html .atelier button:not(.micBtn,.lens){background:var(--berry)}
+html .atelier button.lens:not(.micBtn),html .atelier .micBtn,html .copyLive .atelier .micBtn,.photoLaunch{color:var(--brand)}
+html .atelier input,.sheet textarea,.styleNote,.styleNote .sourceLook{color:var(--deep)}
+dialog.sheet .styleNote,dialog.sheet .close,.sheet .pickLive,.sheet .displayPiece,.watchSource{background:var(--blend);color:var(--deep)}
+.sheet .pickLive:nth-child(odd){background:var(--soft)}
+.sheet .pickLive i,.sheet .prompts b,.sheet .sourceLook,.photoDesk .notice{color:var(--berry)}
+.photoActions label,.profile .box,.primary:not(:disabled),.hunt .seals .won{background:var(--brand);color:var(--paper)}
+.photoActions label:nth-child(2){background:var(--night)}
+main:has(.gamesHub){overflow:clip;background:radial-gradient(ellipse 44% 30% at 76% 12%,var(--blend),transparent),radial-gradient(ellipse 54% 33% at -9% 10%,color-mix(in srgb,var(--rose) 48%,transparent),transparent)}
+.gamesHub .leadGame h1,.gamesHub .eyebrow,.sideGames i{color:var(--brand)}
+.gamesHub .leadGame h1 span{color:var(--night)}
+.leadGame h1 svg{color:var(--punch);bottom:-16%}
+.gamesHub .leadGame .play{background:var(--brand);color:var(--paper)}
+.gamesHub .leadGame .play:hover,.sideGames button:hover b,.primary:not(:disabled):hover{background:var(--berry);color:var(--paper)}
+.runway svg circle{fill:var(--berry)}
+.runway svg text{fill:var(--cream)}
+.runway i{color:var(--punch)}.runway b{color:var(--brand)}
+.runway:before{border-color:var(--citrus)}
+.runway .gold{border-color:var(--paper)}
+.sideGames b,.gallery button:nth-child(odd) .art b{background:var(--sun);color:var(--deep)}
+.sideGames .winterEdit b,.gallery button:nth-child(even) .art b{background:var(--rose);color:var(--deep)}
+.sideGames button{border-color:var(--keyline)}
+.sideGames .winterEdit i,.gallery .meta{color:var(--berry)}
+main .hud>button,.rack button.active,.assessment{background:var(--tint)}
+.rack button.active{border-color:var(--berry)}
+.rack button strong,.briefs .sel,.hunt .seals i:not(.won),.hunt #hintH b,.gift .sample b{color:var(--berry)}
+.briefs .sel:after{background:var(--citrus)}
+.rack button:not(.active){border-color:var(--keyline)}
+.rack button:nth-child(2):not(.active){background:color-mix(in srgb,var(--sun) 14%,transparent)}
+.rack button:nth-child(3):not(.active){background:color-mix(in srgb,var(--aqua) 26%,transparent)}
+.rack button:nth-child(4):not(.active){background:color-mix(in srgb,var(--soft) 48%,transparent)}
+.opt .letter,.options b{border:0;background:var(--sun);color:var(--deep)}
+.opt:nth-child(2) .letter,.options button:nth-child(2) b{background:var(--aqua)}
+.opt:nth-child(3) .letter,.options button:nth-child(3) b{background:var(--rose)}
+.opt:nth-child(4) .letter{background:var(--soft)}
+.opt:hover,.opt.chosen{background:var(--night)}
+.opt:hover .letter,.opt.chosen .letter{color:var(--deep)}
+.meter .done{background:var(--brand)}
+main .pill{border-radius:50px}
+html[data-mood=cashmere] .runway img{filter:saturate(.63) sepia(.17)}
+html[data-mood=cashmere] .runway .plum{content:url("5d4cbb2059b44bb0.jpg")}
+html[data-mood=cashmere] .runway .gold{content:url("815cad38663dbc99.jpg")}
+@media(min-width:761px){
+ .watch .r0{background:linear-gradient(125deg,var(--night),var(--strong) 64%)}
+ .watch .r0 .shade{background:linear-gradient(0deg,#15223966,transparent 20%)}
+ .watch .r0 .labelLive,.ideas button,.reelCount{color:var(--sun)}
+ .watch .reel aside{background:color-mix(in srgb,var(--night) 82%,transparent)}
+ .watch .reel:not(.r0) aside{background:transparent}
+ .watch .reel:not(.r0) video{background:color-mix(in srgb,var(--night) 68%,#08142a)}
+ .reel:not(.r0) .copyLive .act{background:var(--sun);color:var(--deep)}
+}
+@media(max-width:1030px){.headTools .paletteSwitch span{display:none}}
+@media(max-width:760px){.headTools{gap:4px}.headTools .paletteSwitch i{width:23px;height:23px}.liveHead .points{padding:7px 10px}.liveHead{padding-top:calc(10px + env(safe-area-inset-top))}.paletteStatus{top:64px}}
+@media(max-width:350px){.liveHead>button{font-size:23px}.liveHead .styleMark{font-size:11px}.liveHead .points{font-size:12px;padding:6px 8px}.liveHead .headTools{gap:0}}
+html[data-mood=cashmere] .sideGames .detailGame img{content:url('18070a56e123de59.jpg')}
+html[data-mood=cashmere] .sideGames .winterEdit img{content:url('8896aced4b2bd503.jpg')}
+</style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="gifts()">赢礼物</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
+const paletteKey='hy-palette-v1'
+function applyPalette(warm){
+ document.documentElement.setAttribute('data-mood',warm?'cashmere':'pop')
+}
+try{applyPalette(localStorage.getItem(paletteKey)==='cashmere')}catch{applyPalette(false)}
+let paletteTimer
+function flipPalette(){
+ let warm=document.documentElement.getAttribute('data-mood')!=='cashmere'
+ applyPalette(warm)
+ try{localStorage.setItem(paletteKey,warm?'cashmere':'pop')}catch{}
+ let status=document.querySelector('.paletteStatus')
+ if(!status){status=document.createElement('div');status.className='paletteStatus';status.setAttribute('role','status');document.body.append(status)}
+ status.textContent=warm?'羊绒暖调　/　Cashmere':'缤纷色彩　/　Colour Pop'
+ clearTimeout(paletteTimer);paletteTimer=setTimeout(()=>status.remove(),1800)
+}
+
 const Q=[[0, "定制一套西装，最重要的是什么？", ["颜色", "面料", "剪裁", "品牌"], 1, "黑勇在《繁花》里给出的次序是面料、剪裁、颜色。选西装时，先摸布样，再上身试肩线。", 0], [1, "这件羊毛 T 恤适合你吗？", ["全部机洗", "好衣服愿意手洗", "送去专业洗衣店"], -1, "你平时怎么洗衣服？", 1], [2, "2027 春夏巴黎时装周，哪种颜色占比最高？", ["黑色", "白色", "蓝色", "红色"], 0, "按黑勇这次的统计，黑色占 39.7%，白色占 23.7%。试试用一件白衬衫把全黑造型提亮。", 3], [0, "在黑勇的西装排序里，什么排第二？", ["面料", "品牌", "颜色", "剪裁"], 3, "面料之后看剪裁。扣上纽扣，看看领口是否贴合，前襟是否拉出褶皱。", 0], [1, "视频中这件羊毛 T 恤的纤维细度是多少？", ["19微米", "15.5微米", "21微米"], 1, "黑勇说的是这件 15.5 微米的羊毛 T 恤，别把这个数值套用到其他款式。", 1], [2, "占比第二的白色，在这次统计中占多少？", ["23.7%", "39.7%", "17.3%"], 0, "黑勇给出的白色占比为 23.7%。搭配时可以让白色靠近面部。", 4], [0, "按黑勇的次序，哪项排在剪裁之后？", ["面料", "颜色", "肩宽"], 1, "在这三项里颜色排第三。喜欢的颜色也要结合面料的光泽、垂感一起看。", 0], [1, "黑勇建议怎样洗这件羊毛 T 恤？", ["常规机洗", "高温浸泡", "手洗"], 2, "这件细羊毛 T 恤建议手洗。自己的衣物请核对洗标。", 1], [2, "黑勇这次看了多少位设计师的秀？", ["50位", "95位", "125位"], 1, "他在开场交代了样本范围，涉及 95 位设计师、4,000 多套造型。", 4], [0, "黑勇用哪种面料举例说明冬季的起毛效果？", ["法兰绒", "亚麻", "真丝"], 0, "《繁花的西装》原作 00:51，他用身上的法兰绒示范起毛表面。下方短片回顾三项选择顺序。", 0], [1, "洗片中这件羊毛 T 恤，黑勇特别提醒避开什么？", ["手洗", "清水", "热水"], 2, "片中明确提醒避免热水，实际水温请以这件衣服的洗标为准。", 1], [2, "黑勇列出的颜色里，哪种同比增长最快？", ["黑色", "金色", "橙色"], 1, "别被占比带跑了。黑色占比最高，金色增速最快。原作 02:30–02:35 提到金色出现 55 次，增长 340%。短片展示的是占比。", 6], [0, "黑勇在原作中把华达呢归入哪种组织？", ["平纹", "缎纹", "斜纹"], 2, "原作 01:03 讲到紧密的斜纹。下方短片是本期的西装挑选原则。", 9], [1, "按片中说法，15.5 微米约是发丝粗细的多少？", ["四分之一", "二分之一", "两倍"], 0, "这是黑勇为了形容纤维细度所用的比喻。", 1], [2, "黑勇在黑白之外还提到了哪组重点色？", ["银、灰、金", "红、紫、绿、黄", "只有蓝色"], 1, "片中 00:24 左右，他接着列出红色、紫色、绿色和黄色。", 6], [0, "黑勇用哪部剧引出了定制西装的话题？", ["繁花", "狂飙", "流金岁月"], 0, "黑勇从《繁花》中挑西装的情节，讲到如何判断一套西装。", 0], [1, "黑勇说这件羊毛 T 恤机洗容易出现什么情况？", ["变长两倍", "被刮坏", "自动变白"], 1, "片中说机洗容易刮坏。购前核对洗标，避免把不符合习惯的衣服带回家。", 2], [2, "图表里的秀场造型有多少套？", ["400多套", "4000多套", "4万多套"], 1, "圆环图中央标出了 4,000 多套造型。统计口径是黑勇在这期视频里的样本。", 3], [3, "拿不准买什么颜色时，黑勇在 The Row 这期先推荐什么？", ["黑色", "紫色", "湖蓝色"], 0, "他的第一个建议是黑色搭黑色，也可以靠不同的面料做出层次。", 3], [3, "The Row 这期，黑勇如何形容喜欢的色调？", ["抢眼", "明快", "安静"], 2, "他用安静来形容米白、奶油色、棕色等色调。", 5], [3, "除了黑白和棕色，黑勇还特意夸了哪种颜色？", ["荧光绿", "红色", "亮紫色"], 1, "他很喜欢这个品牌用的红色。可以把红色留给一个小配件。", 6], [3, "黑勇认为 The Row 宽松轮廓的关键是什么？", ["有结构", "尽量买大两码", "全靠腰带"], 0, "他强调宽大的衣服仍有结构。试穿时看肩膀和衣摆如何落下。", 7], [3, "黑勇在 The Row 这期特别提到哪类鞋？", ["细高跟", "厚底靴", "平底鞋"], 2, "他认为平底鞋让整体更酷、更放松。", 8], [3, "片中哪种颜色被归入安静的色调？", ["荧光黄", "奶油色", "亮橙色"], 1, "他把奶油色、白色和棕色都放在这一组里。", 5], [3, "黑勇怎样形容片中平底鞋带来的感觉？", ["松弛", "正式", "隆重"], 0, "他用 laid-back 来形容穿平底鞋的感觉。", 8], [3, "The Row 这一期的结尾，黑勇反复提到哪种气质？", ["神秘", "严肃", "自信"], 2, "他从两位创始人的成长经历讲到自信，最后又落到穿衣的人身上。", 7], [3, "黑勇觉得 The Row 的配饰带有哪种味道？", ["学院风", "嬉皮士风", "航海风"], 1, "在平底鞋之后，他用嬉皮士的时髦感形容配饰。", 6], [3, "黑勇在片中举的同色搭配是哪组？", ["黑配黑", "蓝配蓝", "绿配绿"], 0, "整身同色时，仍然可以靠材质和轮廓做出变化。", 3], [3, "The Row 两位创始人小时候有什么共同经历？", ["做裁缝", "学建筑", "当童星"], 2, "他从两人的童星经历谈起，解释自己对品牌气质的理解。", 7], [3, "黑勇把 The Row 的设计看作什么的投射？", ["销量", "内心", "季节"], 1, "他把设计与创始人内心的自信联系起来。选择适合自己的表达就好。", 7]],media=["66cc9218e5cc625d.mp4", "8478e97d2902a7f1.mp4", "728bebd6a5afadc9.mp4", "b8b06140eace33df.mp4"],cover="f4060e905b00c1fa.jpg",urls=["https://www.douyin.com/video/7318832997824810267", "https://www.douyin.com/video/7388917113156635941", "https://www.douyin.com/video/7701701349305751970", "https://www.douyin.com/video/7307254377641757991"],labels=['黑勇出题，你来接招！','这件衣服值得买吗？','巴黎时装周竞猜','The Row · 松弛感'],titles=['穿搭小白','面料学徒','衣品达人','时尚买手','首席造型师','黑勇关门弟子'],levels=[0,30,80,150,220,290],items=[
 ['炭灰精纺西装','羊毛精纺 · 半麻衬，试穿看肩线','#444542'],['细羊毛 T 恤','细羊毛 · 圆领，选购前确认手洗要求','#a69d91'],['易打理棉 T 恤','棉质针织 · 只选洗标明确可机洗的款式','#d8cebf'],['墨黑直筒裤','羊毛混纺 · 中线压褶，搭配白衬衫','#222324'],['白色府绸衬衫','棉府绸 · 挺括领型，搭配黑长裤','#fefdf8'],['奶油色针织衫','棉丝混纺 · 罗纹收边，贴身试触感','#e8dec9'],['酒红方巾','真丝斜纹 · 卷边，点亮深色套装','#8a3234'],['宽松双排扣大衣','羊毛双面呢 · 落肩，试穿看侧面轮廓','#383731'],['黑色平底鞋','软皮鞋面 · 浅口，试走检查后跟','#191918'],['藏蓝单西','羊毛混纺 · 轻衬，适合叠穿','#263344'],['燕麦色围巾','羊绒混纺 · 流苏收边，核对洗标','#bca582'],['烟棕半裙','斜纹面料 · 后开衩，试走看步幅','#775445']];
 const main=document.querySelector('main'),key='hy-issue-01',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),date=new Date(),day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000),week=day-(date.getDay()+6)%7;
@@ -395,11 +666,18 @@ const desktop=document.documentElement;
 for(let name of ['goods','chapters','campaign'])desktop.style.setProperty('--'+name,'url('+shots[name]+')');
 function magazine(){
  let u=user(),done=new Set(u.log.map(r=>r.i)),count=today.filter(i=>u.log.some(r=>r.i===i&&r.d===day)).length;
- show(`<div class=gamesHub><section class=leadGame><div class=eyebrow>THE DAILY SIX　 /　今日挑战</div><h1>黑勇出题，你来接招！</h1><p>六道题，从面料到配色。今天已答 ${count} / 6</p><button class=play onclick="start(4)">${count===6?'再练一次':count?'继续答题':'开始挑战'}　↗</button>${count===0?'<button class=day onclick="start(5)">只玩三题</button>':''}</section>
- <button class=detailGame onclick="match()"><span class=eyebrow>DETAILS　 /　眼力赛</span><strong>看细节，猜全貌</strong><span>三轮配对　↗</span></button></div>
- <div class=section><h2><em>The Edit</em>　挑一场挑战</h2><span>已答　${done.size} / ${Q.length}</span></div>
- <button class=winterEdit onclick="start(6)"><span><i>WINTER EDIT　/　01</i><strong>冬日衣橱</strong>丝羊绒 · 驼色配蓝 · 海军短大衣</span><b>${roundLabel(6)}　↗</b></button>
- <div class=gallery>${picks.map((v,g)=>`<button onclick="start(${g})"><div class=art>${chapter(g)}<b></b></div><div class=meta>0${g+1}　 ${themes[g]} <span>${Q.filter((q,i)=>q[0]===g&&done.has(i)).length} / ${Q.filter(q=>q[0]===g).length}</span></div><h3>${v}</h3></button>`).join('')}</div>
+ show(`<div class=gamesHub>
+ <section class=leadGame><div class=eyebrow>THE DAILY SIX　 /　每日六题</div>
+ <h1>黑勇出题，<br><span>你来接招！<svg viewBox="0 0 290 21" aria-hidden="true"><path d="M4 17 Q144 -4 280 10 Q263 8 204 17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span></h1>
+ <p>从面料到配色　·　今天已答 ${count} / 6</p>
+ <button class=play onclick="start(4)">${count===6?'再练一次':count?'继续答题':'开始挑战'}　↗</button>${count===0?'<button class=day onclick="start(5)">只玩三题</button>':''}</section>
+ <div class=runway aria-hidden=true><img class=plum alt="" src="${shots.violet}"><img class=gold alt="" src="${shots.yellow}"><i>✦</i><b>✳</b>
+ <svg viewBox="0 0 120 120"><defs><path id="ringType" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><circle cx="60" cy="60" r="58" fill="#af243e"/><text fill="#fff4d3" font-size="11.5" font-family="Georgia" letter-spacing="2.2"><textPath href="#ringType" textLength="268">HEI YONG STYLE ✦ PLAY WITH STYLE ✦ </textPath></text><text x="60" y="74" fill="#ffe5a4" font-family="Georgia" font-size="45" font-style="italic" text-anchor="middle">06</text></svg></div></div>
+ <div class=sideGames>
+ <button class=detailGame onclick="match()"><img src="${shots.tailor}" alt=""><span><i>THE CLOSE-UP</i><strong>看细节，猜全貌</strong>三轮眼力赛</span><b>↗</b></button>
+ <button class=winterEdit onclick="start(6)"><img src="${photos[1]}" alt=""><span><i>WINTER EDIT</i><strong>冬日衣橱</strong>${roundLabel(6)} · 丝羊绒与大衣</span><b>↗</b></button></div>
+ <div class=section><h2><em>The Edit</em>　主题挑战</h2><span>已答　${done.size} / ${Q.length}</span></div>
+ <div class=gallery>${picks.map((v,g)=>`<button onclick="start(${g})"><div class=art>${chapter(g)}<b>↗</b></div><div class=meta>0${g+1}　 ${themes[g]} <span>${Q.filter((q,i)=>q[0]===g&&done.has(i)).length} / ${Q.filter(q=>q[0]===g).length}</span></div><h3>${v}</h3></button>`).join('')}</div>
  <details><summary>玩法与图片来源　＋</summary><p>每天每题首次参与得 2 分，知识题答对再加 8 分。习惯无对错，不中断连对。重复答题、搭配、收藏、消费均不额外加分。每日六题含三道招牌题和三道轮换题。当日先答未做的题，全部完成后可以重练。</p><p>黑勇讲解取自原视频和录屏。多道题共用主题短片，延伸题可按解析时间回看。主题插图和单品为 AI 概念图。搭配建议由演示团队编写，商品均未核实库存。</p></details>`);
 }
 function clue(i,b){
@@ -421,7 +699,7 @@ function put(p){kit[category]=p;verdict=false;let next=bins.findIndex((_,i)=>kit
 function wardrobe(){
  let b=briefs[bi],u=user(),total=kit.filter(Number.isInteger).length,met=b.slice(2,4).map(ids=>kit.some(p=>ids.includes(p))),score=met.filter(Boolean).length;
  show(`<div id=closet><div class=closetHead><h2>造型室 <em>Atelier</em></h2><button class=pill onclick="savedOnly()">我的心选　${u.saved.length}</button></div>
- <div class=briefs>${briefs.map((r,j)=>'<button class="'+(bi===j?'sel':'')+'" onclick="changeBrief('+j+')">'+r[0]+'</button>').join('')}</div>
+ ${photoLaunch()}<div class=briefs>${briefs.map((r,j)=>'<button class="'+(bi===j?'sel':'')+'" onclick="changeBrief('+j+')">'+r[0]+'</button>').join('')}</div>
  <div class=board><div class=rack>${bins.map((bin,k)=>`<button aria-label="选择${sections[k]}" onclick="category=${k};verdict=false;wardrobe()" class="${category===k&&!verdict?'active':''}">${kit[k]!=null?goods(kit[k]):'<strong>＋</strong>'}<span>${sections[k]}</span></button>`).join('')}</div>
  <div class=styling><div class=meta>造型任务　0${bi+1}<span>${total} / 4</span></div><h2>${b[0]}</h2><p>${b[1]}</p>
  ${!verdict?`<div class=choices>${bins[category].map(p=>'<button class="'+(kit[category]===p?'selected':'')+'" onclick="put('+p+')">'+goods(p)+'<span>'+items[p][0]+'</span></button>').join('')}</div>
@@ -516,7 +794,7 @@ function home(){
  <button class=act onclick="poll(${j})">${j?'我来答':'今日一题'} ${ico('play',true)}</button>
  ${j?'':'<button class=scrollNext onclick="jump(1)"><span class=phoneOnly>上滑看回放 ↑</span><span class=wideOnly>看黑勇回放 ↓</span></button>'}
  ${j?'<div class="wideOnly filmNav"><button onclick="jump('+(j-1)+')">↑ '+(j===1?'造型师':'上一段')+'</button>'+(j<4?'<button onclick="jump('+(j+1)+')">下一段 ↓</button>':'')+'</div>':'<div class="wideOnly ideas"><button onclick="styleAnswer(2)">参加婚礼怎么穿？</button><button onclick="styleAnswer(8)">羊绒衫为什么起球？</button></div>'}
- </div><small class=fine>${j?'录播片段':'视频观点整理 · 非官方演示'}</small><div class=track></div></section>`).join('')+'</div><div class="liveHead fullbleed"><button onclick="jump(0)">HEI <i>YONG</i> <i class=styleMark>STYLE</i></button><button class=points onclick="ranks()">✳　'+pts(user())+' 分</button></div>',4)
+ </div><small class=fine>${j?'录播片段':'视频观点整理 · 非官方演示'}</small><div class=track></div></section>`).join('')+'</div><div class="liveHead fullbleed"><button onclick="jump(0)">HEI <i>YONG</i> <i class=styleMark>STYLE</i></button><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button class=points onclick="ranks()">✳　'+pts(user())+' 分</button></div></div>',4)
  document.body.classList.add('watch');bar(0)
  let root=main.querySelector('.stream');root.scrollTop=0
  observer=new IntersectionObserver(es=>{for(let e of es)if(e.isIntersecting&&e.intersectionRatio>.6)activate(e.target)},{root,threshold:[.6]})
@@ -867,6 +1145,155 @@ const advice=[
   "00:12"
  ]
 ];
+// Ephemeral wardrobe. Only the original public video links leave the page on click.
+const lensIcon='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6.7h4L9 4h6l2 2.7h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>'
+const photoLaunch=()=>'<button class="photoLaunch" onclick="photoDesk()">'+lensIcon+' 拍我的衣服，试试搭配 <span>↗</span></button>'
+const hues=['黑色','白色','灰色','米色','驼色','棕色','藏青','蓝色','绿色','黄色','红色','粉色','紫色','橙色']
+const swatches=['242531','fefcf6','90939a','e8d6b3','bd8655','69432c','1b3253','558ecd','417454','ecc144','ad2840','eb98ac','9056a4','da6e32']
+const kinds=['选类别','上衣','下装','连衣裙','外套','鞋','配饰']
+const moods=['日常','通勤','约会']
+let closetPhotos=[],closetMood=0,readingPhotos=false,photoEpoch=0
+function tone(r,g,b){
+ let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,lit=(max+min)/2
+ if(max<64&&b-r>13&&b-g>9)return 6
+ if(max<45)return 0
+ if(min>213&&d<23)return 1
+ if(d<Math.max(12,max*.095))return max<67?0:2
+ let h=(((max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d)*60)+360)%360
+ if(h>335||h<15)return lit>148?11:10
+ if(h<49&&lit>168&&d<95)return 3
+ if(h<45&&lit<90)return 5
+ if(h<43&&d<max*.64)return 4
+ if(h<39)return 13
+ if(h<70)return 9
+ if(h<175)return 8
+ if(h<255)return lit<85?6:7
+ return lit>173&&h>300?11:12
+}
+function mainTone(pixels){
+ let tally=hues.map(()=>0)
+ for(let j=0;j<32;j++)for(let i=0;i<32;i++){
+  const n=(j*32+i)*4
+  if(pixels[n+3]<128)continue
+  let code=tone(pixels[n],pixels[n+1],pixels[n+2])
+  tally[code]+=Math.exp(-((i-15.5)**2+(j-15.5)**2)/95)
+ }
+ return tally.indexOf(Math.max(...tally))
+}
+async function readPiece(file){
+ if(file.size>24*1024*1024||(!file.type.startsWith('image/')&&!/\.(heic|jpe?g|png|webp)$/i.test(file.name))||file.type.includes('svg'))throw Error('image')
+ const img=new Image(),url=URL.createObjectURL(file)
+ try{
+  img.src=url;await img.decode()
+  let c=document.createElement('canvas'),ratio=Math.min(1,620/Math.max(img.naturalWidth,img.naturalHeight))
+  c.width=Math.max(1,Math.round(img.naturalWidth*ratio));c.height=Math.max(1,Math.round(img.naturalHeight*ratio))
+  let ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height)
+  let sample=document.createElement('canvas');sample.width=sample.height=32
+  let sc=sample.getContext('2d');sc.drawImage(c,0,0,32,32)
+  let color=mainTone(sc.getImageData(0,0,32,32).data)
+  ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#fff8ef';ctx.fillRect(0,0,c.width,c.height)
+  return {image:c.toDataURL('image/jpeg',.86),kind:0,color}
+ }finally{URL.revokeObjectURL(url)}
+}
+async function intake(el){
+ if(readingPhotos)return
+ let token=photoEpoch,files=Array.from(el.files),space=10-closetPhotos.length,fail=0
+ if(!files.length)return
+ readingPhotos=true;photoDesk('正在读取照片…')
+ for(let f of files.slice(0,space)){
+  try{let x=await readPiece(f);if(token!==photoEpoch)return;closetPhotos.push(x)}catch{fail++}
+ }
+ if(token!==photoEpoch)return
+ readingPhotos=false
+ if(document.querySelector('dialog[open] .photoDesk'))photoDesk([fail?fail+' 张无法读取，请换用 24 MB 以内的 JPG 或 PNG。':'',files.length>space?'最多选十件。':''].join(''))
+}
+function resetPieces(){photoEpoch++;closetPhotos=[];readingPhotos=false;closetMood=0;photoDesk()}
+function sampleGarment(e,i){
+ const img=e.currentTarget,box=img.getBoundingClientRect()
+ const w=img.naturalWidth,h=img.naturalHeight,scale=Math.min(box.width/w,box.height/h)
+ if(!w||!h)return
+ const x=(e.clientX-box.left-box.width/2)/scale+w/2,y=(e.clientY-box.top-box.height/2)/scale+h/2
+ if(x<0||y<0||x>=w||y>=h)return
+ const c=document.createElement('canvas');c.width=c.height=32
+ const ctx=c.getContext('2d'),side=Math.min(w,h)*.09
+ ctx.drawImage(img,x-side/2,y-side/2,side,side,0,0,32,32)
+ const color=mainTone(ctx.getImageData(0,0,32,32).data)
+ img.closest('.pieceRow').querySelector('.colorLine select').value=color
+ tagPiece(i,'color',color)
+ document.querySelector('.sampleHelp').textContent='第 '+(i+1)+' 件取色为'+hues[color]+'，可再次点选或手动调整。'
+}
+function tagPiece(i,key,val){
+ closetPhotos[i][key]=Number(val)
+ const d=document.querySelector('.photoDesk')
+ d.querySelectorAll('.colorDot')[i].style.background='#'+swatches[closetPhotos[i].color]
+ d.querySelector('.notice').textContent=needed()
+}
+function needed(){
+ let a=closetPhotos.map(x=>x.kind)
+ if(!a.length)return '先选一件上衣和一件下装，或连衣裙和外套。'
+ if(a.includes(0))return '给每件衣服选个类别，也可以调整主色。'
+ if(a.includes(3)&&a.some(k=>k>=4)||a.includes(1)&&a.includes(2))return ''
+ if(a.includes(3))return '再加一件外套、一双鞋或一件配饰来搭这条裙子。'
+ return a.includes(1)?'还差一件下装。':a.includes(2)?'还差一件上衣。':'再选一件上衣和一件下装，或一条连衣裙。'
+}
+const pickList=(a,value)=>a.map((s,j)=>'<option value="'+j+'" '+(value===j?'selected':'')+'>'+s+'</option>').join('')
+function photoDesk(note=''){
+ let a=closetPhotos
+ sheet('我的衣橱',`<div class=photoDesk><h2>拍几件，搭一身。</h2>
+ <p>一件衣服拍一张，放在画面中央。照片只在本页临时使用，不上传，刷新即清空。</p>
+ <div class=photoActions>${a.length<10?`<label>${lensIcon} 拍照<input type=file accept="image/*" capture="environment" onchange="intake(this)" ${readingPhotos?'disabled':''}></label><label>＋ 从相册多选<input type=file accept="image/*" multiple onchange="intake(this)" ${readingPhotos?'disabled':''}></label>`:''}${a.length?'<button onclick="resetPieces()">清空</button>':''}</div>
+ ${a.length?'<p class=sampleHelp role=status>颜色不准？点照片上的衣料取色，或直接选颜色。</p>':''}
+ <div class=pieces>${a.map((x,i)=>`<div class=pieceRow><img onclick="sampleGarment(event,${i})" src="${x.image}" alt="单品 ${i+1}"><div><select aria-label="单品${i+1}类别" onchange="tagPiece(${i},'kind',this.value)">${pickList(kinds,x.kind)}</select><div class=colorLine><i class=colorDot style="background:#${swatches[x.color]}"></i><select aria-label="单品${i+1}主色" onchange="tagPiece(${i},'color',this.value)">${pickList(hues,x.color)}</select></div></div><button aria-label="移除单品${i+1}" onclick="closetPhotos.splice(${i},1);photoDesk()">×</button></div>`).join('')}</div>
+ <p class=notice role=status>${note||needed()}</p>
+ ${a.length?`<div class=occasion>穿去哪里？<select aria-label="穿着场合" onchange="closetMood=Number(this.value)">${pickList(moods,closetMood)}</select></div><button class=primary onclick="recommend()" ${readingPhotos?'disabled':''}>帮我搭一身　↗</button>`:''}
+ <small>根据照片中心的主色、你选的类别和场合试配。系统不判断尺码、面料和版型，搭配由程序生成，非黑勇本人点评。</small></div>`)
+}
+function rateOutfit(set,mood){
+ let colors=set.map(x=>x.color),unique=[...new Set(colors)],bold=unique.filter(c=>c>6),has=n=>colors.includes(n)
+ let score=10-Math.max(0,bold.length-1)*4-Math.max(0,unique.length-3)*2
+ if(has(4)&&has(7)||has(8)&&(has(2)||has(1))||has(6)&&has(3))score+=4
+ if(mood===1)score+=3*(has(6)||has(2)||has(4))+2*set.some(x=>x.kind===4)-bold.length*2
+ else if(mood===2)score+=(bold.length===1?4:0)+2*(has(10)||has(11)||has(12))+set.some(x=>x.kind===3)
+ else score+=2*(has(7)||has(1)||has(3))+(unique.length===2?2:0)
+ return score
+}
+function buildLooks(a,mood){
+ const of=k=>a.filter(x=>x.kind===k), options=k=>of(k).length?of(k):[null]
+ let groups=of(1).flatMap(t=>of(2).map(b=>[t,b])).concat(of(3).map(d=>[d]))
+ let looks=[]
+ for(let core of groups)for(let coat of options(4))for(let shoe of options(5))for(let acc of options(6)){
+  let pieces=[coat,...core,shoe,acc].filter(Boolean)
+  if(pieces.length>1)looks.push({pieces,core,score:rateOutfit(pieces,mood)})
+ }
+ looks.sort((a,b)=>b.score-a.score)
+ if(!looks.length)return []
+ let first=looks[0],alt=looks.find(l=>l.core!==first.core&&l.score>=first.score-3)||looks[1]
+ return [first,alt].filter(Boolean)
+}
+function lookNote(pieces,mood){
+ let c=pieces.map(x=>x.color),has=i=>c.includes(i),bold=[...new Set(c.filter(i=>i>6))]
+ if(has(4)&&has(7)&&bold.length===1)return ['让蓝色和驼色一冷一暖地呼应，其他细节尽量简单。',0]
+ if(has(8)&&(has(1)||has(2))&&bold.length===1)return [has(1)?'用白色提亮绿色，靠近脸的位置可以留一点亮色。':'用灰色衬托绿色，给绿色留出主角的位置。',33]
+ if(c.every(i=>i===2))return ['试着用不同深浅和质感的灰色做出层次。',24]
+ if(c.every(i=>i===0))return ['用光泽和纹理的变化，让一身黑有层次。',16]
+ if(bold.length>1)return ['有几件颜色都很抢眼。想低调些，可以把其中一件换成米色或灰色。',19]
+ if(bold.length){
+  let accent=pieces.find(x=>x.color===bold[0]),quiet=pieces.find(x=>x.color!==accent.color)
+  if(!quiet)return ['同色搭配可以拉开深浅，换一种材质来突出层次。',null]
+  return ['让'+hues[accent.color]+kinds[accent.kind]+'成为重点，用'+hues[quiet.color]+kinds[quiet.kind]+'衬托它。'+['把配饰减到一两件就够了。','通勤时尽量选线条简洁的款式。','晚餐约会时可以加一点金属光泽。'][mood],19]
+ }
+ if(has(6)&&has(3))return ['藏青色稳重，米色提亮，两种颜色相互衬托。',null]
+ return [mood===1?'通勤可以试试简洁的同色系配饰，让整套更利落。':mood===2?'约会时加一点有光泽的配饰，把视线引到脸附近。':'把相近的颜色放在一起，再用粗细不同的纹理增加层次。',null]
+}
+function recommend(){
+ if(needed()){document.querySelector('.notice').textContent=needed();return}
+ let list=buildLooks(closetPhotos,closetMood)
+ sheet('我的衣橱',`<div class=photoDesk><h2>${moods[closetMood]}，这样搭。</h2><small>按主色与类别试配 · 非黑勇本人点评</small>${list.map(({pieces},j)=>{
+ let [desc,ref]=lookNote(pieces,closetMood)
+ return `<section class=outfit><h3>${j?'换个搭法':'首选搭配'}</h3><div class=flatlay>${pieces.map(x=>`<figure><img alt="单品 ${closetPhotos.indexOf(x)+1}" src="${x.image}"><figcaption>${hues[x.color]}${kinds[x.kind]}</figcaption></figure>`).join('')}</div><p>${desc}</p></section>`
+ }).join('')}${[...new Set(list.map(l=>lookNote(l.pieces,closetMood)[1]).filter(i=>i!=null))].map(i=>`<a class=sourceLook href="${advice[i][0]}" target="_blank" rel="noopener noreferrer">看黑勇原片 · ${advice[i][1]} ↗</a>`).join('')}<button class=primary onclick="photoDesk()">换单品或场合</button><button class=textbtn onclick="resetPieces()">清空本页照片</button></div>`)
+}
+window.addEventListener('pagehide',()=>{photoEpoch++;closetPhotos=[];readingPhotos=false;document.querySelector('.photoDesk')?.closest('dialog')?.close()})
 const micIcon='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg>'
 const micButton=(label='')=>'<button type="button" class="micBtn" aria-label="语音输入" onclick="dictate(this)">'+micIcon+label+'</button>'
 function dictate(button){
@@ -946,10 +1373,10 @@ function dictate(button){
  d.showModal()
 }
 
-const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="驼色大衣怎么搭？" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
+const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><button type="button" class="lens" onclick="photoDesk()" aria-label="拍衣服，试搭配">${lensIcon}</button><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="问黑勇怎么穿" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
 const prompts=ids=>'<div class="prompts">'+ids.map(i=>'<button onclick="styleAnswer('+i+')">'+advice[i][1]+'<b>↗</b></button>').join('')+'</div>';
 function askStyle(){
- sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">从黑勇的公开视频里找答案。文字在本机匹配，语音由浏览器识别。非本人实时回复。</p>'+prompts([29,0,32,33,30,31,35,34,27,2,8,24,23,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
+ sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">点相机，用自己的衣服试搭配。文字在本机匹配黑勇的视频观点，语音由浏览器识别。非本人实时回复。</p>'+prompts([29,0,32,33,30,31,35,34,27,2,8,24,23,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
 }
 function findStyle(q){
  let exact=advice.findIndex(r=>r[1]===q);if(exact>=0)return exact
