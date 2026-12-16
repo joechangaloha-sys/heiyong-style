@@ -724,6 +724,105 @@ html[data-mood=pop] .watch #main .journal :focus-visible{outline:2px solid var(-
 @media(prefers-reduced-motion:reduce){.journal *{transition:none!important}}
 @media(min-width:1081px) and (max-width:1190px){#main .journal .tryQuestions button:nth-child(3){display:none}}
 @media(max-width:760px) and (min-height:740px){#main .journal .r0 .fine{display:block;margin:0 auto 4px;font-size:10px}}
+/* Hei Yong Style • inside the issue */
+body:not(.watch) #main{background:var(--paper);color:var(--deep)}
+body:not(.watch) #dock{background:var(--paper);border-top:1px solid var(--keyline)}
+body:not(.watch) #dock button{color:var(--deep)}
+body:not(.watch) #dock :is(.active,.on,[aria-current=page]){color:var(--berry)}
+#main .gamesHub{position:relative;display:grid;width:100%;max-width:none;grid-template-columns:28% 44% 28%;align-items:stretch;margin:0 auto clamp(24px,4vw,68px);gap:0}
+#main .gamesHub .leadGame{grid-column:2;text-align:center;align-self:center;background:none;transform:none;padding:clamp(48px,6vw,110px) 4%;color:var(--deep)}
+#main .leadGame h1{font:400 clamp(38px,4.3vw,84px)/1.3 var(--serif);margin:24px auto}
+#main .leadGame p{font-size:clamp(13px,1.1vw,17px)}
+#main .leadGame .play{padding:14px 24px;font-size:16px;border-radius:2px}
+#main .runway{display:contents}
+#main .runway :is(i,b),#main .runway:before,#main .leadGame:before{display:none}
+#main .runway img:is(.plum,.gold){position:absolute;inset:0 auto 0 0;width:28%;height:100%;object-fit:cover;transform:none;border:none;border-radius:0;box-shadow:none;filter:none}
+#main .runway img.gold{left:auto;right:0}
+#main .gamesHub .runway svg{inset:auto 25% 7% auto;width:clamp(58px,6vw,99px);z-index:2}
+#main .sideGames button img{width:31%;height:clamp(98px,10vw,174px);border-radius:0;transform:none;object-fit:cover}
+#main .sideGames button{padding:16px 0;min-width:0}
+#main .sideGames button span{font-size:13px}
+#main .gallery button .art,#main .gallery button:nth-child(even) .art{border-radius:0;transform:none;box-shadow:none}
+#main .gallery button:nth-child(even){translate:0 16px}
+#main .gallery button:hover .art{transform:translateY(-4px)}
+#main :is(.game,.match,.end,.result,.hunt,.gift,.board,.profile) :is(.questionPic,.macro,.poster,.catpic,.watchSource,.sample,.assessment,.prod,.rack button,.choices button){border-radius:2px;box-shadow:none}
+#main :is(.questionPic,.poster,.watchSource,.sample,.prod){transform:none}
+#main .hud{padding-block:12px;border-block:1px solid var(--keyline);background:none;color:var(--brand)}
+#main :is(.quizBody,.panel,.styling,.profile,.hunt,.end) h2,dialog.sheet h2{font-family:var(--serif);font-weight:500;line-height:1.35}
+#main .opt{min-height:50px;border-radius:0;border-top:1px solid var(--keyline);box-shadow:none}
+#main .opt .letter{font:italic 22px Georgia,serif}
+#main .result #lesson{background:var(--tint);object-fit:contain}
+#main :is(.box,.assessment,.sample){background:none;color:var(--deep);border-block:1px solid var(--keyline);padding:20px 0;border-radius:0}
+#main .profile .box .num{font:italic 48px Georgia,var(--serif);color:var(--brand)}
+#main .profile{max-width:1280px;gap:4%;margin:4vw auto}
+#main .profile:before,#main .giftHost:before,#main .hunt:before{content:"";display:block;background:url('fc1f8ce77a5d0bdb.jpg') center 45%/cover;height:clamp(96px,13vw,195px);margin-bottom:22px}
+#main .giftHost:before{background-image:url('28f17d1642618909.jpg')}
+#main .hunt:before{background-image:url('18070a56e123de59.jpg');height:clamp(68px,10vw,148px);margin-bottom:0}
+#main .gift{margin:3vw auto;max-width:1190px;align-items:center}
+#main .giftCover{background:linear-gradient(0deg,rgba(44,22,8,.76),transparent 64%),url('815cad38663dbc99.jpg') center 32%/cover;border-radius:0;transform:none;justify-content:start;align-items:end;text-align:left;padding:4%;color:#fffaf0}
+#main .giftCover .scarf{display:none}
+#main .giftCover>div:last-child{position:static;transform:none;text-align:left;color:inherit}
+#main .giftCover h1{font:400 clamp(32px,4vw,66px)/1.26 var(--serif);color:inherit}
+#main #closet{max-width:1220px;--story:url('28f17d1642618909.jpg')}
+#main #closet.scene1{--story:url('8896aced4b2bd503.jpg')}
+#main #closet.scene2{--story:url('5d4cbb2059b44bb0.jpg')}
+#main #closet.collectionEdit{--story:url('18070a56e123de59.jpg')}
+#main .closetHead{background:linear-gradient(95deg,rgba(37,19,9,.72),transparent),var(--story) center 50%/cover;padding:3% 4%;min-height:clamp(115px,14vw,202px);align-items:center;margin:18px 0;color:#fffaf0}
+#main .closetHead :is(h2,em){color:inherit;margin:0;font-weight:400}
+#main .closetHead button{background:var(--paper);color:var(--deep);border:0;border-radius:2px;min-height:44px}
+#main .photoLaunch, #main .briefs{background:none;color:var(--deep);border-radius:0;border-bottom:1px solid var(--keyline)}
+#main .briefs button{border-radius:0;min-height:44px}
+#main .briefs button.sel{color:var(--berry);background:none;box-shadow:inset 0 -2px var(--berry)}
+#main .board .rack button.active,#main .choices button.selected{outline:2px solid var(--brand);outline-offset:-2px}
+#main .collectionEdit .prod{border-radius:0;box-shadow:none;border-top:1px solid var(--keyline);padding-top:14px}
+#main :is(.primary,.outline),dialog.sheet :is(.primary,.outline,.photoActions label,.photoActions button,select,textarea,.outfit,.flatlay,.pieceRow,.displayPiece,.pickLive){border-radius:2px;box-shadow:none}
+html body dialog.sheet{background:var(--paper);color:var(--deep);border:0;border-top:3px solid var(--brand);border-radius:0;padding:clamp(20px,3vw,42px);padding-bottom:max(28px,env(safe-area-inset-bottom));max-height:90dvh;overflow:auto}
+dialog.sheet::backdrop{background:rgba(39,26,13,.44);backdrop-filter:blur(5px)}
+dialog.sheet>small:first-of-type{display:block;padding:7px 40px 17px 0;border-bottom:1px solid var(--keyline);letter-spacing:.12em;color:var(--brand);margin-bottom:17px}
+dialog.sheet .close{min-width:44px;min-height:44px}
+dialog.sheet .styleNote{background:none;color:var(--deep);padding-inline:0}
+dialog.sheet .styleNote p{line-height:1.95;font-size:16px}
+dialog.sheet .styleNote .echo{color:var(--berry)}
+dialog.sheet .faqTopics button{border-radius:0;min-height:44px}
+dialog.sheet #faqList button{border:0;border-bottom:1px solid var(--keyline);border-radius:0;background:none;color:var(--deep);text-align:left;min-height:48px}
+dialog.sheet #faqList button:hover{color:var(--berry)}
+@media(min-width:961px){
+ #main .profile{display:grid;grid-template-columns:29% 31% 32%;align-items:start}
+ #main .profile:before{height:100%;min-height:470px;background-position:55% center}
+}
+@media(max-width:960px){
+ #main .profile:before{grid-column:1/-1}
+ #main .profile{gap:24px}
+}
+@media(max-width:760px){
+ #main .gamesHub{display:flex;flex-direction:column}
+ #main .gamesHub .runway{display:block;order:-1;position:relative;width:100%;height:clamp(155px,52vw,310px);aspect-ratio:auto}
+ #main .runway img:is(.plum,.gold){width:50%}
+ #main .gamesHub .runway svg{right:7%;bottom:-24px}
+ #main .gamesHub .leadGame{width:100%;padding:32px 8px 6px}
+ #main .leadGame h1{font-size:clamp(33px,8vw,46px);margin:12px auto 18px}
+ #main .sideGames strong{font-size:clamp(16px,4.6vw,22px)}
+ #main .sideGames b{width:32px;height:32px}
+ #main .giftCover{width:100%;height:clamp(215px,62vw,326px);padding:6%;margin:0 0 24px}
+ #main .closetHead h2{font-size:24px}
+ #main .closetHead em{display:block;font-size:18px}
+ #main .closetHead button{font-size:13px;padding:8px}
+ #main .profile{display:flex;flex-direction:column;align-items:stretch}
+ #main .journal .r0 .tryQuestions{column-gap:8px}
+ #main .journal .r0 .tryQuestions button{font-size:clamp(11px,3.25vw,14px)}
+}
+#main .match .macro{transform:none;outline-color:var(--keyline);outline-offset:4px}
+#main .result video,#main .rack button .itemphoto,#main .choices button .itemphoto{border-radius:0}
+#main .quizBody h1{font:500 clamp(26px,2.5vw,42px)/1.42 var(--serif);text-wrap:balance}
+#main .game .questionPic{overflow:hidden;position:relative}
+#main .result .quizBody,#main .end .review{padding-block:16px;border-top:1px solid var(--keyline)}
+#main .board .rack button{border-style:solid}
+#main .hunt .choices{margin-block:18px}
+@media(max-width:760px){
+ #main .game .questionPic{width:100%;height:clamp(130px,23dvh,220px)}
+ #main .quizBody h1{font-size:clamp(21px,5.5vw,29px)}
+ #main .journal .r0 .tryQuestions button:nth-child(3){display:none}
+}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="gifts()">赢礼物</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -868,7 +967,7 @@ function magazine(){
  <h1>黑勇出题，<br><span>你来接招！<svg viewBox="0 0 290 21" aria-hidden="true"><path d="M4 17 Q144 -4 280 10 Q263 8 204 17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span></h1>
  <p>从面料到配色　·　今天已答 ${count} / 6</p>
  <button class=play onclick="start(4)">${count===6?'再练一次':count?'继续答题':'开始挑战'}　↗</button>${count===0?'<button class=day onclick="start(5)">只玩三题</button>':''}</section>
- <div class=runway aria-hidden=true><img class=plum alt="" src="${shots.red}"><img class=gold alt="" src="${shots.yellow}"><i>✦</i><b>✳</b>
+ <div class=runway aria-hidden=true><img class=plum alt="" src="f5a72ce699daa8bc.jpg"><img class=gold alt="" src="${shots.yellow}"><i>✦</i><b>✳</b>
  <svg viewBox="0 0 120 120"><defs><path id="ringType" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><circle cx="60" cy="60" r="58" fill="#af243e"/><text fill="#fff4d3" font-size="11.5" font-family="Georgia" letter-spacing="2.2"><textPath href="#ringType" textLength="268">HEI YONG STYLE ✦ PLAY WITH STYLE ✦ </textPath></text><text x="60" y="74" fill="#ffe5a4" font-family="Georgia" font-size="45" font-style="italic" text-anchor="middle">06</text></svg></div></div>
  <div class=sideGames>
  <button class=detailGame onclick="match()"><img src="${shots.tailor}" alt=""><span><i>THE CLOSE-UP</i><strong>看细节，猜全貌</strong>三轮眼力赛</span><b>↗</b></button>
@@ -895,7 +994,7 @@ function changeBrief(i){bi=i;kit=[];category=0;verdict=false;wardrobe()}
 function put(p){kit[category]=p;verdict=false;let next=bins.findIndex((_,i)=>kit[i]==null);if(next>=0)category=next;wardrobe()}
 function wardrobe(){
  let b=briefs[bi],u=user(),total=kit.filter(Number.isInteger).length,met=b.slice(2,4).map(ids=>kit.some(p=>ids.includes(p))),score=met.filter(Boolean).length;
- show(`<div id=closet><div class=closetHead><h2>造型室 <em>Atelier</em></h2><button class=pill onclick="savedOnly()">我的心选　${u.saved.length}</button></div>
+ show(`<div id=closet class="studioEdit scene${bi}"><div class=closetHead><h2>造型室 <em>Atelier</em></h2><button class=pill onclick="savedOnly()">我的心选　${u.saved.length}</button></div>
  ${photoLaunch()}<div class=briefs>${briefs.map((r,j)=>'<button class="'+(bi===j?'sel':'')+'" onclick="changeBrief('+j+')">'+r[0]+'</button>').join('')}</div>
  <div class=board><div class=rack>${bins.map((bin,k)=>`<button aria-label="选择${sections[k]}" onclick="category=${k};verdict=false;wardrobe()" class="${category===k&&!verdict?'active':''}">${kit[k]!=null?goods(kit[k]):'<strong>＋</strong>'}<span>${sections[k]}</span></button>`).join('')}</div>
  <div class=styling><div class=meta>造型任务　0${bi+1}<span>${total} / 4</span></div><h2>${b[0]}</h2><p>${b[1]}</p>
@@ -904,7 +1003,7 @@ function wardrobe(){
  <small>AI 单品示意　·　点左侧或上方格子换装</small></div></div></div>`,1)
 }
 function saveLook(){user().saved=[...new Set([...user().saved,...kit])];save();savedOnly()}
-function savedOnly(){let saved=user().saved,picks=receipt()?finds.map(f=>f[3]).filter(i=>!saved.includes(i)):[],card=p=>{let tip=receipt()&&finds.find(f=>f[3]===p);return tip?'<div>'+prod(p)+'<p>'+tip[4]+'</p>'+external(p)+'</div>':prod(p)};show('<div id=closet><div class=closetHead><h2>我的心选</h2><button class=pill onclick="wardrobe()">返回造型室</button></div><p>搭配示例 · AI 概念图。价格、库存和微信小店尚未接入。</p>'+(saved.length?'<div class=grid>'+saved.map(card).join('')+'</div>':'<div class=box>还没有收藏，点击下方单品即可加入心选。</div>')+(picks.length?'<h3>寻宝单品</h3><div class=grid>'+picks.map(card).join('')+'</div>':'')+'<h2 style="margin:26px 0">单品目录</h2><div class=grid>'+items.map((_,i)=>i).filter(i=>!user().saved.includes(i)&&!picks.includes(i)).map(prod).join('')+'</div></div>',1)}
+function savedOnly(){let saved=user().saved,picks=receipt()?finds.map(f=>f[3]).filter(i=>!saved.includes(i)):[],card=p=>{let tip=receipt()&&finds.find(f=>f[3]===p);return tip?'<div>'+prod(p)+'<p>'+tip[4]+'</p>'+external(p)+'</div>':prod(p)};show('<div id=closet class=collectionEdit><div class=closetHead><h2>我的心选</h2><button class=pill onclick="wardrobe()">返回造型室</button></div><p>搭配示例 · AI 概念图。价格、库存和微信小店尚未接入。</p>'+(saved.length?'<div class=grid>'+saved.map(card).join('')+'</div>':'<div class=box>还没有收藏，点击下方单品即可加入心选。</div>')+(picks.length?'<h3>寻宝单品</h3><div class=grid>'+picks.map(card).join('')+'</div>':'')+'<h2 style="margin:26px 0">单品目录</h2><div class=grid>'+items.map((_,i)=>i).filter(i=>!user().saved.includes(i)&&!picks.includes(i)).map(prod).join('')+'</div></div>',1)}
 const finds=[
  ['晚宴前，还差一抹红','把一身深色留给夜晚。找一件可以轻轻系在领口的小物。',[10,6,7],6,'方巾只露出一角，红色也能成为视觉中心。',19,'00:47'],
  ['谁说西装只能配皮鞋？','黑勇聊「穿错鞋」时，给芭蕾鞋搭配的是哪种下装？',[11,8,3],3,'宽松长裤遇到轻巧的平底鞋，厚重的轮廓有了呼吸感。',29,'00:31'],
@@ -948,7 +1047,7 @@ function enterGift(e){e.preventDefault();let r=receipt(),idea=e.target.elements.
 function grant(id){let r=rewards()[id];if(r?.status===1&&inventory()<3){r.status=2;save()}hostDesk()}
 function hostDesk(){
  let entrants=Object.entries(rewards()).filter(([i,r])=>r.status>0);
- show(`<div class=quiz><button class=textbtn onclick="gifts()"> 礼物页</button><h2>主理人演示</h2><p>仅限本机试用，未连接真实订单。玩家可在周榜中切换。真实活动需要独立的主理人登录和库存核销。</p><div class=box>朱红真丝方巾 · 已选 ${inventory()} / 3 人</div>${entrants.map(([id,r])=>'<div class="line rank"><span>'+esc(db.users[id].name)+'<br>'+esc(r.idea||'未填写搭配')+'</span>'+(r.status===2?'已选中':'<button class=pill '+(inventory()>=3?'disabled':'')+' onclick="grant('+Number(id)+')">选为得主（模拟）</button>')+'</div>').join('')||'<p>暂无报名。先解开三道谜题，再点免费报名。</p>'}
+ show(`<div class="quiz giftHost"><button class=textbtn onclick="gifts()"> 礼物页</button><h2>主理人演示</h2><p>仅限本机试用，未连接真实订单。玩家可在周榜中切换。真实活动需要独立的主理人登录和库存核销。</p><div class=box>朱红真丝方巾 · 已选 ${inventory()} / 3 人</div>${entrants.map(([id,r])=>'<div class="line rank"><span>'+esc(db.users[id].name)+'<br>'+esc(r.idea||'未填写搭配')+'</span>'+(r.status===2?'已选中':'<button class=pill '+(inventory()>=3?'disabled':'')+' onclick="grant('+Number(id)+')">选为得主（模拟）</button>')+'</div>').join('')||'<p>暂无报名。先解开三道谜题，再点免费报名。</p>'}
  <button class=outline onclick="savedOnly()">预览本期单品</button></div>`,3)
 
 }
@@ -1673,7 +1772,7 @@ function dictate(button){
  d.showModal()
 }
 
-const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><button type="button" class="lens" onclick="photoDesk()" aria-label="拍衣服，试搭配">${lensIcon}</button><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="问黑勇怎么穿" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
+const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><button type="button" class="lens" onclick="photoDesk()" aria-label="拍衣服，试搭配">${lensIcon}</button><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="问搭配、选购或洗护" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
 const prompts=ids=>'<div class="prompts">'+ids.map(i=>'<button onclick="styleAnswer('+i+')">'+advice[i][1]+'<b>↗</b></button>').join('')+'</div>';
 const faqTopics=[
  ['日常搭配',[45,44,43,37,32,15,36,6,31,34,29,14,13,38]],
@@ -1686,7 +1785,7 @@ const extraQuestions=advice.map((_,i)=>i).filter(i=>!faqTopics.some(([,ids])=>id
 if(extraQuestions.length)faqTopics.unshift(['新讲解',extraQuestions])
 const faqLabel=i=>i===1?'驼色大衣除了蓝色，还能配什么？':advice[i][1]
 function exampleQuestions(){
- return '<div class="tryQuestions" role="group" aria-label="试试这样问">'+[0,9,2].map(i=>'<button type="button" onclick="styleAnswer('+i+')">'+faqLabel(i)+'</button>').join('')+'<button type="button" class="faqLink" onclick="askStyle()">常见问题<span aria-hidden="true"> ↗</span></button></div>'
+ return '<div class="tryQuestions" role="group" aria-label="试试这样问">'+[0,9,2].map(i=>'<button type="button" onclick="styleAnswer('+i+')">'+faqLabel(i)+'</button>').join('')+'<button type="button" class="faqLink" onclick="askStyle()">可以问什么？<span aria-hidden="true"> ↗</span></button></div>'
 }
 function selectFaq(n){
  let d=document.querySelector('dialog.sheet'),list=d.querySelector('#faqList')
@@ -1695,7 +1794,7 @@ function selectFaq(n){
  list.setAttribute('aria-label',faqTopics[n][0])
 }
 function askStyle(n=0){
- sheet('问黑勇','<h2 class="faqTitle">穿搭常见问题 <em>'+advice.length+' 问</em></h2>'+askForm()+'<p class="byline">说说你有什么单品、要去哪里。也可以点相机，用自己的衣服试搭配。回答整理自黑勇的视频，非本人实时回复。</p><div class="faqTopics" role="group" aria-label="问题分类">'+faqTopics.map(([topic],j)=>'<button aria-controls="faqList" onclick="selectFaq('+j+')">'+({日常搭配:'日常',场合着装:'场合',配色灵感:'配色',挑选单品:'选购',洗护难题:'洗护'}[topic]||topic)+'</button>').join('')+'</div><div class="prompts" id="faqList" role="group"></div><button class="outline" onclick="questionBox()">没找到？写一条直播提问</button>')
+ sheet('问黑勇','<h2 class="faqTitle">穿搭常见问题 <em>'+advice.length+' 问</em></h2>'+askForm()+'<p class="byline">选一个话题，点问题看讲解。也可以打字或语音问，试试「西装能配牛仔裤吗？」点相机可用自己的衣服试搭配。按关键词匹配黑勇的视频观点，非本人实时回复。</p><div class="faqTopics" role="group" aria-label="问题分类">'+faqTopics.map(([topic],j)=>'<button aria-controls="faqList" onclick="selectFaq('+j+')">'+({日常搭配:'日常',场合着装:'场合',配色灵感:'配色',挑选单品:'选购',洗护难题:'洗护'}[topic]||topic)+'</button>').join('')+'</div><div class="prompts" id="faqList" role="group"></div><button class="outline" onclick="questionBox()">没找到？写一条直播提问</button>')
  selectFaq(n)
 }
 function findStyle(q){
