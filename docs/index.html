@@ -642,6 +642,69 @@ const advice=[
   "黑勇示范用手摸袜头和脚背相接的地方。若能摸到一道突起，穿进鞋里可能不舒服。可以拿接缝平整的款式比一比。",
   "c7bda8 6b3239 464849",
   "00:04"
+ ],
+ [
+  "https://www.douyin.com/video/7398512654563773730",
+  "衬衫式外套里面穿什么？",
+  "衬衫式外套 衬衫外套 overshirt",
+  "把它当夹克穿",
+  "里面穿白T，敞开门襟，下身搭浅蓝牛仔裤和球鞋。天凉了，换成圆领毛衣。想穿裙子，也可以保留这件外套。",
+  "a47150 f7eedc 9ebad2",
+  "00:37"
+ ],
+ [
+  "https://www.douyin.com/video/7391509809519955211",
+  "徒步穿羊毛T还是速干T？",
+  "徒步 越野跑 羊毛t 羊毛短袖 速干t",
+  "先看一路上温差大不大",
+  "黑勇举了两个场景。气温变化小的城市跑，轻薄速干的涤纶T就够了。上山一路出汗，到了高处又迎风，他更喜欢能兼顾保暖的羊毛T。",
+  "38615b d39d5e 243955",
+  "00:28"
+ ],
+ [
+  "https://www.douyin.com/video/7387681510142315814",
+  "亚麻长裤怎么搭？",
+  "亚麻长裤 亚麻裤 亚麻阔腿裤 麻裤",
+  "白裤配草编，深蓝配金色",
+  "白色宽松亚麻裤，配背心、夹趾拖鞋和草编包。想穿得更优雅，换藏青亚麻裤和深色衬衫，搭平底芭蕾鞋，耳边添一点金色。",
+  "f8ecd5 213657 c69a46",
+  "00:13"
+ ],
+ [
+  "https://www.douyin.com/video/7387059614229073188",
+  "宽松牛仔裤怎么搭上衣？",
+  "宽松牛仔裤 直筒牛仔裤 阔腿牛仔裤 微喇牛仔裤 牛仔裤怎么搭",
+  "一条浅蓝牛仔裤，两种穿法",
+  "黑勇从电影里挑了两套。浅蓝直筒牛仔裤配白衬衫、球鞋和黑色大包，轻松出门。换成合身吊带、黑皮夹克和乐福鞋，上身收紧一点，裤腿的宽松就更显眼。",
+  "91b4da f7eeda 252940",
+  "00:10"
+ ],
+ [
+  "https://www.douyin.com/video/7384099020890852642",
+  "绿色和什么颜色搭？",
+  "绿色 墨绿 灰绿 军绿 草绿 一身绿",
+  "偏灰的绿，用白色提亮",
+  "拿不准时，先用灰色或黑色搭绿色。手里这件如果偏暗、偏灰，试试在领口露出一点白。想从头到脚穿绿，可以从同色套装开始。",
+  "60816c fbf3df 364858",
+  "00:40"
+ ],
+ [
+  "https://www.douyin.com/video/7375469970941037858",
+  "百慕大短裤配什么鞋？",
+  "百慕大 中长短裤 bermuda",
+  "同一条短裤，换鞋换感觉",
+  "膝盖上方的宽松短裤，配背心和勃肯鞋就很自在。想穿得利落些，把上衣换成有领衬衫，脚上穿乐福鞋。喜欢运动感，也可以试试德训鞋。",
+  "af8658 304869 f8e9ce",
+  "00:42"
+ ],
+ [
+  "https://www.douyin.com/video/7372591387113524491",
+  "亚麻能机洗、烘干吗？",
+  "亚麻怎么洗 亚麻洗护 亚麻能机洗 亚麻烘干 亚麻熨烫",
+  "洗得轻一点，留住颜色",
+  "先看衣服的洗标。允许机洗时，黑勇建议水温低于30℃，尽量避开滚筒烘干，鲜艳的颜色尤其容易显旧。想让亚麻柔软些，可以按洗标挂烫。",
+  "e9ceb0 ab4c3a 315d64",
+  "00:12"
  ]
 ];
 const micIcon='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg>'
@@ -726,16 +789,22 @@ function dictate(button){
 const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="驼色大衣怎么搭？" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
 const prompts=ids=>'<div class="prompts">'+ids.map(i=>'<button onclick="styleAnswer('+i+')">'+advice[i][1]+'<b>↗</b></button>').join('')+'</div>';
 function askStyle(){
- sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">从黑勇的公开视频里找答案。文字在本机匹配，语音由浏览器识别。非本人实时回复。</p>'+prompts([27,0,2,8,24,23,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
+ sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">从黑勇的公开视频里找答案。文字在本机匹配，语音由浏览器识别。非本人实时回复。</p>'+prompts([29,0,32,33,30,31,35,34,27,2,8,24,23,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
 }
 function findStyle(q){
  let exact=advice.findIndex(r=>r[1]===q);if(exact>=0)return exact
  let t=q.toLowerCase().replace(/[\s，。？、！?]/g,'').replace(/羊毛衫|羊绒衫/g,m=>m.slice(0,2)).replace(/西服/g,'西装').replace(/駝/g,'驼').replace(/藍/g,'蓝').replace(/絨/g,'绒').replace(/襯衫/g,'衬衫')
  if(/恢复|怎么去|怎么除|处理|补救|去掉|去球|除球/.test(t))return -1
  if(/起球|起毛|毛球/.test(t)&&/羊绒|毛衣|针织|^起球/.test(t))return 8
+ if(/亚麻/.test(t)&&/洗|烘|熨|挂烫|护理/.test(t)&&!/缩水|掉色|价格|哪里买|多少钱|链接/.test(t))return 35
  if(/洗|缩水/.test(t)&&/牛仔裤/.test(t))return 17
  if(/洗|缩水|毡化/.test(t)&&/羊绒|羊毛|毛衣/.test(t))return 9
  if(/洗|缩水|护理|修复|去球|除球|价格|链接|多少钱|哪里买|尺码|退货|库存/.test(t))return -1
+ if(/衬衫式外套|衬衫外套|overshirt/.test(t))return 29
+ if(/亚麻.*裤/.test(t))return 31
+ if(/绿色|墨绿|军绿|灰绿|一身绿/.test(t)&&/配|搭|颜色/.test(t))return 33
+ if(/百慕大|bermuda/.test(t))return 34
+ if(/徒步|越野跑/.test(t)&&/穿|羊毛|速干|短袖/.test(t))return 30
  if(/不打领带|不系领带|不戴领带|省去领带/.test(t))return 27
  if(/羊绒|毛衣/.test(t)&&/越软|手感|软硬|很硬|很软/.test(t))return 22
  if(/羊毛|毛衣/.test(t)&&/扎|刺痒/.test(t))return 23
@@ -765,7 +834,7 @@ function consult(q){
  dialog.querySelector('#draftStyle').onclick=()=>{questionBox();document.querySelector('#askHei').value=q}
 }
 function styleAnswer(i,q=''){
- const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23]][i]||[0,2]
+ const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23],[32,6],[11,20],[35,33],[29,17],[31,19],[31,29],[31,9]][i]||[0,2]
  sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class="outline" onclick="askStyle()">更多穿搭问题</button>')
  document.querySelector('.echo').textContent=q&&q!==title?'相关讲解 · '+title:title
 }
