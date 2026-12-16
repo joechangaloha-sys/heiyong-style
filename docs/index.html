@@ -45,6 +45,12 @@ dialog.sheet{width:min(100%,540px);max-width:100vw;margin:auto auto 0;border-rad
 @media(max-height:710px){.reel:not(.r0) aside{gap:3px}.reel:not(.r0) .copyLive p{display:none}.reel:not(.r0) .copyLive{height:147px}.reel:not(.r0) .vidTouch,.reel video{height:calc(100% - 147px)}.reel:not(.r0) .track{bottom:147px}}
 .r0{background-position:65% 22%}.r0 .shade{background:linear-gradient(#0008,transparent 28%,transparent 44%,#0c0c0cb0 70%,#0b0b0bfa)}.feature{background-position:68% 34%;background-size:55% auto;background-color:#181818;background-position-x:right}.feature:before{background:linear-gradient(90deg,#181818 45%,transparent 76%)}.pin1{top:66%;left:66%}.pin0{top:31%;left:80%}.pin2{top:76%;left:80%}.feedback{display:block;color:#a22f22;overflow-wrap:anywhere;margin:22px 0;text-decoration:underline}.giftCover{background-position:center 24%}
 @media(max-width:760px){.feature{background-size:cover;background-position:62% 25%}.feature:before{background:linear-gradient(transparent 34%,#000c)}.pin0{left:68%;top:36%}.pin1{left:37%;top:55%}.pin2{left:65%;top:56%}}
+.winterEdit,.watchSource{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;text-align:left;padding:22px 5%;background:linear-gradient(115deg,#182633,#32475a);color:#fff;font-size:13px;text-decoration:none;margin:0 0 18px}
+.winterEdit strong{display:block;font:500 28px/1.7 'Songti SC',serif;letter-spacing:.08em}
+.winterEdit i{font:12px Georgia;letter-spacing:.15em;color:#f1cc9d}
+.winterEdit b,.watchSource span{white-space:nowrap}
+.watchSource{margin:12px 0;background:#ede7de;color:#292521;padding:17px 4%}
+@media(max-width:380px){.winterEdit,.watchSource{font-size:12px;padding:16px 10px;gap:4px}}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="ranks()">周榜</button></nav><button id=player onclick="ranks()"></button></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const Q=[[0, "定制一套西装，最重要的是什么？", ["颜色", "面料", "剪裁", "品牌"], 1, "黑勇在《繁花》里给出的次序是面料、剪裁、颜色。选西装时，先摸布样，再上身试肩线。", 0], [1, "这件羊毛 T 恤适合你吗？", ["全部机洗", "好衣服愿意手洗", "送去专业洗衣店"], -1, "你平时怎么洗衣服？", 1], [2, "2027 春夏巴黎时装周，哪种颜色占比最高？", ["黑色", "白色", "蓝色", "红色"], 0, "按黑勇这次的统计，黑色占 39.7%，白色占 23.7%。试试用一件白衬衫把全黑造型提亮。", 3], [0, "在黑勇的西装排序里，什么排第二？", ["面料", "品牌", "颜色", "剪裁"], 3, "面料之后看剪裁。扣上纽扣，看看领口是否贴合，前襟是否拉出褶皱。", 0], [1, "视频中这件羊毛 T 恤的纤维细度是多少？", ["19微米", "15.5微米", "21微米"], 1, "黑勇说的是这件 15.5 微米的羊毛 T 恤，别把这个数值套用到其他款式。", 1], [2, "占比第二的白色，在这次统计中占多少？", ["23.7%", "39.7%", "17.3%"], 0, "黑勇给出的白色占比为 23.7%。搭配时可以让白色靠近面部。", 4], [0, "按黑勇的次序，哪项排在剪裁之后？", ["面料", "颜色", "肩宽"], 1, "在这三项里颜色排第三。喜欢的颜色也要结合面料的光泽、垂感一起看。", 0], [1, "黑勇建议怎样洗这件羊毛 T 恤？", ["常规机洗", "高温浸泡", "手洗"], 2, "这件细羊毛 T 恤建议手洗。自己的衣物请核对洗标。", 1], [2, "黑勇这次看了多少位设计师的秀？", ["50位", "95位", "125位"], 1, "他在开场交代了样本范围，涉及 95 位设计师、4,000 多套造型。", 4], [0, "黑勇用哪种面料举例说明冬季的起毛效果？", ["法兰绒", "亚麻", "真丝"], 0, "《繁花的西装》原作 00:51，他用身上的法兰绒示范起毛表面。下方短片回顾三项选择顺序。", 0], [1, "洗片中这件羊毛 T 恤，黑勇特别提醒避开什么？", ["手洗", "清水", "热水"], 2, "片中明确提醒避免热水，实际水温请以这件衣服的洗标为准。", 1], [2, "黑勇列出的颜色里，哪种同比增长最快？", ["黑色", "金色", "橙色"], 1, "别被占比带跑了。黑色占比最高，金色增速最快。原作 02:30–02:35 提到金色出现 55 次，增长 340%。短片展示的是占比。", 6], [0, "黑勇在原作中把华达呢归入哪种组织？", ["平纹", "缎纹", "斜纹"], 2, "原作 01:03 讲到紧密的斜纹。下方短片是本期的西装挑选原则。", 9], [1, "按片中说法，15.5 微米约是发丝粗细的多少？", ["四分之一", "二分之一", "两倍"], 0, "这是黑勇为了形容纤维细度所用的比喻。", 1], [2, "黑勇在黑白之外还提到了哪组重点色？", ["银、灰、金", "红、紫、绿、黄", "只有蓝色"], 1, "片中 00:24 左右，他接着列出红色、紫色、绿色和黄色。", 6], [0, "黑勇用哪部剧引出了定制西装的话题？", ["繁花", "狂飙", "流金岁月"], 0, "黑勇从《繁花》中挑西装的情节，讲到如何判断一套西装。", 0], [1, "黑勇说这件羊毛 T 恤机洗容易出现什么情况？", ["变长两倍", "被刮坏", "自动变白"], 1, "片中说机洗容易刮坏。购前核对洗标，避免把不符合习惯的衣服带回家。", 2], [2, "图表里的秀场造型有多少套？", ["400多套", "4000多套", "4万多套"], 1, "圆环图中央标出了 4,000 多套造型。统计口径是黑勇在这期视频里的样本。", 3], [3, "拿不准买什么颜色时，黑勇在 The Row 这期先推荐什么？", ["黑色", "紫色", "湖蓝色"], 0, "他的第一个建议是黑色搭黑色，也可以靠不同的面料做出层次。", 3], [3, "The Row 这期，黑勇如何形容喜欢的色调？", ["抢眼", "明快", "安静"], 2, "他用安静来形容米白、奶油色、棕色等色调。", 5], [3, "除了黑白和棕色，黑勇还特意夸了哪种颜色？", ["荧光绿", "红色", "亮紫色"], 1, "他很喜欢这个品牌用的红色。可以把红色留给一个小配件。", 6], [3, "黑勇认为 The Row 宽松轮廓的关键是什么？", ["有结构", "尽量买大两码", "全靠腰带"], 0, "他强调宽大的衣服仍有结构。试穿时看肩膀和衣摆如何落下。", 7], [3, "黑勇在 The Row 这期特别提到哪类鞋？", ["细高跟", "厚底靴", "平底鞋"], 2, "他认为平底鞋让整体更酷、更放松。", 8], [3, "片中哪种颜色被归入安静的色调？", ["荧光黄", "奶油色", "亮橙色"], 1, "他把奶油色、白色和棕色都放在这一组里。", 5], [3, "黑勇怎样形容片中平底鞋带来的感觉？", ["松弛", "正式", "隆重"], 0, "他用 laid-back 来形容穿平底鞋的感觉。", 8], [3, "The Row 这一期的结尾，黑勇反复提到哪种气质？", ["神秘", "严肃", "自信"], 2, "他从两位创始人的成长经历讲到自信，最后又落到穿衣的人身上。", 7], [3, "黑勇觉得 The Row 的配饰带有哪种味道？", ["学院风", "嬉皮士风", "航海风"], 1, "在平底鞋之后，他用嬉皮士的时髦感形容配饰。", 6], [3, "黑勇在片中举的同色搭配是哪组？", ["黑配黑", "蓝配蓝", "绿配绿"], 0, "整身同色时，仍然可以靠材质和轮廓做出变化。", 3], [3, "The Row 两位创始人小时候有什么共同经历？", ["做裁缝", "学建筑", "当童星"], 2, "他从两人的童星经历谈起，解释自己对品牌气质的理解。", 7], [3, "黑勇把 The Row 的设计看作什么的投射？", ["销量", "内心", "季节"], 1, "他把设计与创始人内心的自信联系起来。选择适合自己的表达就好。", 7]],media=["66cc9218e5cc625d.mp4", "8478e97d2902a7f1.mp4", "728bebd6a5afadc9.mp4", "b8b06140eace33df.mp4"],cover="f4060e905b00c1fa.jpg",urls=["https://www.douyin.com/video/7318832997824810267", "https://www.douyin.com/video/7388917113156635941", "https://www.douyin.com/video/7701701349305751970", "https://www.douyin.com/video/7307254377641757991"],labels=['你比黑勇懂穿吗？','这件衣服值得买吗？','巴黎时装周竞猜','The Row · 松弛感'],titles=['穿搭小白','面料学徒','衣品达人','时尚买手','首席造型师','黑勇关门弟子'],levels=[0,30,80,150,220,290],items=[
@@ -52,9 +58,59 @@ const Q=[[0, "定制一套西装，最重要的是什么？", ["颜色", "面料
 const main=document.querySelector('main'),key='hy-issue-01',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),date=new Date(),day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000),week=day-(date.getDay()+6)%7;
 let db={u:0,users:[{name:'我',log:[],saved:[]}]},persist=true;try{db=JSON.parse(localStorage.getItem(key))||db}catch{persist=false}
 const user=()=>db.users[db.u],save=()=>{try{localStorage.setItem(key,JSON.stringify(db))}catch{persist=false}},pts=(u,w=false)=>u.log.reduce((s,r)=>s+(!w||r.d>=week?r.p:0),0),lv=u=>levels.filter(n=>n<=pts(u)).length-1;
-let seq=[],at=0,session=[],mode='',today=[0,1,2,...[0,1,2].map(i=>3+((day*3+i)%27))];
+const edits = [
+ [
+  "https://www.douyin.com/video/7466266035033787688",
+  "00:03",
+  "丝羊绒",
+  "黑勇身上这件丝羊绒，哪种纤维占七成？",
+  [
+   "桑蚕丝",
+   "羊绒",
+   "羊毛"
+  ],
+  1,
+  "这件针织衫用七成羊绒、三成桑蚕丝。用手背轻轻蹭一下，感受丝的滑和羊绒的柔。别的款式，记得再看成分标。",
+  -1
+ ],
+ [
+  "https://www.douyin.com/video/7463817392527789327",
+  "00:29",
+  "驼色大衣",
+  "穿驼色大衣，想在脸旁添一抹冷色，选哪件衬衫？",
+  [
+   "浅蓝牛仔衬衫",
+   "米杏衬衫",
+   "焦糖色衬衫"
+  ],
+  0,
+  "把浅蓝衬衫的领尖露在驼色翻领里。站到窗边，对比一下扣上和敞开大衣时，哪种更衬你的肤色。",
+  3
+ ],
+ [
+  "https://www.douyin.com/video/7457180894764256547",
+  "00:16",
+  "冬日外套",
+  "翻领宽大、衣长到臀，能配领带也能配牛仔裤。是哪件？",
+  [
+   "长款风衣",
+   "绗缝马甲",
+   "海军短大衣"
+  ],
+  2,
+  "认海军短大衣，先看大翻领，再看下摆。上班搭衬衫和领带，周末换成针织衫，领口就放松了。",
+  5
+ ]
+];
+const firstEdit=Q.length,editIds=edits.map(([url,time,topic,t,a,k,e,p])=>Q.push([6,t,a,k,e,p])-1);
+const editFor=i=>edits[i-firstEdit],featured=editIds[day%editIds.length];
+function sourceCard(i){
+ const [url,time,topic]=editFor(i);
+ return '<a class="watchSource" href="'+url+'" target="_blank" rel="noopener noreferrer"><span>黑勇讲'+topic+'　·　'+time+'</span>抖音原片 ↗</a>'
+}
+let seq=[],at=0,session=[],mode='',today=[0,1,2,featured,...[0,1].map(i=>3+((day*2+i)%(firstEdit-3)))];
 const photos=["fc1f8ce77a5d0bdb.jpg", "5d4cbb2059b44bb0.jpg", "f5a72ce699daa8bc.jpg", "fc478bd9634bdd38.jpg", "e9897c2f4b684fff.jpg"];
-function start(g){seq=g===4?today:g===5?[0,1,2]:Q.map((q,i)=>q[0]===g?i:-1).filter(i=>i>=0);streak=topRun=0;at=0;session=[];mode=labels[g]|| (g===4?'今日挑战':'三题速玩');ask()}
+function start(g){seq=g===4?today:g===5?[0,1,2]:Q.map((q,i)=>q[0]===g?i:-1).filter(i=>i>=0);streak=topRun=0;at=0;session=[];mode=g===6?'冬日衣橱':labels[g]|| (g===4?'今日挑战':'三题速玩');ask()}
 function prod(p){let [n,d,c]=items[p];return `<div class=prod>${goods(p)}<div><b>${n}</b><small>${d}</small></div><button onclick="toggle(${p},this)">${user().saved.includes(p)?'已收藏':'＋ 收藏'}</button></div>`}
 function toggle(p,b){let s=user().saved,i=s.indexOf(p);if(i<0)s.push(p);else s.splice(i,1);save();b.textContent=i<0?'已收藏':'＋ 收藏';if(document.getElementById('closet'))savedOnly()}
 function answer(j){let i=seq[at],[g,t,a,k,e,p]=Q[i],u=user(),repeat=u.log.some(r=>r.i===i&&r.d===day),points=repeat?0:k===j?10:2;
@@ -62,7 +118,7 @@ if(!repeat)u.log.push({i,d:day,p:points});session.push({i,j,points});save();
 let heading=k<0?['这件可能不适合你','愿意手洗，可以进一步考虑','先问洗衣店，再决定'][j]:j===k?'答对了 · '+a[k]:'参考答案 · '+a[k];
 if(k<0){e=['如果只接受机洗，先跳过这件。可另找洗标明确允许机洗的棉 T 恤。','这件建议手洗，避免热水。下单前再核对实物洗标。','视频里没有确认专业洗护方式。请先确认洗标与店家的处理方式，暂不推荐购买。'][j];p=[2,1,-1][j]}
 let clip=media[g],ranges={18:2,19:9,20:17,21:21,22:28,23:9,24:30,25:43,26:37,27:3,28:43,29:50};
-show(`<div class=line><button onclick="home()"> 退出挑战</button><span>${at+1} / ${seq.length}　·　${repeat?'今日已计分':'＋'+points+' 分'}</span></div><div class="grid result"><div>${clip?'<video id=lesson playsinline controls preload=metadata src="'+clip+'"></video><div class=caption>轻触播放，默认静音　·　黑勇讲解　/　'+['繁花的西装','羊毛 T 恤怎么洗','巴黎时装周','The Row'][g]+'</div>':'<div class=box>视频暂未载入</div>'}</div><div class=panel>${streak?'<span class=streak>✳　连对 × '+streak+'</span> ':''}${k===j?'<span class=burst>'+Array.from({length:16},(_,i)=>'<i style="--a:'+i*22.5+'deg"></i>').join('')+'</span>':''}<small>你的选择　${a[j]}</small><h2>${heading}</h2><p>${e}</p>${g===2?'<small>黑勇统计 · 黑 39.7%　白 23.7%</small><div class=hist><div style="width:39.7%;background:black"></div></div><div class=hist><div style="width:23.7%;background:white"></div></div>':''}${p<0?'':'<div class=tag>搭配参考 · 示例商品</div>'+prod(p)}<button class=primary onclick="advance()">${at+1===seq.length?'查看成绩':'下一题　'}</button>${urls[g]?'<a class=sub target=_blank rel=noopener href="'+urls[g]+'">打开抖音原作 </a>':''}</div></div>`);
+show(`<div class=line><button onclick="home()"> 退出挑战</button><span>${at+1} / ${seq.length}　·　${repeat?'今日已计分':'＋'+points+' 分'}</span></div><div class="grid result"><div>${editFor(i)?sourceCard(i):clip?'<video id=lesson playsinline controls preload=metadata src="'+clip+'"></video><div class=caption>轻触播放，默认静音　·　黑勇讲解　/　'+['繁花的西装','羊毛 T 恤怎么洗','巴黎时装周','The Row'][g]+'</div>':'<div class=box>视频暂未载入</div>'}</div><div class=panel>${streak?'<span class=streak>✳　连对 × '+streak+'</span> ':''}${k===j?'<span class=burst>'+Array.from({length:16},(_,i)=>'<i style="--a:'+i*22.5+'deg"></i>').join('')+'</span>':''}<small>你的选择　${a[j]}</small><h2>${heading}</h2><p>${e}</p>${g===2?'<small>黑勇统计 · 黑 39.7%　白 23.7%</small><div class=hist><div style="width:39.7%;background:black"></div></div><div class=hist><div style="width:23.7%;background:white"></div></div>':''}${p<0?'':'<div class=tag>搭配参考 · 示例商品</div>'+prod(p)}<button class=primary onclick="advance()">${at+1===seq.length?'查看成绩':'下一题　'}</button>${urls[g]?'<a class=sub target=_blank rel=noopener href="'+urls[g]+'">打开抖音原作 </a>':''}</div></div>`);
 let v=document.getElementById('lesson');if(v){if(ranges[i])v.currentTime=ranges[i];v.onplaying=()=>{v.controls=false};v.onpause=()=>{v.controls=true};v.onclick=()=>{if(!v.paused)v.pause()};v.muted=true;v.controls=true;v.onplaying=null;v.onclick=null}}
 function ranks(){let u=user(),l=lv(u),team=db.users.slice().sort((a,b)=>pts(b,true)-pts(a,true));show(`<div class=quiz><h2>本周好友榜</h2><p class=sub>同一设备轮流玩 · 每周一重新排名 · 消费不加分</p><div class=box><b>${esc(u.name)}　/　${titles[l]}</b><div class=num>${pts(u)} 分</div>${l<5?'距「'+titles[l+1]+'」还差 '+(levels[l+1]-pts(u))+' 分':'已达到最高等级'}</div>${team.map((o,i)=>`<div class="line rank"><span>${team.findIndex(x=>pts(x,true)===pts(o,true))+1}　${esc(o.name)} · ${pts(o,true)} 分</span><button class=pill onclick="db.u=${db.users.indexOf(o)};save();home()">${o===u?'继续挑战':'切换玩家'}</button></div>`).join('')}<form class=line onsubmit="add(event)"><input name=nick aria-label=昵称 placeholder="好友昵称" maxlength=12 required><button class=pill>加入挑战</button></form><div class=tag id=msg></div><button class=primary onclick="share()">生成微信分享文案</button><button class=outline onclick="gifts()">寻宝与我的礼物　</button><div id=share></div><details><summary>六级称号</summary>${titles.map((v,i)=>v+'　'+levels[i]+' 分').join('<br>')}</details></div>`,2)}
 function add(ev){ev.preventDefault();let name=ev.target.elements.nick.value.trim();if(!name||db.users.some(u=>u.name===name)){document.querySelector('#msg').textContent='请输入未使用的昵称';return}db.u=db.users.push({name,saved:[],log:[]})-1;save();home()}
@@ -80,10 +136,10 @@ function show(html,n=0){
 function ask(){
  let [g,t,a,k,e]=Q[seq[at]],i=seq[at],visual=i===2,art=[photos[0],photos[1],shots.look,shots.black][g];
  show(`<div class=hud><button onclick="home()" aria-label="退出挑战">×</button><div>${mode}<div class=meter>${seq.map((_,j)=>'<b class="'+(j<at?'done':j==at?'now':'')+'"></b>').join('')}</div></div><span>${num(at+1)} / ${num(seq.length)}</span></div>
- <div class="game ${visual?'colour':''}"><div class=questionPic>${chapter(g)}<div><em>0${g+1}</em>　${themes[g]}</div></div><div class=quizBody>
- <div class=meta>${k<0?'洗护习惯 · 无标准答案':icons[g]+'挑战 · 单选'}<span>${streak?'连对 × '+streak:'HEI YONG'}</span></div>
+ <div class="game ${visual?'colour':''}"><div class=questionPic>${chapter(editFor(i)?[1,3,0][(i-firstEdit)%3]:g)}<div><em>0${editFor(i)?5:g+1}</em>　${editFor(i)?'WINTER EDIT':themes[g]}</div></div><div class=quizBody>
+ <div class=meta>${k<0?'洗护习惯 · 无标准答案':(editFor(i)?'冬日衣橱':icons[g]+'挑战')+' · 单选'}<span>${streak?'连对 × '+streak:'HEI YONG'}</span></div>
  <h1>${t}</h1>${k<0?'<p>'+e+'</p>':''}<div class="answers ${visual?'looks':''}">${a.map((v,j)=>`<button class=opt onclick="choose(${j},this)">${visual?'<img alt="" src="'+[shots.black,shots.snow,shots.blue,shots.red][j]+'">':''}<span class=letter>${'ABCD'[j]}</span><span>${v}</span><span class=arrow></span></button>`).join('')}</div>
- <small>选完看原片　·　${k<0?'参与得 2 分':'首次答对得 10 分'}</small></div></div>`);
+ <small>选完看解析　·　${k<0?'参与得 2 分':'首次答对得 10 分'}</small></div></div>`);
 }
 function choose(j,btn){if(locked)return;locked=true;let s=stamp,k=Q[seq[at]][3];btn.classList.add('chosen');if(k>=0){streak=k===j?streak+1:0;topRun=Math.max(topRun,streak)}
  setTimeout(()=>{if(s===stamp)answer(j)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:250)}
@@ -122,7 +178,8 @@ function magazine(){
  <button class=host onclick="meet()"><img alt="" src="${shots.coach}"><span>黑勇讲穿搭<small>看视频　▶</small></span></button>
  <div class=credit>《繁花》讲解片段</div></div></div>
  <div class=featureNav><button onclick="match()"><i>01</i><span>看细节，猜全貌<small>三轮眼力赛</small></span><b></b></button><button onclick="wardrobe()"><i>02</i><span>今天你来做造型<small>四件单品，搭一身</small></span><b></b></button><button onclick="gifts()"><i>03</i><span>衣橱寻宝赢礼物<small>集齐三枚印章</small></span><b></b></button></div>
- <div class=section><h2><em>The Edit</em>　挑一场挑战</h2><span>已答　${done.size} / 30</span></div>
+ <div class=section><h2><em>The Edit</em>　挑一场挑战</h2><span>已答　${done.size} / ${Q.length}</span></div>
+ <button class=winterEdit onclick="start(6)"><span><i>WINTER EDIT　/　01</i><strong>冬日衣橱</strong>丝羊绒 · 驼色配蓝 · 海军短大衣</span><b>玩三题　↗</b></button>
  <div class=gallery>${picks.map((v,g)=>`<button onclick="start(${g})"><div class=art>${chapter(g)}<b></b></div><div class=meta>0${g+1}　 ${themes[g]} <span>${Q.filter((q,i)=>q[0]===g&&done.has(i)).length} / ${Q.filter(q=>q[0]===g).length}</span></div><h3>${v}</h3></button>`).join('')}</div>
  <details><summary>玩法与图片来源　＋</summary><p>每天每题首次参与得 2 分，知识题答对再加 8 分。习惯无对错，不中断连对。重复答题、搭配、收藏、消费均不额外加分。每日六题含三道招牌题和三道轮换题。</p><p>黑勇讲解取自原视频和录屏。多道题共用主题短片，延伸题可按解析时间回看。主题插图和单品为 AI 概念图。搭配建议由演示团队编写，商品均未核实库存。</p></details>`);
 }
@@ -268,14 +325,15 @@ function questionBox(){sheet('直播提问','<h2>想问黑勇什么？</h2><text
 async function copyNote(b){let box=document.querySelector('#askHei');if(!box.value.trim())return box.focus();try{await navigator.clipboard.writeText(box.value);b.innerText='已复制，去直播间粘贴'}catch{box.select();b.innerText='请长按选中文字复制'}}
 function piece(p){sheet('本期单品','<div class=displayPiece>'+goods(p)+'<div><h3>'+items[p][0]+'</h3><p>'+items[p][1]+'</p></div></div><small>AI 示意商品 · 款式及库存待确认</small><button class=primary onclick="heart('+p+');piece('+p+')">'+(user().saved.includes(p)?'移出心选':'加入心选')+'</button>'+external(p))}
 function poll(j){
- let i=j?[0,1,2,18][j-1]:today[3+(day%3)],q=Q[i];feedQuestion=i;
+ let i=j?[0,1,2,18][j-1]:featured,q=Q[i];feedQuestion=i;
  sheet('随堂一题','<h2>'+q[1]+'</h2>'+(q[3]<0?'<p>'+q[4]+'</p>':'')+q[2].map((s,b)=>'<button class=pickLive onclick="resolvePoll('+b+')"><i>'+'ABCD'[b]+'</i>'+s+'</button>').join(''))
 }
 function resolvePoll(b){
  let i=feedQuestion,[g,t,a,k,e,p]=Q[i],u=user(),points=u.log.some(r=>r.i===i&&r.d===day)?0:k===b?10:2;
  if(points){u.log.push({i,d:day,p:points});save();document.querySelector('.points').innerText='✳　'+pts(u)+' 分'}
- let heading=k<0?['这件可能不适合你','可以进一步考虑','先问洗衣店'][b]:k===b?'答对了，'+a[k]:'黑勇的答案是'+a[k]
+ let heading=k<0?['这件可能不适合你','可以进一步考虑','先问洗衣店'][b]:k===b?'答对了，'+a[k]:'参考答案 · '+a[k]
  if(k<0){e=['只机洗的话，先看洗标明确允许机洗的棉 T 恤。','这件细羊毛 T 恤建议手洗，避免热水。请核对实物洗标。','这段没有说明能否专业洗护，建议先核对洗标。'][b];p=[2,1,-1][b]}
+ if(editFor(i))return sheet(points?'冬日衣橱　＋'+points+' 分':'今日已参与','<h2>'+heading+'</h2><p>'+e+'</p>'+sourceCard(i)+'<button class=primary onclick="this.closest(\'dialog\').close();start(6)">挑战冬日三题</button>')
  sheet(points?'本次 +'+points+' 分':'今日已参与','<h2>'+heading+'</h2><p>'+e+'</p>'+(p>=0?'<button class=displayPiece onclick="piece('+p+')">'+goods(p)+'<span>'+items[p][0]+'<small>看搭配细节 · 示例商品</small></span></button>':'')+'<button class=primary onclick="this.closest(\'dialog\').close();jump('+(g+1)+')">看黑勇讲这个主题</button>')
 }
 function mine(){show('<div class=quiz><h2>'+esc(user().name)+'的穿搭笔记</h2><p>'+titles[lv(user())]+'　·　'+pts(user())+' 分</p><button class=primary onclick="savedOnly()">我的心选　'+user().saved.length+'</button><button class=outline onclick="questionBox()">直播提问草稿</button><button class=outline onclick="gifts()">我的礼物</button><button class=outline onclick="ranks()">本周好友榜</button><p>进度只保存在当前浏览器。</p><a class=feedback href="mailto:contact@heiyongstyle.com">意见反馈 · contact@heiyongstyle.com</a></div>',2)}
