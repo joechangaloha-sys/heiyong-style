@@ -74,6 +74,18 @@ dialog.sheet{width:min(100%,540px);max-width:100vw;margin:auto auto 0;border-rad
 .sourceLook{display:inline-flex;align-items:center;min-height:44px;color:#211e1b;font-weight:600;text-underline-offset:5px;margin-bottom:7px}
 @media(max-height:650px){.r0 .copyLive{bottom:3%}.r0 .copyLive h1{margin:7px 0}.r0 .atelier{margin:7px 0 0}}
 .liveHead .styleMark{font-size:14px;letter-spacing:.06em}
+.atelier .micBtn,.copyLive .atelier .micBtn,.sheet .micBtn{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:none;color:#33291e;border-radius:50%;flex-shrink:0}
+.sheet .micBtn:not(:empty):not(.atelier button){width:auto;gap:6px;border-radius:24px;background:#eee8df;padding:0 16px;font-size:14px}
+.voicePad::backdrop{background:#100f0e88;backdrop-filter:blur(5px)}
+.sheet.voicePad .voiceInfo,.voiceState{font:14px/1.55 system-ui;color:#655949}
+.voicePad textarea{font:16px/1.6 system-ui;color:#171615;resize:vertical;min-height:84px}
+.voiceState{margin:10px 0;min-height:23px}
+.voicePad .record:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px}
+.voicePad .record[hidden]{display:none}
+.voicePad .record.hot{background:#a43120;color:#fff}
+.voicePad button:disabled{opacity:.45;cursor:default}
+.voicePad .viaKeys{width:100%;font-size:14px;text-align:center;min-height:44px;margin-top:6px}
+@media(max-width:375px){.atelier input::placeholder{font-size:12px}.atelier input{padding-left:6px}}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="ranks()">周榜</button></nav><button id=player onclick="ranks()"></button></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const Q=[[0, "定制一套西装，最重要的是什么？", ["颜色", "面料", "剪裁", "品牌"], 1, "黑勇在《繁花》里给出的次序是面料、剪裁、颜色。选西装时，先摸布样，再上身试肩线。", 0], [1, "这件羊毛 T 恤适合你吗？", ["全部机洗", "好衣服愿意手洗", "送去专业洗衣店"], -1, "你平时怎么洗衣服？", 1], [2, "2027 春夏巴黎时装周，哪种颜色占比最高？", ["黑色", "白色", "蓝色", "红色"], 0, "按黑勇这次的统计，黑色占 39.7%，白色占 23.7%。试试用一件白衬衫把全黑造型提亮。", 3], [0, "在黑勇的西装排序里，什么排第二？", ["面料", "品牌", "颜色", "剪裁"], 3, "面料之后看剪裁。扣上纽扣，看看领口是否贴合，前襟是否拉出褶皱。", 0], [1, "视频中这件羊毛 T 恤的纤维细度是多少？", ["19微米", "15.5微米", "21微米"], 1, "黑勇说的是这件 15.5 微米的羊毛 T 恤，别把这个数值套用到其他款式。", 1], [2, "占比第二的白色，在这次统计中占多少？", ["23.7%", "39.7%", "17.3%"], 0, "黑勇给出的白色占比为 23.7%。搭配时可以让白色靠近面部。", 4], [0, "按黑勇的次序，哪项排在剪裁之后？", ["面料", "颜色", "肩宽"], 1, "在这三项里颜色排第三。喜欢的颜色也要结合面料的光泽、垂感一起看。", 0], [1, "黑勇建议怎样洗这件羊毛 T 恤？", ["常规机洗", "高温浸泡", "手洗"], 2, "这件细羊毛 T 恤建议手洗。自己的衣物请核对洗标。", 1], [2, "黑勇这次看了多少位设计师的秀？", ["50位", "95位", "125位"], 1, "他在开场交代了样本范围，涉及 95 位设计师、4,000 多套造型。", 4], [0, "黑勇用哪种面料举例说明冬季的起毛效果？", ["法兰绒", "亚麻", "真丝"], 0, "《繁花的西装》原作 00:51，他用身上的法兰绒示范起毛表面。下方短片回顾三项选择顺序。", 0], [1, "洗片中这件羊毛 T 恤，黑勇特别提醒避开什么？", ["手洗", "清水", "热水"], 2, "片中明确提醒避免热水，实际水温请以这件衣服的洗标为准。", 1], [2, "黑勇列出的颜色里，哪种同比增长最快？", ["黑色", "金色", "橙色"], 1, "别被占比带跑了。黑色占比最高，金色增速最快。原作 02:30–02:35 提到金色出现 55 次，增长 340%。短片展示的是占比。", 6], [0, "黑勇在原作中把华达呢归入哪种组织？", ["平纹", "缎纹", "斜纹"], 2, "原作 01:03 讲到紧密的斜纹。下方短片是本期的西装挑选原则。", 9], [1, "按片中说法，15.5 微米约是发丝粗细的多少？", ["四分之一", "二分之一", "两倍"], 0, "这是黑勇为了形容纤维细度所用的比喻。", 1], [2, "黑勇在黑白之外还提到了哪组重点色？", ["银、灰、金", "红、紫、绿、黄", "只有蓝色"], 1, "片中 00:24 左右，他接着列出红色、紫色、绿色和黄色。", 6], [0, "黑勇用哪部剧引出了定制西装的话题？", ["繁花", "狂飙", "流金岁月"], 0, "黑勇从《繁花》中挑西装的情节，讲到如何判断一套西装。", 0], [1, "黑勇说这件羊毛 T 恤机洗容易出现什么情况？", ["变长两倍", "被刮坏", "自动变白"], 1, "片中说机洗容易刮坏。购前核对洗标，避免把不符合习惯的衣服带回家。", 2], [2, "图表里的秀场造型有多少套？", ["400多套", "4000多套", "4万多套"], 1, "圆环图中央标出了 4,000 多套造型。统计口径是黑勇在这期视频里的样本。", 3], [3, "拿不准买什么颜色时，黑勇在 The Row 这期先推荐什么？", ["黑色", "紫色", "湖蓝色"], 0, "他的第一个建议是黑色搭黑色，也可以靠不同的面料做出层次。", 3], [3, "The Row 这期，黑勇如何形容喜欢的色调？", ["抢眼", "明快", "安静"], 2, "他用安静来形容米白、奶油色、棕色等色调。", 5], [3, "除了黑白和棕色，黑勇还特意夸了哪种颜色？", ["荧光绿", "红色", "亮紫色"], 1, "他很喜欢这个品牌用的红色。可以把红色留给一个小配件。", 6], [3, "黑勇认为 The Row 宽松轮廓的关键是什么？", ["有结构", "尽量买大两码", "全靠腰带"], 0, "他强调宽大的衣服仍有结构。试穿时看肩膀和衣摆如何落下。", 7], [3, "黑勇在 The Row 这期特别提到哪类鞋？", ["细高跟", "厚底靴", "平底鞋"], 2, "他认为平底鞋让整体更酷、更放松。", 8], [3, "片中哪种颜色被归入安静的色调？", ["荧光黄", "奶油色", "亮橙色"], 1, "他把奶油色、白色和棕色都放在这一组里。", 5], [3, "黑勇怎样形容片中平底鞋带来的感觉？", ["松弛", "正式", "隆重"], 0, "他用 laid-back 来形容穿平底鞋的感觉。", 8], [3, "The Row 这一期的结尾，黑勇反复提到哪种气质？", ["神秘", "严肃", "自信"], 2, "他从两位创始人的成长经历讲到自信，最后又落到穿衣的人身上。", 7], [3, "黑勇觉得 The Row 的配饰带有哪种味道？", ["学院风", "嬉皮士风", "航海风"], 1, "在平底鞋之后，他用嬉皮士的时髦感形容配饰。", 6], [3, "黑勇在片中举的同色搭配是哪组？", ["黑配黑", "蓝配蓝", "绿配绿"], 0, "整身同色时，仍然可以靠材质和轮廓做出变化。", 3], [3, "The Row 两位创始人小时候有什么共同经历？", ["做裁缝", "学建筑", "当童星"], 2, "他从两人的童星经历谈起，解释自己对品牌气质的理解。", 7], [3, "黑勇把 The Row 的设计看作什么的投射？", ["销量", "内心", "季节"], 1, "他把设计与创始人内心的自信联系起来。选择适合自己的表达就好。", 7]],media=["66cc9218e5cc625d.mp4", "8478e97d2902a7f1.mp4", "728bebd6a5afadc9.mp4", "b8b06140eace33df.mp4"],cover="f4060e905b00c1fa.jpg",urls=["https://www.douyin.com/video/7318832997824810267", "https://www.douyin.com/video/7388917113156635941", "https://www.douyin.com/video/7701701349305751970", "https://www.douyin.com/video/7307254377641757991"],labels=['你比黑勇懂穿吗？','这件衣服值得买吗？','巴黎时装周竞猜','The Row · 松弛感'],titles=['穿搭小白','面料学徒','衣品达人','时尚买手','首席造型师','黑勇关门弟子'],levels=[0,30,80,150,220,290],items=[
@@ -542,12 +554,154 @@ const advice=[
   "黑勇介绍的 Anouk Yve 分配法是六成买经典款，两成买当季款，一成尝试新风格，另一成留给干洗、修补和改尺寸。",
   "57453c b99979 e8d6bc",
   "00:09"
+ ],
+ [
+  "https://www.douyin.com/video/7437885928489684259",
+  "羊绒衫越软越好吗？",
+  "绒面 手感 软硬 越软 羊绒衫很硬",
+  "摸完软硬，再看绒面",
+  "黑勇提醒，刚上手的柔软度也受后整理影响。再看看表面的绒毛有多长。短绒面起初可能偏硬，穿一阵才渐渐变软。",
+  "d2c5b3 f5eddf 665b55",
+  "00:23"
+ ],
+ [
+  "https://www.douyin.com/video/7428992265898462464",
+  "毛衣扎人，里面穿什么？",
+  "毛衣扎 扎人 刺痒 毛衣里面 羊毛扎",
+  "让衬衫隔在皮肤和毛衣之间",
+  "黑勇建议，羊毛有些扎的时候，先在里面加件 T 恤或衬衫。针织有弹性又不太挡风，适合放在大衣和内搭之间。",
+  "e5e3da a1a4a6 45474b",
+  "00:45"
+ ],
+ [
+  "https://www.douyin.com/video/7428623684358720825",
+  "一身灰，怎么穿得有精神？",
+  "一身灰 全灰 灰色叠穿 灰色怎么搭 灰色配什么",
+  "把亮色缩到一副眼镜",
+  "黑勇用深浅不同的灰色做底，再戴一副绿色眼镜。先让整身颜色连起来，最后用一点绿把视线引向脸。",
+  "b8b7b4 575859 587451",
+  "00:49"
+ ],
+ [
+  "https://www.douyin.com/video/7427511502413892899",
+  "Suede 一定是鹿皮吗？",
+  "suede 麂皮 鹿皮 翻毛皮",
+  "先看表面，再看原料",
+  "黑勇用自己穿的羊皮外套说明，Suede 说的是皮革表面的处理效果。想知道用了哪种皮，得再看成分说明。",
+  "885638 ba9573 e1cbb1",
+  "00:08"
+ ],
+ [
+  "https://www.douyin.com/video/7418222525080980763",
+  "青年布和牛仔布怎么分？",
+  "青年布 chambray 牛仔布",
+  "把衬衫的袖口翻过来",
+  "黑勇对照了两种蓝布。平纹青年布正反面看起来接近，经典斜纹牛仔布则常见正面蓝、背面偏白。",
+  "617d96 afc4d6 f1ede2",
+  "00:50"
+ ],
+ [
+  "https://www.douyin.com/video/7410445657506450728",
+  "不打领带怎么配蓝西装？",
+  "不打领带 不戴领带 不系领带 浅蓝衬衫",
+  "浅蓝衬衫，让领口过渡更自然",
+  "黑勇观察到，藏青西装里露出白衬衫，胸前的 V 形会很醒目。省去领带时，他更喜欢浅蓝衬衫和深蓝西装之间柔和的过渡。",
+  "152439 accbe1 f4f3ed",
+  "00:20"
+ ],
+ [
+  "https://www.douyin.com/video/7410074827958095123",
+  "袜头磨脚，买袜子看哪里？",
+  "袜头 袜子磨脚 缝口 买袜子",
+  "摸一摸脚趾上方的接缝",
+  "黑勇示范用手摸袜头和脚背相接的地方。若能摸到一道突起，穿进鞋里可能不舒服。可以拿接缝平整的款式比一比。",
+  "c7bda8 6b3239 464849",
+  "00:04"
  ]
 ];
-const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="驼色大衣，里面穿什么？" enterkeyhint="search"><button aria-label="找黑勇的讲解">↗</button></form>`;
+const micIcon='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg>'
+const micButton=(label='')=>'<button type="button" class="micBtn" aria-label="语音输入" onclick="dictate(this)">'+micIcon+label+'</button>'
+function dictate(button){
+ const field=button.closest('form,dialog').querySelector('input[name=topic],#askHei')
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ const d=document.createElement('dialog')
+ d.className='sheet voicePad'
+ d.setAttribute('aria-label','普通话听写')
+ d.innerHTML='<button type="button" class="close" aria-label="关闭听写">'+ico('x')+'</button><small>HEI YONG　/　VOICE</small><h2>说说你的穿搭问题</h2><p class="voiceInfo">普通话听写需要麦克风权限。浏览器可能将语音发送至识别服务，本站不保存录音。请勿说出私人信息。</p><textarea aria-label="听写文字" placeholder="比如，不打领带怎么配蓝西装？"></textarea><div class="voiceState" role="status"></div><button type="button" class="primary record"></button><button class="outline apply" type="button">填入问题</button><button class="viaKeys" type="button">改用手机键盘听写</button>'
+ document.body.append(d)
+ const box=d.querySelector('textarea'),state=d.querySelector('.voiceState'),record=d.querySelector('.record'),apply=d.querySelector('.apply')
+ box.maxLength=field.maxLength
+ box.value=field.value
+ let current=null,timer,closed=false
+ const sync=()=>apply.disabled=!!current||!box.value.trim()
+ const finish=(msg,keyboard=false)=>{
+   const old=current
+   current=null;clearTimeout(timer)
+   if(old)try{old.abort()}catch{}
+   box.readOnly=false;record.hidden=keyboard;record.disabled=false
+   record.classList.remove('hot')
+   record.innerHTML=micIcon+(box.value?'继续听写':'开始听写')
+   state.textContent=msg;sync()
+ }
+ const keys='点文字框，再点手机键盘上的麦克风。微信内也可这样听写。'
+ const shutdown=()=>{
+   if(closed)return
+   closed=true;finish('');document.removeEventListener('visibilitychange',hide)
+   window.removeEventListener('pagehide',shutdown);d.remove()
+ }
+ const hide=()=>{if(document.hidden&&current)finish('听写已暂停，可修改文字。')}
+ document.addEventListener('visibilitychange',hide)
+ window.addEventListener('pagehide',shutdown)
+ d.onclose=shutdown
+ d.querySelector('.close').onclick=()=>{d.close();shutdown()}
+ d.querySelector('.viaKeys').onclick=()=>{finish(keys,true);box.focus()}
+ box.oninput=sync
+ apply.onclick=()=>{
+   if(current||!box.value.trim())return
+   field.value=box.value.trim().slice(0,field.maxLength)
+   field.dispatchEvent(new Event('input',{bubbles:true}))
+   d.close();shutdown();field.focus()
+ }
+ record.onclick=()=>{
+   if(current){
+     record.disabled=true;state.textContent='正在整理文字…'
+     clearTimeout(timer);timer=setTimeout(()=>finish('听写已停止，请核对文字。'),3000)
+     try{current.stop()}catch{finish('听写已停止，请核对文字。')}
+     return
+   }
+   const prefix=box.value
+   if(prefix.length>=box.maxLength){state.textContent='字数已满，请先删减一些文字。';return}
+   try{
+     const r=current=new Speech()
+     r.lang='zh-CN';r.interimResults=true;r.continuous=false
+     box.readOnly=true;sync()
+     record.textContent='■　停止听写';record.classList.add('hot')
+     state.textContent='请允许使用麦克风…'
+     r.onstart=()=>{if(current===r)state.textContent='正在听，请说普通话…'}
+     r.onresult=e=>{
+       if(current!==r)return
+       box.value=(prefix+Array.from(e.results,item=>item[0].transcript).join('')).slice(0,box.maxLength)
+       box.scrollTop=box.scrollHeight
+     }
+     r.onend=()=>{if(current===r)finish(box.value===prefix?'没听清，请再试一次。':'请核对文字，填入后再手动提交。')}
+     r.onerror=e=>{
+       if(current!==r)return
+       if(e.error==='no-speech')return finish('没听清，请再试一次。')
+       finish((['not-allowed','service-not-allowed'].includes(e.error)?'未获得麦克风权限。':'当前无法识别语音。')+keys,true)
+     }
+     timer=setTimeout(()=>{if(current===r)finish('听写超时。'+keys)},45000)
+     r.start()
+   }catch{finish('此浏览器暂时无法听写。'+keys,true)}
+ }
+ if(Speech)finish('听写后可以修改，问题不会自动提交。')
+ else finish('当前浏览器未提供网页听写。'+keys,true)
+ d.showModal()
+}
+
+const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="驼色大衣怎么搭？" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
 const prompts=ids=>'<div class="prompts">'+ids.map(i=>'<button onclick="styleAnswer('+i+')">'+advice[i][1]+'<b>↗</b></button>').join('')+'</div>';
 function askStyle(){
- sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">从黑勇的公开视频里找答案。问题只在本机匹配，非本人实时回复。</p>'+prompts([0,2,8,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
+ sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">从黑勇的公开视频里找答案。文字在本机匹配，语音由浏览器识别。非本人实时回复。</p>'+prompts([27,0,2,8,24,23,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
 }
 function findStyle(q){
  let exact=advice.findIndex(r=>r[1]===q);if(exact>=0)return exact
@@ -557,6 +711,11 @@ function findStyle(q){
  if(/洗|缩水/.test(t)&&/牛仔裤/.test(t))return 17
  if(/洗|缩水|毡化/.test(t)&&/羊绒|羊毛|毛衣/.test(t))return 9
  if(/洗|缩水|护理|修复|去球|除球|价格|链接|多少钱|哪里买|尺码|退货|库存/.test(t))return -1
+ if(/不打领带|不系领带|不戴领带|省去领带/.test(t))return 27
+ if(/羊绒|毛衣/.test(t)&&/越软|手感|软硬|很硬|很软/.test(t))return 22
+ if(/羊毛|毛衣/.test(t)&&/扎|刺痒/.test(t))return 23
+ if(/一身灰|全灰/.test(t))return 24
+ if(/青年布|chambray/.test(t))return 26
  if(/驼色|驼大衣/.test(t))return /灰|除了蓝/.test(t)?1:0
  if(/夏|热/.test(t)&&/西装/.test(t))return 4
  if(/西装/.test(t)&&/扣/.test(t))return 3
@@ -581,12 +740,12 @@ function consult(q){
  dialog.querySelector('#draftStyle').onclick=()=>{questionBox();document.querySelector('#askHei').value=q}
 }
 function styleAnswer(i,q=''){
- const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,13],[0,19],[3,5],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20]][i]||[0,2]
+ const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23]][i]||[0,2]
  sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class="outline" onclick="askStyle()">更多穿搭问题</button>')
  document.querySelector('.echo').textContent=q&&q!==title?'相关讲解 · '+title:title
 }
 
-function questionBox(){sheet('直播提问','<h2>想问黑勇什么？</h2><textarea id=askHei maxlength=140 placeholder="比如，肩宽的人怎么挑西装驳领？"></textarea><p>问题只保存在本机。复制后可自行粘贴到直播间。</p><button class=primary onclick="copyNote(this)">复制问题</button>');let box=document.querySelector('#askHei');box.value=user().memo||'';box.oninput=()=>{user().memo=box.value;save()}}
+function questionBox(){sheet('直播提问','<h2>想问黑勇什么？</h2><textarea id=askHei maxlength=140 placeholder="比如，肩宽的人怎么挑西装驳领？"></textarea>'+micButton('语音输入')+'<p>问题只保存在本机。复制后可自行粘贴到直播间。</p><button class=primary onclick="copyNote(this)">复制问题</button>');let box=document.querySelector('#askHei');box.value=user().memo||'';box.oninput=()=>{user().memo=box.value;save()}}
 async function copyNote(b){let box=document.querySelector('#askHei');if(!box.value.trim())return box.focus();try{await navigator.clipboard.writeText(box.value);b.innerText='已复制，去直播间粘贴'}catch{box.select();b.innerText='请长按选中文字复制'}}
 function piece(p){sheet('本期单品','<div class=displayPiece>'+goods(p)+'<div><h3>'+items[p][0]+'</h3><p>'+items[p][1]+'</p></div></div><small>AI 示意商品 · 款式及库存待确认</small><button class=primary onclick="heart('+p+');piece('+p+')">'+(user().saved.includes(p)?'移出心选':'加入心选')+'</button>'+external(p))}
 function poll(j){
