@@ -566,6 +566,164 @@ html[data-mood=pop] .watch :focus-visible{outline-color:var(--sun)}
 .faqTopics{justify-content:space-between;column-gap:2px}
 .faqTopics button{min-width:44px}
 @media(min-width:761px){.faqTopics{justify-content:flex-start;column-gap:26px}}
+/* The journal — photos either side of a reading column */
+.watch #main .journal,.watch #main .journal .reel{background:var(--paper);color:var(--deep)}
+#main .journal .reel{display:grid;isolation:isolate;box-sizing:border-box}
+#main .journal .r0:before{display:none}
+.journal .editorialArt,.filmPlate,.folio{position:relative;min-width:0;min-height:0;margin:0}
+.journal .editorialArt{display:none}
+#main .journal .filmPlate{grid-area:film;overflow:hidden;background:var(--paper)}
+.journal .coverPortrait{position:absolute;inset:0;background:var(--campaign) 54% 49%/cover no-repeat}
+#main .journal .reel .filmPlate video,#main .journal .reel .filmPlate .vidTouch{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent;border-radius:0}
+#main .journal .vidTouch{color:white;filter:drop-shadow(0 1px 5px #0005)}
+#main .journal .reel .track{inset:auto auto 0 0;transform:none;max-width:100%;height:3px;background:var(--punch);pointer-events:none}
+.journal .folio{grid-area:story;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#main .journal .reel .copyLive{position:static;order:1;pointer-events:auto;max-height:none;height:auto;inset:auto;transform:none;text-shadow:none;color:var(--deep);padding:0;text-align:center;width:100%;overflow:visible}
+#main .journal .reel .copyLive h1{font-family:var(--serif);color:var(--deep);font-weight:500;text-wrap:balance;letter-spacing:0;line-height:1.22;word-break:normal}
+#main .journal .labelLive{color:var(--brand);letter-spacing:.12em}
+#main .journal .labelLive i{display:none}
+#main .journal .reel aside{position:static;order:2;display:flex;align-items:center;justify-content:center;transform:none;background:none;backdrop-filter:none;border:none;padding:0;border-radius:0}
+#main .journal .reel aside button{display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:44px;width:auto;background:transparent;filter:none;border-radius:0;gap:5px;color:var(--deep);padding:0}
+#main .journal aside b{font:500 12px/1.4 system-ui;margin:0;white-space:nowrap}
+#main .journal aside svg{height:19px;width:19px}
+#main .journal aside img{width:26px;height:26px;object-fit:cover;border:0}
+#main .journal aside .liked svg,#main .journal aside button:hover{color:var(--berry)}
+#main .journal .sound{min-width:44px}
+#main .journal .r0 .copyLive{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#main .journal .r0 .copyLive>*{width:100%}
+#main .journal .r0 .atelier{background:transparent;box-shadow:none;border:0;border-radius:0;border-block:1px solid var(--keyline);padding:5px 0;margin:0}
+#main .journal .atelier input::placeholder{color:var(--deep);opacity:.72}
+#main .journal .atelier input{padding-left:4px}
+#main .journal .tryQuestions{justify-content:center;column-gap:clamp(9px,1vw,19px)}
+#main .journal .tryQuestions button{color:var(--deep);font-weight:400;text-decoration:none}
+#main .journal .tryQuestions .faqLink,#main .journal .tryQuestions button:hover{color:var(--berry);font-weight:600}
+#main .journal .copyLive .act,#main .journal .copyLive .scrollNext{width:auto;font:500 15px/1.3 system-ui;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;padding:0 20px;border-radius:1px}
+#main .journal .copyLive .act{background:var(--brand);color:var(--paper)}
+#main .journal .copyLive .act svg{height:14px;width:14px}
+#main .journal .copyLive .act:hover{background:var(--berry)}
+#main .journal .copyLive .scrollNext{color:var(--deep);padding-right:0}
+#main .journal .scrollNext:hover,#main .journal .filmNav button:hover{color:var(--berry)}
+#main .journal .fine{position:static;order:3;color:var(--deep);opacity:.7;letter-spacing:.1em}
+#main .journal .copyLive p{color:var(--deep);max-width:none}
+html[data-mood=pop] .watch #main .journal :focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+@media(min-width:761px){
+ #main .journal .reel{--plate:min(calc(var(--screen) * var(--ratio)),36vw);grid-template-areas:"photo story film";grid-template-columns:1fr 41% var(--plate);grid-template-rows:100%}
+ #main .journal .r0{--plate:33%}
+ .journal .r1{--ratio:.6666667}.journal .r2{--ratio:.6138107}.journal .r3{--ratio:.6741573}.journal .r4{--ratio:.5611111}
+ #main .journal .editorialArt{display:block;grid-area:photo;isolation:isolate;overflow:hidden;container-type:size;color:white;position:relative}
+ .editorialArt img{position:absolute;left:50%;top:50%;max-width:none;width:max(400cqw,259.9cqh);height:auto;transform:translate(var(--offset),-50%);transition:scale .6s;transform-origin:calc(-1 * var(--offset)) center}
+ .r1 .editorialArt{--offset:-12.5%}.r2 .editorialArt{--offset:-37.5%}.r3 .editorialArt{--offset:-62.5%}.r4 .editorialArt{--offset:-87.5%}
+ .r0 .editorialArt{background:url('f5a72ce699daa8bc.jpg') 52% center/cover}
+ html[data-mood=cashmere] .r0 .editorialArt{background-image:url('5d4cbb2059b44bb0.jpg')}
+ .editorialArt:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent 14%,#17140d9e)}
+ .artTitle{position:absolute;z-index:1;inset:auto 9% 7%;line-height:1.5;text-shadow:0 1px 6px #0006}
+ .artTitle small{display:block;color:inherit;font:500 12px system-ui;letter-spacing:.22em;margin-bottom:10px}
+ .artTitle span{font:500 clamp(16px,1.5vw,28px)/1.5 var(--serif)}
+ .editorialArt:hover span{text-decoration:underline;text-underline-offset:6px}
+ .warmRead,html[data-mood=cashmere] .r0 .artTitle:not(.warmRead){display:none}
+ html[data-mood=cashmere] .warmRead{display:block}
+ #main .journal .folio{padding:2dvh clamp(20px,2.5vw,55px);overflow:auto;justify-content:safe center}
+ #main .journal .copyLive{max-width:600px;flex-shrink:0}
+ #main .journal .r0 .copyLive h1{font-size:clamp(40px,min(5.1vw,9.2dvh),100px);margin:clamp(14px,3dvh,44px) 0 clamp(22px,4dvh,60px);line-height:1.1}
+ #main .journal .r0 .labelLive{font:italic clamp(18px,1.55vw,30px) Georgia;letter-spacing:.025em}
+ #main .journal .tryQuestions{margin:4px 0 clamp(8px,2.6dvh,38px)}
+ #main .journal .tryQuestions button{font-size:clamp(12px,1vw,16px)}
+ #main .journal .reel aside{gap:clamp(10px,1.5vw,30px);margin-top:clamp(12px,4dvh,56px);flex-shrink:0}
+ #main .journal .reel:not(.r0) aside{gap:clamp(8px,1.2vw,25px)}
+ #main .journal .reel:not(.r0) .copyLive h1{font-size:clamp(30px,min(3.55vw,7.7dvh),80px);margin:2.6dvh auto 2dvh;max-width:7.5em}
+ #main .journal .reel:not(.r0) .copyLive p{font:400 clamp(14px,1.18vw,22px)/1.75 system-ui;margin:0 0 3.4dvh}
+ #main .journal .reelCount{color:var(--berry);font:italic 16px Georgia;margin:0 0 3dvh;letter-spacing:.12em}
+ #main .journal .filmNav{display:flex;justify-content:center;gap:28px;margin:2.6dvh 0 0}
+ #main .journal .filmNav button{font-size:14px;min-height:44px}
+ #main .journal .r0 .fine{display:block;font-size:10px;margin-top:1.3dvh}
+}
+@media(min-width:761px) and (max-width:1040px){
+ #main .journal .reel{grid-template-columns:1fr 47%;grid-template-areas:"story film"}
+ #main .journal .editorialArt{display:none}
+ #main .journal .folio{padding-inline:4vw}
+ #main .journal .reel:not(.r0) aside{gap:9px}
+}
+@media(min-width:761px) and (max-height:610px){
+ #main .journal .r0 .copyLive h1{font-size:clamp(28px,7.8dvh,46px);margin:12px 0}
+ #main .journal .reel aside,#main .journal .filmNav{margin-top:7px}
+ #main .journal .reelCount{margin-bottom:10px}
+ #main .journal .r0 .fine{margin-top:4px}
+ #main .journal .tryQuestions{margin-block:0 6px}
+}
+@media(max-width:760px){
+ body.watch:before{display:none}
+ body.watch{--mast:calc(55px + env(safe-area-inset-top));background:var(--paper)}
+ .watch #main{box-shadow:none;max-width:none;background:var(--paper);padding-top:var(--mast)}
+ #main .journal{height:calc(var(--screen) - var(--mast))}
+ #main .liveHead{height:var(--mast);padding:env(safe-area-inset-top) 4% 0;background:var(--paper);border-bottom:1px solid var(--keyline);color:var(--brand)}
+ #main .liveHead button{color:var(--brand)}
+ #main .liveHead .points{color:var(--deep);background:transparent;backdrop-filter:none;border:0;padding-inline:2px;min-height:44px}
+ #main .journal .reel{grid-template-columns:100%;grid-template-areas:"film" "story";grid-template-rows:minmax(0,1fr) auto}
+ #main .journal .r0 .filmPlate{background:var(--campaign) 54% center /cover}
+ .journal .coverPortrait{background-position:54% 48%}
+ #main .journal .folio{padding:10px 5% 2px}
+ #main .journal .r0 .copyLive h1{font-size:clamp(26px,4.2dvh,38px);margin:4px 0 10px;white-space:normal}
+ #main .journal .r0 .copyLive h1 br{display:none}
+ #main .journal .r0 .labelLive{font:italic 14px Georgia;letter-spacing:.02em}
+ #main .journal .r0 .copyLive .act,#main .journal .r0 .copyLive .scrollNext{font-size:14px;min-height:44px;margin:0;padding:0 16px}
+ #main .journal .r0 .tryQuestions{gap:0 12px}
+ #main .journal .r0 .tryQuestions button{font-size:clamp(12px,3.5vw,15px)}
+ #main .journal .reel aside{gap:clamp(6px,2.4vw,18px);margin:3px 0 0;width:100%}
+ #main .journal .reel aside button{min-width:44px;gap:4px}
+ #main .journal .r0 .fine{display:none}
+ #main .journal .r0 .atelier{padding:2px 0}
+ #main .journal .reel:not(.r0) .copyLive{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:3px 10px}
+ #main .journal .reel:not(.r0) .labelLive{grid-column:1;font-size:11px;letter-spacing:.04em}
+ #main .journal .reel:not(.r0) .copyLive h1{grid-column:1;margin:0;font-size:clamp(18px,4.6vw,24px)}
+ #main .journal .reel:not(.r0) .copyLive p{grid-column:1;margin:2px 0;font-size:13px;line-height:1.4}
+ #main .journal .reel:not(.r0) .act{grid-column:2;grid-row:1/4;padding-inline:12px;font-size:14px;gap:4px}
+ #main .journal .reel:not(.r0) .filmPlate{background:color-mix(in srgb,var(--keyline) 36%,var(--paper))}
+ #main .journal .reel:not(.r0) aside{justify-content:space-between}
+ .watch #dock{background:var(--paper);border-top:1px solid var(--keyline)}
+ .watch #dock button{color:var(--deep)}
+ .watch #dock .current,.watch #dock button:nth-child(3) svg{color:var(--berry)}
+ .watch #dock .current:before{content:"";height:2px;background:var(--berry);position:absolute;top:0;width:24px;left:calc(50% - 12px)}
+ .watch #dock .current{position:relative}
+}
+@media(max-width:760px) and (max-height:700px){
+ #main .journal .r0 .labelLive,#main .journal .reel:not(.r0) .copyLive p{display:none}
+ #main .journal .folio{padding-top:4px}
+ #main .journal .r0 .copyLive h1{font-size:24px;margin:3px 0 6px}
+ #main .journal .reel aside{margin-top:0}
+}
+@media(max-width:365px){
+ #main .journal .reel:not(.r0) aside button{flex-direction:column;gap:1px}
+ #main .journal .r0 .tryQuestions{gap:0 7px}
+ #main .journal .reel:not(.r0) .copyLive h1{font-size:17px}
+}
+@media(max-width:760px) and (max-height:485px){
+ #main .journal .reel{grid-template-columns:35% 65%;grid-template-rows:100%;grid-template-areas:"film story"}
+ #main .journal .folio{overflow:auto;justify-content:safe center;padding:4px 10px}
+ #main .journal .copyLive{flex:none}
+ #main .journal .reel:not(.r0) aside button{flex-direction:column;gap:1px}
+}
+.sheet .lookRead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.sheet .lookRead button{width:100%;font:500 13px/1.5 system-ui;align-self:start;overflow-wrap:anywhere;color:var(--deep)}
+.sheet .lookRead .itemphoto{width:100%;margin:0 0 8px;mix-blend-mode:multiply}
+.sheet .lookRead button:hover,.sheet .lookRead button b{color:var(--berry)}
+.sheet .lookRead button b{font-size:12px}
+.sheet .lookActions{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
+.sheet .lookActions button{min-height:44px;color:var(--brand);font-weight:600}
+.sheet .lookActions button:last-child{color:var(--berry)}
+/* Keep all four panels aligned when a sprite is cropped on a wide screen. */
+.journal .r1 .editorialArt img,.journal .r3 .editorialArt img,.journal .r4 .editorialArt img{top:0;transform:translateX(var(--offset))}
+.journal .editorialArt img{width:400%;width:max(400cqw,260cqh);height:auto;min-height:100%}
+#main .journal .reel .folio{overscroll-behavior:auto}
+#main .journal .labelLive,#main .journal .filmNav button,#main .journal .sound{white-space:nowrap}
+#main .journal .reel .copyLive .filmNav button{color:var(--deep)}
+#main .journal .reel .copyLive .filmNav button:hover{color:var(--berry)}
+#main .journal .filmPlate .vidTouch{filter:none}
+#main .journal .filmPlate .vidTouch svg{filter:drop-shadow(0 2px 5px #0006)}
+@media(min-width:761px) and (max-width:1150px){#main .journal .reel aside button{gap:3px}#main .journal .reel:not(.r0) aside{gap:8px}}
+@media(min-width:761px) and (max-height:470px){#main .journal .r0 .copyLive h1 br{display:none}#main .journal .r0 .fine{display:none}}
+@media(prefers-reduced-motion:reduce){.journal *{transition:none!important}}
+@media(min-width:1081px) and (max-width:1190px){#main .journal .tryQuestions button:nth-child(3){display:none}}
+@media(max-width:760px) and (min-height:740px){#main .journal .r0 .fine{display:block;margin:0 auto 4px;font-size:10px}}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="gifts()">赢礼物</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -809,31 +967,44 @@ const paths={
 const ico=(s,fill=false)=>'<svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" fill="'+(fill?'currentColor':'none')+'" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[s]+'"/></svg>'
 let pos=0,muted=true,observer,feedQuestion=0;
 const reels=[
- ['Your Personal Stylist','黑勇出题，你来接招！','边看边猜，试试你的时装直觉。',-1,6],
+ ['Your Personal Stylist','黑勇出题，你来接招！','边看边猜，试试你的时装直觉。',-1,8],
  ['繁花的西装','定制西装，先看什么？','面料、颜色、剪裁，你会怎么排？',0,0],
- ['面料实验室','这件羊毛 T 恤值得买吗？','15.5 微米的细羊毛，你会怎么洗？',1,1],
+ ['面料实验室','这件羊毛 T 恤，值得买吗？','15.5 微米的细羊毛，你会怎么洗？',1,1],
  ['巴黎时装周','谁是秀场上的主色？','四千多个造型里，哪种颜色最多？',2,3],
  ['The Row','松弛感，从哪件开始？','穿一身黑，怎么让层次显出来？',3,0]]
 const dock=document.createElement('div');dock.id='dock';document.body.append(dock)
 function bar(n){dock.innerHTML=[['home','造型师','home()'],['grid','挑战','magazine()'],['gift','赢礼物','gifts()'],['hanger','造型室','wardrobe()'],['person','我的','ranks()']].map(([s,t,a],j)=>`<button class="${n===j?'current':''}" onclick="${a}">${ico(s)}${t}</button>`).join('')}
+const editFeatures=[
+ ['配色手记','绿色和什么颜色搭？',33],['西装笔记','不打领带的蓝西装',27],
+ ['面料笔记','羊绒衫为什么起球？',8],['配色手记','秋冬配色换个感觉',19],['造型手记','一身黑的层次',16]
+]
+function fashionPage(j){
+ let [tag,title,id]=editFeatures[j]
+ let caption=(label,name)=>'<small>'+label+'</small><span>'+name+'　↗</span>'
+ return '<button class="editorialArt" onclick="'+(j?'styleAnswer('+id+')':'coverNote()')+'">'+
+ (j?'<img alt="" loading="lazy" src="'+shots.chapters+'">':'')+
+ '<div class="artTitle">'+caption(tag,title)+'</div>'+
+ (j?'':'<div class="artTitle warmRead">'+caption('衣橱笔记','基本款怎么穿出变化？')+'</div>')+'</button>'
+}
+function coverNote(){styleAnswer(document.documentElement.getAttribute('data-mood')==='cashmere'?37:33)}
 function home(){
  pos=0;
  let m=main.querySelector('.stream');if(m){m.scrollTo({top:0,behavior:'smooth'});return}
- show('<div class="stream fullbleed" tabindex="0">'+reels.map(([k,h,t,g,p],j)=>`<section class="reel r${j}" data-no="${j}">
- ${j?'<video playsinline muted loop preload="none" poster="'+[photos[0],photos[1],shots.red,shots.black][g]+'"></video>':''}
- <div class=shade></div>
- ${j?'<button class=vidTouch aria-label="播放或暂停" onclick="pauseReel()"></button>':''}
+ show('<div class="stream fullbleed journal" tabindex="0">'+reels.map(([k,h,t,g,p],j)=>`<section class="reel r${j}" data-no="${j}">
+ ${fashionPage(j)}
+ <div class="filmPlate">${j?'<video playsinline muted loop preload="none" poster="'+[photos[0],photos[1],shots.red,shots.black][g]+'"></video><button class=vidTouch aria-label="播放或暂停" onclick="pauseReel()"></button><div class=track></div>':'<div class="coverPortrait" role="img" aria-label="黑勇"></div>'}</div>
+ <div class="folio">
  <aside><button class=face onclick="about()"><img src="${shots.coach}" alt="黑勇简介"><b>黑勇</b></button>
- <button class="like ${user().saved.includes(p)?'liked':''}" onclick="heart(${p})">${ico('heart',true)}<b>${user().saved.includes(p)?'已收藏':'收藏'}</b></button>
+ <button class="like ${user().saved.includes(p)?'liked':''}" title="${items[p][0]}" onclick="heart(${p})">${ico('heart',true)}<b>${user().saved.includes(p)?'已收藏':'收藏'}</b></button>
  ${j?'<button onclick="askStyle()">'+ico('talk')+'<b>问穿搭</b></button>':''}
- <button onclick="piece(${p})">${ico('shop')}<b>单品</b></button>
+ <button onclick="journalLook(${j})">${ico('shop')}<b>看搭配</b></button>
  ${j?'<button class=sound aria-label="切换声音" onclick="sound()">'+ico('mute')+'</button>':''}</aside>
  <div class=copyLive>${j?'<div class="wideOnly reelCount">FILM　0'+j+'　/　04</div>':''}<div class=labelLive><i></i>${k}${j?'　/　黑勇回放':''}</div>
  <h1>${j?h:'今天，<br>怎么穿<i>?</i>'}</h1>${j?'<p>'+t+'</p>':askForm()+exampleQuestions()}
  <button class=act onclick="poll(${j})">${j?'我来答':'今日一题'} ${ico('play',true)}</button>
  ${j?'':'<button class=scrollNext onclick="jump(1)"><span class=phoneOnly>上滑看回放 ↑</span><span class=wideOnly>看黑勇回放 ↓</span></button>'}
  ${j?'<div class="wideOnly filmNav"><button onclick="jump('+(j-1)+')">↑ '+(j===1?'造型师':'上一段')+'</button>'+(j<4?'<button onclick="jump('+(j+1)+')">下一段 ↓</button>':'')+'</div>':''}
- </div><small class=fine>${j?'录播片段':'视频观点整理 · 非官方演示'}</small><div class=track></div></section>`).join('')+'</div><div class="liveHead fullbleed"><button onclick="jump(0)">HEI <i>YONG</i> <i class=styleMark>STYLE</i></button><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button class=points onclick="ranks()">✳　'+pts(user())+' 分</button></div></div>',4)
+ </div><small class=fine>${j?'录播片段':'视频观点整理 · 非官方演示'}</small></div></section>`).join('')+'</div><div class="liveHead fullbleed"><button onclick="jump(0)">HEI <i>YONG</i> <i class=styleMark>STYLE</i></button><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button class=points onclick="ranks()">✳　'+pts(user())+' 分</button></div></div>',4)
  document.body.classList.add('watch');bar(0)
  let root=main.querySelector('.stream');root.scrollTop=0
  observer=new IntersectionObserver(es=>{for(let e of es)if(e.isIntersecting&&e.intersectionRatio>.6)activate(e.target)},{root,threshold:[.6]})
@@ -1517,7 +1688,25 @@ function styleAnswer(i,q='',topic=0){
 
 function questionBox(){sheet('直播提问','<h2>想问黑勇什么？</h2><textarea id=askHei maxlength=140 placeholder="比如，肩宽的人怎么挑西装驳领？"></textarea>'+micButton('语音输入')+'<p>问题只保存在本机。复制后可自行粘贴到直播间。</p><button class=primary onclick="copyNote(this)">复制问题</button>');let box=document.querySelector('#askHei');box.value=user().memo||'';box.oninput=()=>{user().memo=box.value;save()}}
 async function copyNote(b){let box=document.querySelector('#askHei');if(!box.value.trim())return box.focus();try{await navigator.clipboard.writeText(box.value);b.innerText='已复制，去直播间粘贴'}catch{box.select();b.innerText='请长按选中文字复制'}}
-function piece(p){sheet('本期单品','<div class=displayPiece>'+goods(p)+'<div><h3>'+items[p][0]+'</h3><p>'+items[p][1]+'</p></div></div><small>AI 示意商品 · 款式及库存待确认</small><button class=primary onclick="heart('+p+');piece('+p+')">'+(user().saved.includes(p)?'移出心选':'加入心选')+'</button>'+external(p))}
+const journalLooks=[
+ ['一抹绿，怎么穿得轻松？','如果衣橱里有一件鲜绿色上衣，敞开穿，里面露出白 T 的领口。下面留给黑色长裤和平底鞋，绿色就有了主角的位置。',[2,3,8],33],
+ ['一套西装，两种表情','用白衬衫托住炭灰色的西装。白天让领口自然敞开，晚餐前添一小截红方巾，换个心情。',[0,4,6],3],
+ ['周末，少一点拘束','深蓝羊毛 T 恤配烟棕色半裙，把前面的衣摆轻轻塞一点，再穿一双平底鞋。选细羊毛前，先确认自己愿意按洗标打理。',[1,11,8],11],
+ ['黑白之间，留一点亮色','把白衬衫和黑色阔腿裤作为底色。再把红方巾松松系在颈侧，试着只露出一角。',[4,3,6],37],
+ ['深色叠穿，看的是质感','用挺括的炭灰西装配垂坠的黑裤，鞋面留一点光泽。同样是深色，走起来就有了层次。',[0,3,8],16],
+ ['周末的奶油色','把奶油色针织衫的前摆收进烟棕半裙，露出腰线。换上黑色平底鞋，从咖啡馆走到街角的书店。',[5,11,8],37]
+]
+function journalLook(j){
+ const n=j===0&&document.documentElement.getAttribute('data-mood')==='cashmere'?5:j
+ const [title,description,ids,lesson]=journalLooks[n]
+ sheet('搭配手记　/　THE EDIT','<h2>'+title+'</h2><p>'+description+'</p><div class="lookRead">'+ids.map(i=>'<button onclick="piece('+i+','+j+')">'+goods(i)+items[i][0]+' <b>↗</b></button>').join('')+'</div><small>编辑搭配示例 · AI 单品示意 · 非在售清单</small><div class="lookActions"><button onclick="styleAnswer('+lesson+')">看黑勇的相关讲解 ↗</button><button onclick="photoDesk()">用我的衣服试搭 ↗</button></div><button class=primary onclick="collectEdit('+j+',this)">'+(ids.every(i=>user().saved.includes(i))?'已收藏这三件':'收藏这三件')+'</button>')
+}
+function collectEdit(j,b){
+ const ids=journalLooks[j===0&&document.documentElement.getAttribute('data-mood')==='cashmere'?5:j][2]
+ ids.forEach(i=>{if(!user().saved.includes(i))heart(i)})
+ b.textContent='已收藏这三件';b.disabled=true
+}
+function piece(p,j=-1){sheet('本期单品','<div class=displayPiece>'+goods(p)+'<div><h3>'+items[p][0]+'</h3><p>'+items[p][1]+'</p></div></div><small>AI 示意商品 · 款式及库存待确认</small><button class=primary onclick="heart('+p+');piece('+p+','+j+')">'+(user().saved.includes(p)?'移出心选':'加入心选')+'</button>'+external(p)+(j<0?'':'<button class=outline onclick="journalLook('+j+')">返回搭配手记</button>'))}
 function poll(j){
  let i=j?[0,1,2,18][j-1]:featured
  if(!j)i=[...new Set([featured,...today,...Q.keys()])].find(n=>!user().log.some(r=>r.d===day&&r.i===n))??featured
