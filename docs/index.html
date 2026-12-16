@@ -1380,6 +1380,69 @@ const advice=[
   "想试试 Coquette 风格，可以选一双带蝴蝶结的芭蕾鞋，配轻盈的纱裙。喜欢柔和的颜色就试粉色和浅蓝，也可以保留黑白配，只让蝴蝶结抢镜。",
   "f3c1cf b6cee6 392c36",
   "00:23"
+ ],
+ [
+  "https://www.douyin.com/video/7357386738081287460",
+  "Loro Piana 的配色为什么这么低调？",
+  "loropiana 诺悠翩雅 低调配色",
+  "让面料先说话",
+  "黑勇谈到，Loro Piana 从面料做起，常用黑、白、灰、蓝、米、棕。想试试这种感觉，可以把米色针织衫和棕色外套放在一起，看看光线下两种面料的纹理。",
+  "efe4cf 98684c 493226",
+  "00:15"
+ ],
+ [
+  "https://www.douyin.com/video/7348845851093060904",
+  "薄荷绿西装里面穿什么？",
+  "薄荷绿 薄荷色 mintmambo",
+  "同一件西装，换两种绿意",
+  "想清爽一点，里面穿白色。薄荷绿本身就带着白，两种颜色接得很自然。想把层次拉开，试试黑勇提到的秀场搭法，换成深绿色 T 恤。",
+  "afdcca fffaf0 174c36",
+  "00:27"
+ ],
+ [
+  "https://www.douyin.com/video/7348044986903989519",
+  "英式西装怎么穿出艺术家气质？",
+  "艺术家穿搭 艺术家气质 波西米亚 jeremyirons",
+  "从一条有个性的围巾开始",
+  "黑勇讲杰瑞米·艾恩斯的穿衣趣味时，提到了英式西装、亚麻衬衫和特别的帽子。可以保留西装的利落线条，换一件亚麻衬衫，再松松绕一条喜欢的围巾。",
+  "675648 ece3d1 863e30",
+  "00:34"
+ ],
+ [
+  "https://www.douyin.com/video/7347542160075459867",
+  "鲜艳的颜色怎么搭才不晃眼？",
+  "多巴胺 马卡龙色 莫兰迪 亮色搭配 鲜艳的颜色",
+  "亮色搭灰，浅色配白",
+  "一件很亮的上衣，可以先配灰裤子，让视线停在上半身。换成加了白的马卡龙色，比如鹅黄，就试试白裤子。偏灰的莫兰迪色也能用一点白提亮。",
+  "df3332 77756d ffe291",
+  "00:14"
+ ],
+ [
+  "https://www.douyin.com/video/7346243472107605282",
+  "报童帽配什么外套？",
+  "报童帽 八角帽 bakerboy",
+  "帽子和外套，找一个相同的颜色",
+  "灰色千鸟格报童帽，可以呼应灰毛衣或灰大衣。想穿出更浓的复古味道，试试马甲叠西装，外面加大衣，脚下配靴子。",
+  "b4afa6 6c6965 45372d",
+  "00:33"
+ ],
+ [
+  "https://www.douyin.com/video/7343656638366207283",
+  "风衣腰带怎么系更休闲？",
+  "风衣腰带 风衣系带 风衣打结",
+  "腰带打个结，留一点松量",
+  "黑勇用《卡萨布兰卡》里的造型做示范。试着把腰带两端直接打结，省去穿过带扣的步骤。系好后走两步，看看衣摆能不能自然打开。",
+  "ddc49f b2956d 654c33",
+  "01:03"
+ ],
+ [
+  "https://www.douyin.com/video/7343275743499029772",
+  "风衣怎么搭出电影感？",
+  "风衣怎么搭 风衣配什么 风衣搭配 风衣穿搭",
+  "先换一件配饰",
+  "想试赫本那种轻快的感觉，可以给风衣加一条头巾和黑墨镜，里面穿 Polo 衫。喜欢简洁一点的轮廓，就看黑勇提到的另一套，像梦露那样戴一顶黑色贝雷帽。",
+  "d3b68b f6eddc 29241f",
+  "00:06"
  ]
 ];
 // Ephemeral wardrobe. Only the original public video links leave the page on click.
@@ -1613,9 +1676,9 @@ function dictate(button){
 const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><button type="button" class="lens" onclick="photoDesk()" aria-label="拍衣服，试搭配">${lensIcon}</button><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="问黑勇怎么穿" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
 const prompts=ids=>'<div class="prompts">'+ids.map(i=>'<button onclick="styleAnswer('+i+')">'+advice[i][1]+'<b>↗</b></button>').join('')+'</div>';
 const faqTopics=[
- ['日常搭配',[37,32,15,36,6,31,34,29,14,13,38]],
- ['场合着装',[2,20,27,5,4,3,30]],
- ['配色灵感',[0,1,33,24,19,16]],
+ ['日常搭配',[45,44,43,37,32,15,36,6,31,34,29,14,13,38]],
+ ['场合着装',[41,2,20,27,5,4,3,30]],
+ ['配色灵感',[39,40,42,0,1,33,24,19,16]],
  ['挑选单品',[21,12,18,11,22,7,10,26,25,28]],
  ['洗护难题',[8,9,17,35,23]]
 ]
@@ -1644,6 +1707,12 @@ function findStyle(q){
  if(/洗|缩水/.test(t)&&/牛仔裤/.test(t))return 17
  if(/洗|缩水|毡化/.test(t)&&/羊绒|羊毛|毛衣/.test(t))return 9
  if(/洗|缩水|护理|修复|去球|除球|价格|链接|多少钱|哪里买|尺码|退货|库存/.test(t))return -1
+ if(/薄荷绿|薄荷色|mintmambo/.test(t))return 40
+ if(/报童帽|八角帽|bakerboy/.test(t))return 43
+ if(/风衣/.test(t)&&/打结|腰带|系带|怎么系/.test(t))return 44
+ if(/风衣/.test(t)&&/搭|穿|配|电影感/.test(t))return 45
+ if(/多巴胺|马卡龙色|莫兰迪|鲜艳|亮色|高饱和/.test(t)&&/搭|配|穿|颜色|晃眼/.test(t))return 42
+ if(/艺术家|波西米亚|jeremyirons/.test(t)&&/西装|搭|穿|风格/.test(t))return 41
  if(/蝴蝶结|coquette|娃娃领/.test(t))return 38
  if(/短款?上衣|therow/.test(t)&&/裤|穿|搭|配|腰线/.test(t))return 36
  if(/衬衫/.test(t)&&/基本款|卷袖|袖子怎么卷|塞衣摆|露腰带|穿出变化/.test(t))return 37
@@ -1681,7 +1750,7 @@ function consult(q){
  dialog.querySelector('#draftStyle').onclick=()=>{questionBox();let draft=document.querySelector('#askHei');draft.value=q.slice(0,draft.maxLength);draft.oninput()}
 }
 function styleAnswer(i,q='',topic=0){
- const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23],[32,6],[11,20],[35,33],[29,17],[31,19],[31,29],[31,9],[37,32],[6,36],[15,37]][i]||[0,2]
+ const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23],[32,6],[11,20],[35,33],[29,17],[31,19],[31,29],[31,9],[37,32],[6,36],[15,37],[0,11],[33,42],[27,43],[40,19],[41,45],[45,13],[44,43]][i]||[0,2]
  sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class="outline" onclick="askStyle('+topic+')">浏览常见问题</button>')
  document.querySelector('.echo').textContent=q&&q!==title?'相关讲解 · '+faqLabel(i):faqLabel(i)
 }
