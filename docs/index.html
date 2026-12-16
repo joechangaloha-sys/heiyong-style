@@ -2153,7 +2153,7 @@ function listBook(){
  const filters=['全部','通勤','周末','度假','约会','已收藏']
  sheet('搭配手记　/　THE EDIT',`<section class=editBook>
  <div class=bookTitle><h2>搭配手记</h2><i class=outfitNo>${bookSet.length} / ${bookRows.length}</i></div>
- <form class=askBook onsubmit="event.preventDefault();openBook(this.elements.topic.value)"><input name=topic aria-label="想穿什么，去哪里" maxlength=100 placeholder="驼色大衣，上班怎么搭？" value=""><button type=submit>帮我选</button>${micButton()}</form>
+ <form class=askBook onsubmit="event.preventDefault();openBook(this.elements.topic.value,bookWard)"><input name=topic aria-label="想穿什么，去哪里" maxlength=100 placeholder="驼色大衣，上班怎么搭？" value=""><button type=submit>帮我选</button>${micButton()}</form>
  <div class=links><button onclick="photoDesk()">拍衣橱试搭 ↗</button>${closetPhotos.length?'<button onclick="fromWardrobe()">用本页衣橱匹配</button>':''}${bookQ?'<button onclick="openBook()">清除条件</button>':'<button onclick="openBook(\'风衣配牛仔裤\')">试试「风衣配牛仔裤」</button>'}</div>
  <div class=topics>${filters.map(t=>'<button aria-pressed="'+(t===bookFilter)+'" data-filter="'+t+'">'+t+'</button>').join('')}</div>
  <p class=context>${bookWard?'按衣橱中已标注的主色、类别和场合匹配。服装款式仅供参考。':bookFilter==='已收藏'?'本机当前玩家收藏的整套搭配。':'本机按关键词、场合和收藏偏好排序。搭配为编辑示例，原片可查。'}</p>
@@ -2190,29 +2190,32 @@ function bookPhoto(){
  if(d)d.insertAdjacentHTML('afterbegin','<button class=bookLink onclick="readBook(bookIndex)">← 返回这套搭配</button>')
 }
 // Remains opt-in until a private, rate-limited endpoint is deployed.
-const stylistEndpoint=''
+const stylistEndpoint='https://ai.heiyongstyle.com/choose'
 function offerStylist(d){
- if(!stylistEndpoint||!bookSet.length||(!bookWard&&!bookQ))return
+ if(!stylistEndpoint)return
  const el=d.querySelector('#bookAI')
+ if(!bookQ&&!bookWard){el.innerHTML='<p class=context>想让 AI 参考黑勇的视频帮你选？先输入场合和想穿的衣服，再点「帮我选」。</p>';return}
  const options=bookSet.filter(x=>!x.r.ids).slice(0,6).map(x=>x.r.key)
  if(!options.length)return
- const labels=bookWard?closetPhotos.map(p=>[p.kind,p.color]):[]
+ const labels=bookWard?closetPhotos.filter(p=>p.kind>0).slice(0,10).map(p=>[p.kind,p.color]):[]
  const query=bookQ
- el.innerHTML='<p class=context>点下方按钮，会把问题和已选衣物的类别与主色交给 DeepSeek 选搭，不发送照片。请勿填写个人信息。</p><button class=bookLink>请 AI 帮我挑一套 ↗</button><div role=status></div>'
+ el.innerHTML=`<p class=context>点击后，DeepSeek 将收到你的问题、候选搭配和视频要点${labels.length?'，以及已标注衣物的类别与主色':''}。照片留在本机，请勿填写个人信息。</p><button class=bookLink>请 AI 帮我挑一套 ↗</button><div role=status></div>`
  const b=el.querySelector('button'),status=el.querySelector('[role=status]')
  b.onclick=async()=>{
   b.disabled=true;status.textContent='正在对照视频要点…'
   const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),14000)
   try{
    const res=await fetch(stylistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,options,labels}),signal:stop.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+   if(res.status===422){status.textContent='暂时没有足够贴切的视频依据。可以换个场合或单品再试。';return}
+   if(res.status===429){status.textContent='AI 选搭次数暂时用完，先看看下方的本机搭配。';return}
    if(!res.ok)throw Error()
    const {choice,reason}=await res.json()
    if(!el.isConnected)return
    const n=bookSet.findIndex(x=>x.r.key===choice)
    if(n<0||!options.includes(choice)||typeof reason!=='string'||!reason.trim())throw Error()
-   status.textContent='AI 搭配建议 · '+reason
+   status.textContent='AI 搭配建议（非黑勇原话）· '+reason
    const view=document.createElement('button')
-   view.className='bookLink';view.textContent=bookSet[n].r.title+' · 查看依据 ↗';view.onclick=()=>readBook(n);status.append(view)
+   view.style.display='block';view.className='bookLink';view.textContent=bookSet[n].r.title+' · 查看依据 ↗';view.onclick=()=>readBook(n);status.append(view)
   }catch{status.textContent='AI 暂时无法选搭，可以继续浏览下方本机匹配的手记。'}
   finally{clearTimeout(timer);b.disabled=false}
  }
