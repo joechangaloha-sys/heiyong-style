@@ -1143,6 +1143,33 @@ const advice=[
   "先看衣服的洗标。允许机洗时，黑勇建议水温低于30℃，尽量避开滚筒烘干，鲜艳的颜色尤其容易显旧。想让亚麻柔软些，可以按洗标挂烫。",
   "e9ceb0 ab4c3a 315d64",
   "00:12"
+ ],
+ [
+  "https://www.douyin.com/video/7358513485342461210",
+  "短上衣配什么裤子？",
+  "短上衣 短款上衣 therow",
+  "用腰带点出腰线",
+  "试试 The Row 这套秋冬搭配。短上衣配合身长裤，腰间系一条细节简洁的腰带。站远一点看，腰带把上下身分开，高跟鞋则顺着裤腿把线条往下延伸。",
+  "392f29 b6a392 8d252e",
+  "00:17"
+ ],
+ [
+  "https://www.douyin.com/video/7357756293127392512",
+  "基本款衬衫怎么穿出变化？",
+  "基本款衬衫 衬衫袖子 卷袖子 塞衣摆",
+  "卷起袖口，露出腰带",
+  "先把衬衫袖子卷起来，再把衣摆塞进裤腰，露出腰带。想让视线往上走，就在领口添一条项链。明天换个配色，试试藏青配米灰。",
+  "24334b d8cfc2 ad7854",
+  "00:28"
+ ],
+ [
+  "https://www.douyin.com/video/7354055451480313124",
+  "蝴蝶结怎么搭？",
+  "蝴蝶结 coquette 娃娃领 芭蕾风",
+  "从一双芭蕾鞋开始",
+  "想试试 Coquette 风格，可以选一双带蝴蝶结的芭蕾鞋，配轻盈的纱裙。喜欢柔和的颜色就试粉色和浅蓝，也可以保留黑白配，只让蝴蝶结抢镜。",
+  "f3c1cf b6cee6 392c36",
+  "00:23"
  ]
 ];
 // Ephemeral wardrobe. Only the original public video links leave the page on click.
@@ -1376,7 +1403,7 @@ function dictate(button){
 const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><button type="button" class="lens" onclick="photoDesk()" aria-label="拍衣服，试搭配">${lensIcon}</button><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="问黑勇怎么穿" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
 const prompts=ids=>'<div class="prompts">'+ids.map(i=>'<button onclick="styleAnswer('+i+')">'+advice[i][1]+'<b>↗</b></button>').join('')+'</div>';
 function askStyle(){
- sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">点相机，用自己的衣服试搭配。文字在本机匹配黑勇的视频观点，语音由浏览器识别。非本人实时回复。</p>'+prompts([29,0,32,33,30,31,35,34,27,2,8,24,23,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
+ sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">点相机，用自己的衣服试搭配。文字在本机匹配黑勇的视频观点，语音由浏览器识别。非本人实时回复。</p>'+prompts([37,36,38,29,0,32,33,30,31,35,34,27,2,8,24,23,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
 }
 function findStyle(q){
  let exact=advice.findIndex(r=>r[1]===q);if(exact>=0)return exact
@@ -1387,6 +1414,9 @@ function findStyle(q){
  if(/洗|缩水/.test(t)&&/牛仔裤/.test(t))return 17
  if(/洗|缩水|毡化/.test(t)&&/羊绒|羊毛|毛衣/.test(t))return 9
  if(/洗|缩水|护理|修复|去球|除球|价格|链接|多少钱|哪里买|尺码|退货|库存/.test(t))return -1
+ if(/蝴蝶结|coquette|娃娃领/.test(t))return 38
+ if(/短款?上衣|therow/.test(t)&&/裤|穿|搭|配|腰线/.test(t))return 36
+ if(/衬衫/.test(t)&&/基本款|卷袖|袖子怎么卷|塞衣摆|露腰带|穿出变化/.test(t))return 37
  if(/衬衫式外套|衬衫外套|overshirt/.test(t))return 29
  if(/亚麻.*裤/.test(t))return 31
  if(/绿色|墨绿|军绿|灰绿|一身绿/.test(t)&&/配|搭|颜色/.test(t))return 33
@@ -1421,7 +1451,7 @@ function consult(q){
  dialog.querySelector('#draftStyle').onclick=()=>{questionBox();document.querySelector('#askHei').value=q}
 }
 function styleAnswer(i,q=''){
- const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23],[32,6],[11,20],[35,33],[29,17],[31,19],[31,29],[31,9]][i]||[0,2]
+ const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23],[32,6],[11,20],[35,33],[29,17],[31,19],[31,29],[31,9],[37,32],[6,36],[15,37]][i]||[0,2]
  sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class="outline" onclick="askStyle()">更多穿搭问题</button>')
  document.querySelector('.echo').textContent=q&&q!==title?'相关讲解 · '+title:title
 }
