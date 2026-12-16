@@ -853,6 +853,41 @@ body:not(.watch) #dock button:nth-child(3):not(.current) svg{color:inherit}
 .welcomeState{font:500 13px/1.8 system-ui;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){#main .journal .r0 .filmPlate video.welcomeFilm{object-position:60% 40%}}
 @media(max-height:620px) and (max-width:760px){.welcomeLine{font-size:13px}}
+.bookLink{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;color:var(--brand);border-bottom:1px solid var(--keyline);min-height:48px;padding:10px 0;font-weight:600}
+.bookLink i,.bookIndex em,.outfitNo{font:italic 18px Georgia,serif;color:var(--berry)}
+#main .studioEdit .bookLink{font:500 clamp(19px,2vw,26px) var(--serif);min-height:60px}
+html body dialog.sheet:has(.editBook){width:min(960px,100%);max-width:100%;max-height:93dvh}
+.editBook{min-width:0}
+.editBook .bookTitle{display:flex;align-items:baseline;gap:14px;margin:0 0 16px}
+.editBook h2{margin:10px 0;font-size:clamp(22px,4vw,34px)}
+.editBook .askBook{display:flex;gap:4px;align-items:center;border-block:1px solid var(--keyline);margin:12px 0 4px}
+.editBook .askBook input{min-width:0;flex:1;width:0;background:none;border:0;font-size:16px;padding:13px 0;color:var(--deep)}
+.editBook .askBook button{min-height:44px;min-width:40px;color:var(--brand)}
+.editBook .askBook button[type=submit]{background:var(--brand);color:var(--paper);padding:0 14px}
+.editBook .topics{display:flex;flex-wrap:wrap;gap:0 16px;border-bottom:1px solid var(--keyline)}
+.editBook .topics button,.editBook .backLine button{color:var(--deep);min-height:44px;font-size:14px;padding:2px 0}
+.editBook .topics button[aria-pressed=true]{color:var(--berry);box-shadow:inset 0 -2px var(--berry)}
+.editBook .bookIndex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;margin:18px 0}
+.editBook .bookIndex button{min-width:0;display:block;text-align:left;padding:0;align-self:start;color:var(--deep)}
+.editBook .bookIndex b{display:block;font:500 clamp(16px,1.7vw,19px)/1.4 var(--serif)}
+.editBook .bookIndex small{display:block;margin:8px 0 4px;color:var(--berry);font:500 12px/1.5 system-ui;letter-spacing:.07em}
+.fitArt{display:flex;align-items:center;justify-content:center;gap:1%;width:100%;padding:8% 3%;background:linear-gradient(140deg,#f6efe0,#ecdfcd);overflow:hidden}
+.fitArt svg{width:32%;height:auto;filter:drop-shadow(1px 2px 1px #68411c22)}
+.fitArt .itemphoto{width:32%;margin:0;mix-blend-mode:multiply}
+.editBook .focusArt{max-width:460px;margin:auto}
+.editBook .focusArt .fitArt{padding:5% 2%}
+.editBook .backLine{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.editBook .tips{font-size:16px;line-height:1.8}
+.editBook .tips b,.editBook .backLine button:last-child{color:var(--berry)}
+.editBook .tips p{margin:10px 0}
+.editBook .links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.editBook .links a,.editBook .links button,.editBook .bookExample{min-height:44px;display:inline-flex;align-items:center;color:var(--brand);font-size:14px;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.editBook .context{font-size:13px;line-height:1.6;color:var(--deep);margin:10px 0 0}
+@media(max-width:700px){
+ .editBook .bookIndex{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+ .editBook .topics{gap:0 13px}
+ .editBook .askBook button[type=submit]{padding:0 9px}
+}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="gifts()">赢礼物</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -943,7 +978,7 @@ if(k<0){e=['如果只接受机洗，先跳过这件。可另找洗标明确允�
 let clip=media[g],ranges={18:2,19:9,20:17,21:21,22:28,23:9,24:30,25:43,26:37,27:3,28:43,29:50};
 show(`<div class=line><button onclick="magazine()"> 退出挑战</button><span>${at+1} / ${seq.length}　·　${repeat?'今日已计分':'＋'+points+' 分'}</span></div><div class="grid result"><div>${editFor(i)?sourceCard(i):clip?'<video id=lesson playsinline controls preload=metadata src="'+clip+'"></video><div class=caption>轻触播放，默认静音　·　黑勇讲解　/　'+['繁花的西装','羊毛 T 恤怎么洗','巴黎时装周','The Row'][g]+'</div>':'<div class=box>视频暂未载入</div>'}</div><div class=panel>${streak?'<span class=streak>✳　连对 × '+streak+'</span> ':''}${k===j?'<span class=burst>'+Array.from({length:16},(_,i)=>'<i style="--a:'+i*22.5+'deg"></i>').join('')+'</span>':''}<small>你的选择　${a[j]}</small><h2>${heading}</h2><p>${e}</p>${g===2?'<small>黑勇统计 · 黑 39.7%　白 23.7%</small><div class=hist><div style="width:39.7%;background:black"></div></div><div class=hist><div style="width:23.7%;background:white"></div></div>':''}${p<0?'':'<div class=tag>搭配参考 · 示例商品</div>'+prod(p)}<button class=primary onclick="advance()">${at+1===seq.length?'查看成绩':'下一题　'}</button>${urls[g]?'<a class=sub target=_blank rel=noopener href="'+urls[g]+'">打开抖音原作 </a>':''}</div></div>`);
 let v=document.getElementById('lesson');if(v){if(ranges[i])v.currentTime=ranges[i];v.onplaying=()=>{v.controls=false};v.onpause=()=>{v.controls=true};v.onclick=()=>{if(!v.paused)v.pause()};v.muted=true;v.controls=true;v.onplaying=null;v.onclick=null}}
-function ranks(){let u=user(),l=lv(u),team=db.users.slice().sort((a,b)=>pts(b,true)-pts(a,true));show(`<div class="quiz profile"><section><div class=eyebrow>MY STYLE</div><h2>我的穿搭笔记</h2><div class=box><b>${esc(u.name)}　/　${titles[l]}</b><div class=num>${pts(u)} 分</div>${l<5?'距「'+titles[l+1]+'」还差 '+(levels[l+1]-pts(u))+' 分':'已达到最高等级'}</div><button class=outline onclick="savedOnly()">我的心选　${u.saved.length}</button><button class=outline onclick="questionBox()">直播提问草稿</button><a class=feedback href="mailto:contact@heiyongstyle.com">意见反馈 · contact@heiyongstyle.com</a></section><section><div class=eyebrow>WEEKLY</div><h2>本周好友榜</h2><p class=sub>同一设备轮流玩 · 每周一重新排名 · 消费不加分</p>${team.map((o,i)=>`<div class="line rank"><span>${team.findIndex(x=>pts(x,true)===pts(o,true))+1}　${esc(o.name)} · ${pts(o,true)} 分</span><button class=pill onclick="db.u=${db.users.indexOf(o)};save();magazine()">${o===u?'继续挑战':'切换玩家'}</button></div>`).join('')}<form class=line onsubmit="add(event)"><input name=nick aria-label=昵称 placeholder="好友昵称" maxlength=12 required><button class=pill>加入挑战</button></form><div class=tag id=msg></div>${inviteButtons('primary')}<details><summary>六级称号</summary>${titles.map((v,i)=>v+'　'+levels[i]+' 分').join('<br>')}</details></section></div>`,2)}
+function ranks(){let u=user(),l=lv(u),team=db.users.slice().sort((a,b)=>pts(b,true)-pts(a,true));show(`<div class="quiz profile"><section><div class=eyebrow>MY STYLE</div><h2>我的穿搭笔记</h2><div class=box><b>${esc(u.name)}　/　${titles[l]}</b><div class=num>${pts(u)} 分</div>${l<5?'距「'+titles[l+1]+'」还差 '+(levels[l+1]-pts(u))+' 分':'已达到最高等级'}</div><button class=outline onclick="savedOnly()">我的心选　${u.saved.length}</button>${bookLink()}<button class=outline onclick="questionBox()">直播提问草稿</button><a class=feedback href="mailto:contact@heiyongstyle.com">意见反馈 · contact@heiyongstyle.com</a></section><section><div class=eyebrow>WEEKLY</div><h2>本周好友榜</h2><p class=sub>同一设备轮流玩 · 每周一重新排名 · 消费不加分</p>${team.map((o,i)=>`<div class="line rank"><span>${team.findIndex(x=>pts(x,true)===pts(o,true))+1}　${esc(o.name)} · ${pts(o,true)} 分</span><button class=pill onclick="db.u=${db.users.indexOf(o)};save();magazine()">${o===u?'继续挑战':'切换玩家'}</button></div>`).join('')}<form class=line onsubmit="add(event)"><input name=nick aria-label=昵称 placeholder="好友昵称" maxlength=12 required><button class=pill>加入挑战</button></form><div class=tag id=msg></div>${inviteButtons('primary')}<details><summary>六级称号</summary>${titles.map((v,i)=>v+'　'+levels[i]+' 分').join('<br>')}</details></section></div>`,2)}
 function add(ev){ev.preventDefault();let name=ev.target.elements.nick.value.trim();if(!name||db.users.some(u=>u.name===name)){document.querySelector('#msg').textContent='请换一个未使用的昵称';return}db.u=db.users.push({name,saved:[],log:[]})-1;save();magazine()}
 const inviteURL='https://heiyongstyle.com/?play=1'
 function canSendInvite(){
@@ -1138,7 +1173,7 @@ function put(p){kit[category]=p;verdict=false;let next=bins.findIndex((_,i)=>kit
 function wardrobe(){
  let b=briefs[bi],u=user(),total=kit.filter(Number.isInteger).length,met=b.slice(2,4).map(ids=>kit.some(p=>ids.includes(p))),score=met.filter(Boolean).length;
  show(`<div id=closet class="studioEdit scene${bi}"><div class=closetHead><h2>造型室 <em>Atelier</em></h2><button class=pill onclick="savedOnly()">我的心选　${u.saved.length}</button></div>
- ${photoLaunch()}<div class=briefs>${briefs.map((r,j)=>'<button class="'+(bi===j?'sel':'')+'" onclick="changeBrief('+j+')">'+r[0]+'</button>').join('')}</div>
+ ${bookLink(true)}${photoLaunch()}<div class=briefs>${briefs.map((r,j)=>'<button class="'+(bi===j?'sel':'')+'" onclick="changeBrief('+j+')">'+r[0]+'</button>').join('')}</div>
  <div class=board><div class=rack>${bins.map((bin,k)=>`<button aria-label="选择${sections[k]}" onclick="category=${k};verdict=false;wardrobe()" class="${category===k&&!verdict?'active':''}">${kit[k]!=null?goods(kit[k]):'<strong>＋</strong>'}<span>${sections[k]}</span></button>`).join('')}</div>
  <div class=styling><div class=meta>造型任务　0${bi+1}<span>${total} / 4</span></div><h2>${b[0]}</h2><p>${b[1]}</p>
  ${!verdict?`<div class=choices>${bins[category].map(p=>'<button class="'+(kit[category]===p?'selected':'')+'" onclick="put('+p+')">'+goods(p)+'<span>'+items[p][0]+'</span></button>').join('')}</div>
@@ -1873,7 +1908,7 @@ function recommend(){
  sheet('我的衣橱',`<div class=photoDesk><h2>${moods[closetMood]}，这样搭。</h2><small>按主色与类别试配 · 非黑勇本人点评</small>${list.map(({pieces},j)=>{
  let [desc,ref]=lookNote(pieces,closetMood)
  return `<section class=outfit><h3>${j?'换个搭法':'首选搭配'}</h3><div class=flatlay>${pieces.map(x=>`<figure><img alt="单品 ${closetPhotos.indexOf(x)+1}" src="${x.image}"><figcaption>${hues[x.color]}${kinds[x.kind]}</figcaption></figure>`).join('')}</div><p>${desc}</p></section>`
- }).join('')}${[...new Set(list.map(l=>lookNote(l.pieces,closetMood)[1]).filter(i=>i!=null))].map(i=>`<a class=sourceLook href="${advice[i][0]}" target="_blank" rel="noopener noreferrer">看黑勇原片 · ${advice[i][1]} ↗</a>`).join('')}<button class=primary onclick="photoDesk()">换单品或场合</button><button class=textbtn onclick="resetPieces()">清空本页照片</button></div>`)
+ }).join('')}${[...new Set(list.map(l=>lookNote(l.pieces,closetMood)[1]).filter(i=>i!=null))].map(i=>`<a class=sourceLook href="${advice[i][0]}" target="_blank" rel="noopener noreferrer">看黑勇原片 · ${advice[i][1]} ↗</a>`).join('')}<button class=outline onclick="fromWardrobe()">用这几件找搭配手记</button><button class=primary onclick="photoDesk()">换单品或场合</button><button class=textbtn onclick="resetPieces()">清空本页照片</button></div>`)
 }
 window.addEventListener('pagehide',()=>{photoEpoch++;closetPhotos=[];readingPhotos=false;document.querySelector('.photoDesk')?.closest('dialog')?.close()})
 const micIcon='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg>'
@@ -2025,7 +2060,9 @@ function findStyle(q){
 function consult(q){
  q=q.trim();if(!q)return askStyle()
  let i=findStyle(q)
+ if(/帮我选|帮我搭|搭一套|配一套|搭配手记/.test(q))return openBook(q)
  if(i>=0)return styleAnswer(i,q)
+ if(canMatch(q))return openBook(q)
  sheet('私人造型师','<h2>还没找到对应的讲解</h2><p class="echo"></p>'+askForm()+'<p>换一个单品或场合试试，也可以把原问题留给直播间。</p>'+prompts([0,8,2])+'<button class="outline" onclick="askStyle()">浏览常见问题</button><button class="outline" id="draftStyle">带着问题去写草稿</button>')
  let dialog=document.querySelector('dialog.sheet')
  dialog.querySelector('.echo').textContent=q
@@ -2033,7 +2070,8 @@ function consult(q){
 }
 function styleAnswer(i,q='',topic=0){
  const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23],[32,6],[11,20],[35,33],[29,17],[31,19],[31,29],[31,9],[37,32],[6,36],[15,37],[0,11],[33,42],[27,43],[40,19],[41,45],[45,13],[44,43]][i]||[0,2]
- sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class="outline" onclick="askStyle('+topic+')">浏览常见问题</button>')
+ sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class=bookLink id=matchNote>用这条建议找搭配</button><button class="outline" onclick="askStyle('+topic+')">浏览常见问题</button>')
+ document.querySelector('#matchNote').onclick=()=>openBook(q||title)
  document.querySelector('.echo').textContent=q&&q!==title?'相关讲解 · '+faqLabel(i):faqLabel(i)
 }
 
@@ -2047,13 +2085,146 @@ const journalLooks=[
  ['深色叠穿，看的是质感','用挺括的炭灰西装配垂坠的黑裤，鞋面留一点光泽。同样是深色，走起来就有了层次。',[0,3,8],16],
  ['周末的奶油色','把奶油色针织衫的前摆收进烟棕半裙，露出腰线。换上黑色平底鞋，从咖啡馆走到街角的书店。',[5,11,8],37]
 ]
+const videoEdits=[["https://www.douyin.com/video/7463817392527789327","00:29","通勤","驼色大衣，领口亮一点",[["驼色羊绒大衣","coat",4],["浅蓝牛仔衬衫","shirt",7],["奶白长裤","pants",1]],"驼色大衣里穿蓝衬衫，把冷色留在脸旁。","把衬衫领翻到大衣外面，裤子用奶白色接住浅蓝。怕冷就扣好大衣，只留一线领口。"],["https://www.douyin.com/video/7387059614229073188","00:18","周末","牛仔裤的夜场",[["黑色皮夹克","jacket",0],["米白吊带","tank",1],["浅蓝直筒牛仔裤","pants",7]],"电影里同一条宽松牛仔裤，换吊带、皮夹克和乐福鞋就能换个气质。","吊带下摆收进裤腰，短夹克敞开。白天穿的那条牛仔裤，晚上也不用换。"],["https://www.douyin.com/video/7387681510142315814","00:13","度假","白亚麻，去海边",[["白色亚麻衬衫","shirt",1],["白色亚麻长裤","pants",1],["麦色草编包","bag",4]],"宽松白麻裤配白衬衫，再加草编包和夹趾拖鞋。","衬衫袖口卷两折，让前摆松松地落在裤腰上。草编的粗纹能衬出亚麻的轻薄。"],["https://www.douyin.com/video/7497282961781820712","00:38","约会","巴黎晚餐，外长内短",[["炭灰宽西装","blazer",2],["黑色短裙","shortskirt",0],["酒红平底鞋","flat",10]],"巴黎夜间出门可以用宽松西装配黑色短裙。","让裙边比西装下摆多露出一截。酒红色放在脚上，坐下时也有一点亮色。"],["https://www.douyin.com/video/7410445657506450728","00:17","通勤","今天不打领带",[["藏青西装","blazer",6],["浅蓝衬衫","shirt",7],["深灰西裤","pants",2]],"浅蓝衬衫与深蓝西装反差小，不系领带也协调。","只松开领口第一颗扣子，衬衫下摆收好。用深灰西裤把视线留在领口。"],["https://www.douyin.com/video/7398512654563773730","00:30","周末","衬衫当夹克",[["橄榄绿衬衫夹克","jacket",8],["白色圆领T恤","tee",1],["浅色牛仔裤","pants",7]],"衬衫式外套可以内搭白 T 或圆领毛衣，下配浅牛仔裤。","敞开穿，白 T 在中间留一条亮线。天凉时只换内搭，外套和裤子照旧。"],["https://www.douyin.com/video/7543663477367033128","00:12","度假","赶早班机",[["灰色运动衫","knit",2],["灰色运动长裤","pants",2],["燕麦色大披肩","scarf",3]],"机场穿运动套装配大披肩，单色更利落，斜挎包能解放双手。","把披肩卷好放进随身包，上飞机再披。选直筒裤脚，走路时别让裤边扫到鞋跟。"],["https://www.douyin.com/video/7610004131293612096","00:17","约会","酒红里的一点粉",[["浅粉针织衫","knit",11],["酒红半裙","skirt",10],["棕色手袋","bag",5]],"春夏配色里有一组酒红搭粉色。","让浅粉靠近脸，酒红落在下半身。手袋选深棕，晚餐时换一对小耳环就好。"],["https://www.douyin.com/video/7683542893009937145","00:53","通勤","麂皮也能进办公室",[["烟草色麂皮夹克","jacket",5],["白色棉衬衫","shirt",1],["灰色西裤","pants",2]],"麂皮夹克搭棉衬衫和灰裤，可以穿去上班。","夹克选刚盖住腰带的长度。衬衫袖口露半指，灰裤的中线熨整齐。"],["https://www.douyin.com/video/7652217673468380340","00:08","周末","球衣穿出球场",[["灰色西装外套","blazer",2],["红色球衣","tee",10],["黑色宽西裤","pants",0]],"把球衣放到西装里，配宽松西裤，鞋可选乐福鞋或运动鞋。","球衣图案已经够抢眼，外套就选素色。看完球去吃饭，把球衣前摆塞进一点。"],["https://www.douyin.com/video/7513245726110158095","00:48","度假","从沙滩到露台",[["珊瑚红连衣裙","dress",10],["棕色夹趾拖鞋","sandal",5],["草编手袋","bag",4]],"夏日连衣裙能配人字拖，草编包也是度假感单品。","裙摆停在脚踝上方，走起来能看见鞋。把亮色集中在裙子，包和鞋留在棕色系。"],["https://www.douyin.com/video/7348845851093060904","00:41","约会","薄荷绿，深一度",[["薄荷绿西装","blazer",8,"a8d6b9"],["深绿T恤","tee",8,"22553e"],["薄荷绿西裤","pants",8,"a8d6b9"]],"薄荷绿套装里可以穿深绿 T 恤。","让内搭比外套深两度，扣子敞开。同色系也能分出清楚的层次。"],["https://www.douyin.com/video/7424813724126498100","00:14","通勤","正式会面，鞋先选好",[["藏青西装","blazer",6],["白色衬衫","shirt",1],["深棕皮鞋","flat",5]],"正式场合偏爱深蓝西装，鞋选深棕或黑，衬衫首选白色。","搭同套西裤。若要打领带，先试素蓝色，再看是否需要一点棕色呼应鞋。"],["https://www.douyin.com/video/7677747965377835939","00:20","周末","长裙，换双球鞋",[["白色针织衫","knit",1],["绿褶长裙","skirt",8],["白色球鞋","sneaker",1]],"长裙搭球鞋，换一双看似意外的鞋，整身就多了趣味。","裙摆离地几厘米，露出鞋面。针织衫用白色，和脚下轻轻呼应。"],["https://www.douyin.com/video/7482552798123478307","00:21","度假","春风里的卡其色",[["卡其风衣","coat",3],["浅蓝衬衫","shirt",7],["蓝色牛仔裤","pants",7,"40546b"]],"卡其风衣里配浅蓝或牛仔衬衫，无风时可以敞开穿。","衬衫比裤子浅，风衣和裤脚都留一点活动量，适合城市漫步。"],["https://www.douyin.com/video/7456469682795646260","00:31","约会","咖啡馆里的冷暖灰",[["咖色大衣","coat",5],["冷灰打底衫","knit",2],["米色半裙","skirt",3]],"在咖驼色外套里放一层冷灰，冷暖中性色也有层次。","让灰色在领口和袖口各出现一次。浅米半裙比大衣轻，坐下来也不会显得沉。"],["https://www.douyin.com/video/7491702907499269428","00:33","通勤","周五的单西",[["灰色单西","blazer",2],["米色针织衫","knit",3],["深色牛仔裤","pants",6]],"黑勇近年常用牛仔裤配西装，正式场合仍注意领带。","适合没有正式会议的周五。牛仔裤选无破洞的直筒款，配薄针织，肩背更服帖。"],["https://www.douyin.com/video/7346243472107605282","00:33","周末","报童帽的复古感",[["灰色报童帽","cap",2],["浅灰毛衣","knit",2,"c0bab0"],["深灰大衣","coat",2,"504f4c"]],"用灰色报童帽呼应灰毛衣和大衣，再配靴子。","把灰色分成深、中、浅三层，帽檐稍向一侧。下身用直筒裤接短靴。"],["https://www.douyin.com/video/7375469970941037858","00:40","度假","百慕大短裤的午后",[["鹅黄衬衫","shirt",9],["米色百慕大短裤","shorts",3],["棕色乐福鞋","flat",5]],"百慕大短裤能配衬衫或针织衫，鞋可选乐福鞋。","给衬衫留点宽松量，袖子卷到手肘下方。裤脚和鞋之间留出一段干净的小腿线条。"],["https://www.douyin.com/video/7505451534723140898","00:30","约会","夏夜的一身黑",[["黑色丝背心","tank",0],["黑色亚麻阔腿裤","pants",0],["金色手袋","bag",9]],"夏天穿黑色，可以选亚麻阔腿裤和丝背心。","借丝的光泽和麻的哑光拉开距离。金色只用在小包上，不必再加醒目的项链。"],["https://www.douyin.com/video/7516336016896068898","00:26","通勤","白裤子托起焦糖色",[["焦糖色上衣","knit",4],["白色长裤","pants",1],["深棕通勤包","bag",5]],"偏暖偏暗的美拉德色上衣，可以用白裤子提亮。","裤子选有垂感的直筒款，深棕包接住上衣的暖色。开会时加一件同色外套。"],["https://www.douyin.com/video/7504827324572667136","00:14","周末","白 T 和宽衬衫",[["红色宽衬衫","shirt",10],["白色T恤","tee",1],["深灰阔腿裤","pants",2]],"复古宽衬衫里穿白 T，下装选阔腿裤或宽松直筒牛仔裤。","衬衫下摆放开，白 T 收进裤腰。上下都宽松时，一小段清楚的腰线就够了。"],["https://www.douyin.com/video/7401535694436338980","00:15","度假","网球场外的全白",[["白色Polo衫","polo",1],["白色短裤","shorts",1],["本白绞花毛衣","knit",3]],"白短裤、绞花毛衣和 Polo 衫是网球风的经典元素。","毛衣轻披在肩上，袖子松松打结。去喝咖啡时加一个草绿色小包。"],["https://www.douyin.com/video/7371457895415827727","00:31","约会","音乐节，从白天到晚上",[["黑色乐队T恤","tee",0],["红色复古短裙","shortskirt",10],["黑色长靴","boots",0]],"复古短裙可配长靴，音乐主题 T 恤也适合音乐节。","T 恤一侧扎进裙腰，露出短裙轮廓。鞋选已经穿习惯的那双，站久一点也自在。"]]; // end videoEdits
+const cutLines={
+ coat:['M34 10L43 6H57L66 10 80 17 95 79 82 83 71 38 78 117H22L29 38 18 83 5 79 20 17Z','M35 10L49 50 66 10M38 17L29 23 51 51V117M62 17L71 23 51 51M24 67H76M24 71H76M29 84L38 78M71 84L62 78'],
+ blazer:['M34 12L43 8H57L66 12 82 19 94 94 80 96 70 45 74 92Q58 100 50 86Q42 100 26 92L30 45 20 96 6 94 18 19Z','M39 10L51 62 61 10M35 12L30 26 39 25 34 30 51 63 65 30 61 25 70 26 65 12M51 63L50 86M29 71H44M56 71H71M56 39L68 37'],
+ shirt:['M37 11L43 6H57L63 11 82 19 94 94 81 95 70 43 72 97Q50 107 28 97L30 43 19 95 6 94 18 19Z','M36 11L36 26 50 17 64 26 64 11M42 7L50 17 58 7M50 17V102M53 22V102M57 33H68V44L62 47 57 44ZM6 86L20 87M80 87L94 86'],
+ jacket:['M37 15V9H63V15L81 20 95 88 80 91 70 44 74 86H26L30 44 20 91 5 88 19 20Z','M37 15L50 26 63 15M50 26V86M26 79H74M32 36H45V50H32ZM55 36H68V50H55ZM31 71L39 63M61 63L69 71'],
+ knit:['M37 16Q50 21 63 16L82 25 96 91 81 96 70 53 72 93H28L30 53 19 96 4 91 18 25Z','M37 16Q50 42 63 16M33 18Q50 50 67 18M28 85H72M28 89H72M6 84L21 89M79 89L94 84M18 25L30 53M82 25L70 53'],
+ tee:['M37 19Q50 25 63 19L81 26 97 51 79 60 72 49V100H28V49L21 60 3 51 19 26Z','M37 19Q50 43 63 19M19 26L28 49M81 26L72 49M28 95H72'],
+ tank:['M30 22H36Q50 77 64 22H70Q66 47 77 51L73 98H27L23 51Q34 47 30 22Z','M27 94H73M30 22Q50 86 70 22'],
+ pants:['M25 6H75L80 35 85 117H56L50 48 44 117H15L20 35Z','M24 14H76M50 14V37L55 32V14M25 30L36 14M75 30L64 14M32 41L29 114M68 41L71 114M16 112H44M56 112H84'],
+ skirt:['M32 14H68L94 102Q50 115 6 102Z','M30 21H70M40 22L26 106M59 22L74 106M50 22V109'],
+ shortskirt:['M27 32H73L91 83Q50 90 9 83Z','M25 39H75M34 39L26 84M66 39L74 84'],
+ shorts:['M21 23H79L87 92H54L50 56 46 92H13Z','M20 30H80M50 30V56M18 49L33 31M82 49L67 31M14 86H46M54 86H86'],
+ dress:['M37 5Q50 26 63 5L77 15 65 44 92 113Q50 124 8 113L35 44 23 15Z','M35 44H65M34 49H66M42 49L29 116M58 49L71 116'],
+ bag:['M14 45H86L94 98H6Z','M30 59V41C30 10 70 10 70 41V59M14 51H86M8 91H92'],
+ cap:['M7 65Q11 31 48 31Q90 31 93 66L76 70 93 79 27 72Z','M7 65H92M48 31Q23 44 26 65M48 31Q74 44 73 65'],
+ scarf:['M13 17L51 9 87 18 66 56 78 105 50 115 39 65 30 104 6 98 29 37Z','M29 37L66 56M13 17L71 44M33 65L39 44M46 107L77 98M9 90L31 95'],
+ flat:['M9 48L23 45Q42 68 61 54L81 62Q97 65 93 78H9Z','M9 73H93M56 59L68 70M61 57L72 68'],
+ boots:['M18 10H65L59 83 92 98 91 109H18Z','M18 18H64M18 102H91M18 82H59']
+}
+cutLines.polo=[cutLines.tee[0],'M36 19L34 36 50 26 66 36 64 19M50 26V46']
+cutLines.sneaker=[cutLines.flat[0],'M9 69H92M45 56L56 65M54 54L64 63M60 53L70 62']
+cutLines.sandal=['M5 69L95 73V81H5Z','M26 69Q50 28 77 72M53 50L56 72']
+const flatColors=['28231e','fffdf6','8c8781','e5d6bd','c99759','795038','252e3e','9ebacf','658461','edc861','a53335','e8aeaf','977799','bf7139']
+function drawPiece([name,kind,c,hex]){
+ const [shape,line]=cutLines[kind]
+ return '<svg aria-hidden="true" viewBox="0 0 100 125" stroke="#473926" stroke-linejoin="round"><path d="'+shape+'" fill="#'+(hex||flatColors[c])+'" stroke-opacity=".5"/><path d="'+line+'" fill="none" stroke="'+([0,5,6,10].includes(c)?'#fff6d9':'#503828')+'" stroke-opacity=".55" stroke-width="'+(kind==='bag'||kind==='sandal'?4:1.25)+'"/></svg>'
+}
+const bookRows=videoEdits.map(([url,time,occasion,title,pieces,lesson,detail])=>({url,time,occasion,title,pieces,lesson,detail,key:url.split('/').pop()}))
+journalLooks.forEach(([title,detail,ids,ref],index)=>{
+ const [url,,,headline,,colors,time]=advice[ref]
+ bookRows.push({title,detail,ids,ref,url,time,occasion:['周末','通勤','周末','约会','通勤','约会'][index],key:'cover'+index,lesson:headline,pieces:ids.map(i=>[items[i][0],['blazer','tee','tee','pants','shirt','knit','scarf','coat','flat','blazer','scarf','skirt'][i],[2,6,1,0,1,3,10,2,0,6,3,5][i]])})
+})
+let bookFilter='全部',bookQ='',bookWard=false,bookPos=0,bookSet=[],bookIndex=0
+const chosenBook=()=>user().looks||[]
+const bookLink=(studio=false)=>'<button class="bookLink" onclick="openBook()">'+(studio?'搭配手记 · 帮我选':'浏览搭配手记')+' <i>'+bookRows.length+' 套 ↗</i></button>'
+const bookArt=row=>'<div class="fitArt">'+(row.ids?row.ids.map(i=>goods(i)):row.pieces.map(drawPiece)).join('')+'</div>'
+const kindCode=k=>({coat:4,blazer:4,jacket:4,shorts:2,pants:2,skirt:2,shortskirt:2,dress:3,flat:5,sneaker:5,sandal:5,boots:5,scarf:6,cap:6,bag:6})[k]||1
+function bookTokens(q){
+ const t=q.toLowerCase().replace(/上班|开会|办公室|工作日|见客户|面试|商务/g,'通勤').replace(/晚餐|晚饭|见男友|见女友/g,'约会').replace(/旅行|旅游|海边|出游/g,'度假').replace(/休闲|逛街|看展/g,'周末').replace(/西服|单西/g,'西装').replace(/白t恤/g,'白t').replace(/毛衣/g,'针织衫').replace(/运动鞋/g,'球鞋').replace(/牛仔外套/g,'牛仔夹克').replace(/[色的]/g,'')
+ return Array.from(new Set(t.match(/通勤|周末|度假|约会|风衣|大衣|麂皮|毛呢|西装|牛仔裤|牛仔衬衫|牛仔|衬衫|长裙|半裙|连衣裙|短裙|短裤|球衣|亚麻|白t|针织|乐福鞋|平底鞋|球鞋|靴|机场|咖啡馆|音乐节|领带|报童帽|网球|百慕大|背心|吊带|手袋|外套|夹克|阔腿裤|皮鞋|羊绒|薄荷绿|藏青|驼|灰|黑|绿|红|白|棕|蓝|黄|粉|米|卡其|巧克力|焦糖|丹宁|围巾|方巾|披肩|条纹|裤|裙/g)||[]))
+}
+function canMatch(q){return /穿|搭|配|选/.test(q)&&!(/洗|修复|去球|库存|怎么买|价格|起球|链接/.test(q))&&bookTokens(q).some(k=>k.length>1&&k!=='领带')}
+function fromWardrobe(){openBook(['周末','通勤','约会'][closetMood],true)}
+function openBook(q='',ward=false){
+ bookQ=String(q).trim().slice(0,100).replace(/^(帮我选|帮我搭|搭一套|配一套|搭配手记)[。！？ ]*$/,'');bookWard=ward;bookFilter='全部';bookPos=0;listBook()
+}
+function rankBook(){
+ const avoid=[],query=bookQ.replace(/(?:不想穿|不想要|不穿|不要|不喜欢|避开|没有|别穿|不想打|不打)(?:的)?(牛仔裤|牛仔|西装|领带|短裙|长裙|短裤|裙子?|高跟鞋|黑色?|红色?|蓝色?|绿色?|白色?)/g,(_,x)=>{avoid.push(x.replace(/[色子]/g,''));return ''})
+ const tokens=bookTokens(query),likes=bookRows.filter(r=>chosenBook().includes(r.key))
+ const photos=bookWard?closetPhotos:[]
+ return bookRows.map((r,id)=>{
+  const tags=bookTokens([r.occasion,r.title,...r.pieces.map(p=>p[0]),r.lesson].join(' '))
+  const hits=tokens.filter(t=>tags.includes(t))
+  if(/不想打领带|不打领带/.test(bookQ)&&/不打领带/.test(r.title))hits.push('不打领带')
+  const pieces=r.pieces.filter(([,k,c])=>photos.some(p=>p.kind===kindCode(k)&&p.color===c))
+  const excluded=r.pieces.some(p=>avoid.some(x=>p[0].includes(x)||hues[p[2]].includes(x)))
+  const score=hits.reduce((s,k)=>s+(k===r.occasion?4:k==='不打领带'?6:k.length>1?9:2),0)+pieces.length*13
+  const taste=likes.reduce((s,b)=>s+(b.occasion===r.occasion?1:0)+r.pieces.filter(p=>b.pieces.some(t=>p[1]===t[1]&&p[2]===t[2])).length,0)
+  return {id,r,excluded,score,taste,why:[...pieces.map(p=>hues[p[2]]+kinds[kindCode(p[1])]),...hits].slice(0,3).join(' · ')}
+ }).filter(({r,score,excluded})=>bookFilter==='已收藏'?chosenBook().includes(r.key):!excluded&&(bookFilter==='全部'||r.occasion===bookFilter)&&(!bookQ||score>0||(!tokens.length&&avoid.length)))
+ .sort((a,b)=>b.score-a.score||b.taste-a.taste||a.id-b.id)
+}
+function listBook(){
+ bookSet=rankBook()
+ const filters=['全部','通勤','周末','度假','约会','已收藏']
+ sheet('搭配手记　/　THE EDIT',`<section class=editBook>
+ <div class=bookTitle><h2>搭配手记</h2><i class=outfitNo>${bookSet.length} / ${bookRows.length}</i></div>
+ <form class=askBook onsubmit="event.preventDefault();openBook(this.elements.topic.value)"><input name=topic aria-label="想穿什么，去哪里" maxlength=100 placeholder="驼色大衣，上班怎么搭？" value=""><button type=submit>帮我选</button>${micButton()}</form>
+ <div class=links><button onclick="photoDesk()">拍衣橱试搭 ↗</button>${closetPhotos.length?'<button onclick="fromWardrobe()">用本页衣橱匹配</button>':''}${bookQ?'<button onclick="openBook()">清除条件</button>':'<button onclick="openBook(\'风衣配牛仔裤\')">试试「风衣配牛仔裤」</button>'}</div>
+ <div class=topics>${filters.map(t=>'<button aria-pressed="'+(t===bookFilter)+'" data-filter="'+t+'">'+t+'</button>').join('')}</div>
+ <p class=context>${bookWard?'按衣橱中已标注的主色、类别和场合匹配。服装款式仅供参考。':bookFilter==='已收藏'?'本机当前玩家收藏的整套搭配。':'本机按关键词、场合和收藏偏好排序。搭配为编辑示例，原片可查。'}</p>
+ <div id=bookAI></div><div class=bookIndex>${bookSet.map(({r,why},n)=>'<button data-look="'+n+'" onclick="readBook('+n+')">'+bookArt(r)+'<small>'+(chosenBook().includes(r.key)?'♥　':'')+r.occasion+'　/　'+r.time+'</small><b>'+r.title+'</b>'+(why&&bookFilter!=='已收藏'?'<span class=context>匹配 · '+why+'</span>':'')+'</button>').join('')}</div>
+ ${bookSet.length?'':'<p>'+(bookFilter==='已收藏'?'还没收藏整套搭配，先挑一套喜欢的。':'暂时没有匹配的搭配。试试衣服名称或换一个场合。')+'</p><button class=primary onclick="openBook()">浏览全部搭配</button>'}
+ </section>`)
+ const d=document.querySelector('dialog.sheet')
+ d.querySelector('.askBook input').value=bookQ
+ d.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{bookFilter=b.dataset.filter;bookPos=0;if(bookFilter==='已收藏'){bookQ='';bookWard=false}listBook()})
+ d.scrollTop=bookPos;offerStylist(d)
+}
+function readBook(n){
+ const d=document.querySelector('dialog.sheet')
+ if(d.querySelector('.bookIndex'))bookPos=d.scrollTop
+ bookIndex=n
+ const {r,why}=bookSet[n]
+ sheet('搭配手记　/　THE EDIT',`<section class=editBook>
+ <div class=backLine><button onclick="listBook()">← 返回手记</button><i class=outfitNo>${n+1} / ${bookSet.length}</i>${bookSet.length>1?'<button onclick="readBook((bookIndex+1)%bookSet.length)">换一套 →</button>':'<button onclick="openBook()">全部搭配</button>'}</div>
+ <h2>${r.title}</h2><div class=focusArt>${bookArt(r)}</div>
+ <p class=context>${r.pieces.map(p=>p[0]).join('　＋　')}</p>
+ <div class=tips><p><b>${r.ids?'相关讲解':'视频要点'}　</b>${r.lesson}</p><p><b>编辑搭配　</b>${r.detail}</p></div>
+ <a class=sourceLook target="_blank" rel="noopener noreferrer" href="${r.url}">看黑勇原片　${r.time} ↗</a>
+ <button class=primary id=saveEdit onclick="saveEdit(this)" aria-pressed="${chosenBook().includes(r.key)}">${chosenBook().includes(r.key)?'已收藏整套 · 取消收藏':'♡ 收藏整套'}</button>
+ <div class=links><button onclick="bookPhoto()">用我的衣服试搭 ↗</button><button onclick="listBook()">返回搭配手记</button></div></section>`)
+}
+function saveEdit(b){
+ const k=bookSet[bookIndex].r.key,old=chosenBook(),on=!old.includes(k)
+ user().looks=on?[...old,k]:old.filter(x=>x!==k);save()
+ b.setAttribute('aria-pressed',String(on));b.textContent=on?'已收藏整套 · 取消收藏':'♡ 收藏整套'
+}
+function bookPhoto(){
+ photoDesk()
+ const d=document.querySelector('.photoDesk')
+ if(d)d.insertAdjacentHTML('afterbegin','<button class=bookLink onclick="readBook(bookIndex)">← 返回这套搭配</button>')
+}
+// Remains opt-in until a private, rate-limited endpoint is deployed.
+const stylistEndpoint=''
+function offerStylist(d){
+ if(!stylistEndpoint||!bookSet.length||(!bookWard&&!bookQ))return
+ const el=d.querySelector('#bookAI')
+ const options=bookSet.filter(x=>!x.r.ids).slice(0,6).map(x=>x.r.key)
+ if(!options.length)return
+ const labels=bookWard?closetPhotos.map(p=>[p.kind,p.color]):[]
+ const query=bookQ
+ el.innerHTML='<p class=context>点下方按钮，会把问题和已选衣物的类别与主色交给 DeepSeek 选搭，不发送照片。请勿填写个人信息。</p><button class=bookLink>请 AI 帮我挑一套 ↗</button><div role=status></div>'
+ const b=el.querySelector('button'),status=el.querySelector('[role=status]')
+ b.onclick=async()=>{
+  b.disabled=true;status.textContent='正在对照视频要点…'
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),14000)
+  try{
+   const res=await fetch(stylistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,options,labels}),signal:stop.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!res.ok)throw Error()
+   const {choice,reason}=await res.json()
+   if(!el.isConnected)return
+   const n=bookSet.findIndex(x=>x.r.key===choice)
+   if(n<0||!options.includes(choice)||typeof reason!=='string'||!reason.trim())throw Error()
+   status.textContent='AI 搭配建议 · '+reason
+   const view=document.createElement('button')
+   view.className='bookLink';view.textContent=bookSet[n].r.title+' · 查看依据 ↗';view.onclick=()=>readBook(n);status.append(view)
+  }catch{status.textContent='AI 暂时无法选搭，可以继续浏览下方本机匹配的手记。'}
+  finally{clearTimeout(timer);b.disabled=false}
+ }
+}
+
 function journalLook(j){
- const n=j===0&&document.documentElement.getAttribute('data-mood')==='cashmere'?5:j
+ const n=j===6?0:j===0&&document.documentElement.getAttribute('data-mood')==='cashmere'?5:j
  const [title,description,ids,lesson]=journalLooks[n]
- sheet('搭配手记　/　THE EDIT','<h2>'+title+'</h2><p>'+description+'</p><div class="lookRead">'+ids.map(i=>'<button onclick="piece('+i+','+j+')">'+goods(i)+items[i][0]+' <b>↗</b></button>').join('')+'</div><small>编辑搭配示例 · AI 单品示意 · 非在售清单</small><div class="lookActions"><button onclick="styleAnswer('+lesson+')">看黑勇的相关讲解 ↗</button><button onclick="photoDesk()">用我的衣服试搭 ↗</button></div><button class=primary onclick="collectEdit('+j+',this)">'+(ids.every(i=>user().saved.includes(i))?'已收藏这三件':'收藏这三件')+'</button>')
+ sheet('搭配手记　/　THE EDIT',bookLink()+'<h2>'+title+'</h2><p>'+description+'</p><div class="lookRead">'+ids.map(i=>'<button onclick="piece('+i+','+j+')">'+goods(i)+items[i][0]+' <b>↗</b></button>').join('')+'</div><small>编辑搭配示例 · AI 单品示意 · 非在售清单</small><div class="lookActions"><button onclick="styleAnswer('+lesson+')">看黑勇的相关讲解 ↗</button><button onclick="photoDesk()">用我的衣服试搭 ↗</button></div><button class=primary onclick="collectEdit('+j+',this)">'+(ids.every(i=>user().saved.includes(i))?'已收藏这三件':'收藏这三件')+'</button>')
 }
 function collectEdit(j,b){
- const ids=journalLooks[j===0&&document.documentElement.getAttribute('data-mood')==='cashmere'?5:j][2]
+ const ids=journalLooks[j===6?0:j===0&&document.documentElement.getAttribute('data-mood')==='cashmere'?5:j][2]
  ids.forEach(i=>{if(!user().saved.includes(i))heart(i)})
  b.textContent='已收藏这三件';b.disabled=true
 }
