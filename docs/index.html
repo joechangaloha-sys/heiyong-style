@@ -988,6 +988,13 @@ dialog.sheet .storyDetail.styleNote{padding:0;margin-bottom:14px}.storyDetail{di
 .photoDesk .demoCloset .itemphoto:nth-child(2){transform:rotate(-7deg)}
 .photoDesk .demoCloset .itemphoto:nth-child(3){transform:rotate(6deg)}
 @media(max-width:360px){.photoDesk .pieceRow{gap:5px}.photoDesk .pieceRow>div{min-width:0}.photoDesk .pieceRow img{width:65px}}
+
+.askLibrary{margin:16px 0 18px;padding:12px 0;background:transparent;color:var(--deep)}
+.askLibrary small,.answerAll small{display:block;color:var(--deep);font-size:13px;line-height:1.6}
+.askLibrary .bookLink{min-height:48px;font-size:16px}
+.answerAll:not(:empty){padding:12px 0;line-height:1.75;overflow-wrap:anywhere}
+.answerAll p{margin:6px 0}
+.librarySource{display:block;font-size:15px;line-height:1.65;margin:10px 0;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="gifts()">赢礼物</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -2117,7 +2124,7 @@ function selectFaq(n){
  list.setAttribute('aria-label',faqTopics[n][0])
 }
 function askStyle(n=0){
- sheet('问黑勇','<h2 class="faqTitle">穿搭常见问题 <em>'+advice.length+' 问</em></h2>'+askForm()+'<p class="byline">选一个话题，点问题看讲解。也可以打字或语音问，试试「西装能配牛仔裤吗？」点相机可用自己的衣服试搭配。按关键词匹配黑勇的视频观点，非本人实时回复。</p><div class="faqTopics" role="group" aria-label="问题分类">'+faqTopics.map(([topic],j)=>'<button aria-controls="faqList" onclick="selectFaq('+j+')">'+({日常搭配:'日常',场合着装:'场合',配色灵感:'配色',挑选单品:'选购',洗护难题:'洗护'}[topic]||topic)+'</button>').join('')+'</div><div class="prompts" id="faqList" role="group"></div><button class="outline" onclick="questionBox()">没找到？写一条直播提问</button>')
+ sheet('问黑勇','<h2 class="faqTitle">穿搭常见问题 <em>'+advice.length+' 问</em></h2>'+askForm()+'<p class="byline">选一个话题，点问题看讲解。也可以打字或语音问，试试「西装能配牛仔裤吗？」点相机可用自己的衣服试搭配。先在本机查找，也可选择用 AI 查询已复核的视频。非本人实时回复。</p><div class="faqTopics" role="group" aria-label="问题分类">'+faqTopics.map(([topic],j)=>'<button aria-controls="faqList" onclick="selectFaq('+j+')">'+({日常搭配:'日常',场合着装:'场合',配色灵感:'配色',挑选单品:'选购',洗护难题:'洗护'}[topic]||topic)+'</button>').join('')+'</div><div class="prompts" id="faqList" role="group"></div><button class="outline" onclick="questionBox()">没找到？写一条直播提问</button>')
  selectFaq(n)
 }
 function findStyle(q){
@@ -2168,14 +2175,16 @@ function consult(q){
  if(/帮我选|帮我搭|搭一套|配一套|搭配手记/.test(q))return openBook(q)
  if(i>=0)return styleAnswer(i,q)
  if(canMatch(q))return openBook(q)
- sheet('私人造型师','<h2>还没找到对应的讲解</h2><p class="echo"></p>'+askForm()+'<p>换一个单品或场合试试，也可以把原问题留给直播间。</p>'+prompts([0,8,2])+'<button class="outline" onclick="askStyle()">浏览常见问题</button><button class="outline" id="draftStyle">带着问题去写草稿</button>')
+ sheet('私人造型师','<h2>换个方式找穿搭灵感</h2><p class="echo"></p>'+askForm()+'<p>换一个单品或场合试试，也可以把原问题留给直播间。</p>'+prompts([0,8,2])+'<button class="outline" onclick="askStyle()">浏览常见问题</button><button class="outline" id="draftStyle">带着问题去写草稿</button>')
  let dialog=document.querySelector('dialog.sheet')
  dialog.querySelector('.echo').textContent=q
+ askLibrary(dialog.querySelector('.echo'),q)
  dialog.querySelector('#draftStyle').onclick=()=>{questionBox();let draft=document.querySelector('#askHei');draft.value=q.slice(0,draft.maxLength);draft.oninput()}
 }
 function styleAnswer(i,q='',topic=0){
  const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23],[32,6],[11,20],[35,33],[29,17],[31,19],[31,29],[31,9],[37,32],[6,36],[15,37],[0,11],[33,42],[27,43],[40,19],[41,45],[45,13],[44,43]][i]||[0,2]
  sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class=bookLink id=matchNote>用这条建议找搭配</button><button class="outline" onclick="askStyle('+topic+')">浏览常见问题</button>')
+ askLibrary(document.querySelector('dialog .styleNote'),q||title)
  document.querySelector('#matchNote').onclick=()=>openBook(q||title)
  document.querySelector('.echo').textContent=q&&q!==title?'相关讲解 · '+faqLabel(i):faqLabel(i)
 }
@@ -2294,33 +2303,59 @@ function bookPhoto(){
  const d=document.querySelector('.photoDesk')
  if(d)d.insertAdjacentHTML('afterbegin','<button class=bookLink onclick="readBook(bookIndex)">← 返回这套搭配</button>')
 }
-// Remains opt-in until a private, rate-limited endpoint is deployed.
+function videoEvidence(s){
+ if(!s||!/^\d{16,21}$/.test(s.key)||typeof s.title!=='string'||(s.time&&!/^\d\d:\d\d$/.test(s.time)))throw Error('source')
+ return '<a class="sourceLook librarySource" target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/video/'+s.key+'">黑勇原片 · '+esc(s.title)+(s.time?'　'+s.time:'　全片')+' ↗</a>'
+}
+function askLibrary(anchor,question){
+ const q=question.trim().slice(0,100)
+ if(!anchor||!q)return
+ const box=document.createElement('div')
+ box.className='askLibrary'
+ box.innerHTML='<small>点击后，问题和相关视频要点将发送给 DeepSeek。请勿填写个人信息。</small><button class="bookLink searchAll">查黑勇视频库，用 AI 回答 <i>↗</i></button><div class="answerAll" role="status"></div>'
+ anchor.after(box)
+ const btn=box.querySelector('button'),out=box.querySelector('.answerAll')
+ btn.onclick=async()=>{
+  btn.disabled=true;out.textContent='正在查找「'+q+'」的相关讲解…'
+  try{
+   const {reason,source}=await wardrobeApi('ask',{query:q})
+   if(!box.isConnected)return
+   if(!reason)throw Error()
+   out.innerHTML='<small>AI 根据视频整理 · 非本人回复</small><p>'+esc(reason)+'</p>'+videoEvidence(source)
+   sourceHelp(out)
+  }catch(e){
+   out.textContent=e===422?'暂时找不到足够的视频依据。试试说出单品、颜色或具体场合。':e===429?'AI 次数暂时用完，请先浏览常见问题。':'暂时无法查询，请稍后再试。'
+  }finally{btn.disabled=false}
+ }
+}
+
 const stylistEndpoint='https://ai.heiyongstyle.com/choose'
 function offerStylist(d){
  if(!stylistEndpoint)return
  const el=d.querySelector('#bookAI')
  if(!bookQ&&!bookWard){el.innerHTML='<p class=context>想让 AI 参考黑勇的视频帮你选？先输入场合和想穿的衣服，再点「帮我选」。</p>';return}
  const options=bookSet.filter(x=>!x.r.ids).slice(0,6).map(x=>x.r.key)
- if(!options.length)return
+ if(!options.length){askLibrary(el,bookQ);return}
  const labels=bookWard?closetPhotos.filter(p=>p.kind>0).slice(0,10).map(p=>[p.kind,p.color]):[]
  const query=bookQ
  el.innerHTML=`<p class=context>点击后，DeepSeek 将收到你的问题、候选搭配和视频要点${labels.length?'，以及已标注衣物的类别与主色':''}。此步骤不发送照片，请勿填写个人信息。</p><button class=bookLink>请 AI 帮我挑一套 ↗</button><div role=status></div>`
  const b=el.querySelector('button'),status=el.querySelector('[role=status]')
  b.onclick=async()=>{
   b.disabled=true;status.textContent='正在对照视频要点…'
-  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),14000)
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),27000)
   try{
    const res=await fetch(stylistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,options,labels}),signal:stop.signal,credentials:'omit',referrerPolicy:'no-referrer'})
    if(res.status===422){status.textContent='暂时没有足够贴切的视频依据。可以换个场合或单品再试。';return}
    if(res.status===429){status.textContent='AI 选搭次数暂时用完，先看看下方的本机搭配。';return}
    if(!res.ok)throw Error()
-   const {choice,reason}=await res.json()
+   const {choice,reason,source}=await res.json()
    if(!el.isConnected)return
    const n=bookSet.findIndex(x=>x.r.key===choice)
    if(n<0||!options.includes(choice)||typeof reason!=='string'||!reason.trim())throw Error()
    status.textContent='AI 搭配建议（非黑勇原话）· '+reason
+   if(source){status.insertAdjacentHTML('beforeend',videoEvidence(source));sourceHelp(status)}
    const view=document.createElement('button')
-   view.style.display='block';view.className='bookLink';view.textContent=bookSet[n].r.title+' · 查看依据 ↗';view.onclick=()=>readBook(n);status.append(view)
+   view.style.display='block';view.className='bookLink';view.textContent=bookSet[n].r.title+' · 看搭配示例 ↗';view.onclick=()=>readBook(n);status.append(view)
   }catch{status.textContent='AI 暂时无法选搭，可以继续浏览下方本机匹配的手记。'}
   finally{clearTimeout(timer);b.disabled=false}
  }
@@ -2382,7 +2417,7 @@ function deskAI(a){
  return (count?'<div class=identify><small>可选 · 点击识别会将前 '+Math.min(6,count)+' 张未分类照片压缩后经本站发送给 DeepSeek。请只拍衣服，避开人脸和私人物品。也可手动选类别，不发照片。</small><button class=bookLink onclick="recognize(this)" '+(readingPhotos?'disabled':'')+'>AI 识别衣物与颜色 <i>↗</i></button></div>':'')+'<div class=visionState role=status></div>'
 }
 function deskChoice(){
- return '<input class=occasionNote placeholder="例如：见客户，想轻松一点" aria-label="穿搭要求（可选）" maxlength="100" value="'+esc(occasionNote).replace(/"/g,'&quot;')+'" oninput="occasionNote=this.value"><small>确认衣物后，AI 会根据黑勇的视频挑一套。此步骤仅发送场合、要求、衣物标签与参考穿搭给 DeepSeek，不发照片。</small><button class="primary chooseOwn" onclick="chooseOwn(this)">AI 用我的衣服搭一套 ↗</button><div class=ownState role=status></div>'
+ return '<input class=occasionNote placeholder="例如：见客户，想轻松一点" aria-label="穿搭要求（可选）" maxlength="100" value="'+esc(occasionNote).replace(/"/g,'&quot;')+'" oninput="occasionNote=this.value"><small>确认后，AI 会从已复核的黑勇视频中查找搭配依据。此步骤只把场合、要求、衣物标签和相关视频要点发给 DeepSeek，不发照片。</small><button class="primary chooseOwn" onclick="chooseOwn(this)">AI 用我的衣服搭一套 ↗</button><div class=ownState role=status></div>'
 }
 async function sampleCloset(){
  const stamp=photoEpoch
@@ -2436,13 +2471,13 @@ async function chooseOwn(b){
  const submitted=args()
  b.disabled=true;state.textContent='正在用视频里的穿法对照你的衣橱…'
  try{
-  const {ids,key,reason}=await wardrobeApi('outfit',submitted)
+  const {ids,key,reason,source}=await wardrobeApi('outfit',submitted)
   if(!desk.isConnected)return
   if(JSON.stringify(submitted)!==JSON.stringify(args())){state.textContent='你的选择已改变，请重新选搭。';return}
   const r=bookRows.find(x=>!x.ids&&x.key===key)
-  if(!r||!Array.isArray(ids)||ids.length<2||ids.some(i=>!Number.isInteger(i)||!closetPhotos[i])||!reason)throw Error()
+  if((!source&&!r)||!Array.isArray(ids)||ids.length<2||ids.some(i=>!Number.isInteger(i)||!closetPhotos[i])||!reason)throw Error()
   const cards=ids.map(i=>{const x=closetPhotos[i];return '<figure><img src="'+x.image+'" alt="单品 '+(i+1)+'"><figcaption>'+hues[x.color]+(x.sub?garmentTypes[x.sub]:kinds[x.kind])+'</figcaption></figure>'}).join('')
-  sheet('我的衣橱　/　STYLED FOR YOU','<div class="photoDesk ownLook"><small>'+moods[closetMood]+'　/　'+(closetPhotos.some(x=>x.demo)?'含示例单品':'选自你的衣橱')+'</small><h2>今天，就穿这一身。</h2><div class=flatlay>'+cards+'</div><h3>AI 搭配建议</h3><p>'+esc(reason)+'</p><div class=evidence><small>黑勇视频要点整理　·　'+r.time+'</small><p>'+esc(r.lesson)+'</p><small>手记示例　'+r.pieces.map(p=>esc(p[0])).join('、')+'</small><a class=sourceLook target=_blank rel="noopener noreferrer" href="'+r.url+'">看黑勇原片 ↗</a></div><button class=primary onclick="photoDesk()">换单品或场合</button><button class=textbtn onclick="resetPieces()">清空本页照片</button></div>')
+  sheet('我的衣橱　/　STYLED FOR YOU','<div class="photoDesk ownLook"><small>'+moods[closetMood]+'　/　'+(closetPhotos.some(x=>x.demo)?'含示例单品':'选自你的衣橱')+'</small><h2>今天，就穿这一身。</h2><div class=flatlay>'+cards+'</div><h3>AI 搭配建议</h3><p>'+esc(reason)+'</p><div class=evidence><small>视频依据 · AI 建议并非本人原话</small>'+videoEvidence(source||{key:r.key,title:r.title,time:r.time})+'</div><button class=primary onclick="photoDesk()">换单品或场合</button><button class=textbtn onclick="resetPieces()">清空本页照片</button></div>')
  }catch(e){state.textContent=failedAI(e,'style')}finally{b.disabled=false}
 }
 
