@@ -539,6 +539,33 @@ html[data-mood=pop] .opt:hover,html[data-mood=pop] .opt.chosen{color:var(--paper
 html[data-mood=pop] .runway .plum{object-position:50% 40%}
 html[data-mood=pop] :focus-visible{outline-color:var(--berry)}
 html[data-mood=pop] .watch :focus-visible{outline-color:var(--sun)}
+.r0 .tryQuestions{pointer-events:auto;display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(14px,1.6vw,24px);max-width:600px}
+.r0 .tryQuestions button{font:500 14px/1.4 system-ui;min-height:44px;padding:0;white-space:nowrap;color:var(--cream);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:5px}
+.r0 .tryQuestions .faqLink,.r0 .tryQuestions button:hover{color:var(--sun);text-decoration:none}
+.r0 .tryQuestions .faqLink{font-weight:650}
+.sheet .faqTitle em{font:italic 16px Georgia,serif;color:var(--berry);white-space:nowrap}
+.faqTopics{display:flex;flex-wrap:wrap;column-gap:clamp(12px,3.5vw,26px);border-bottom:1px solid var(--keyline)}
+.faqTopics button{font:500 15px/1.4 system-ui;color:var(--deep);min-height:44px;padding:0;border-bottom:3px solid transparent}
+.faqTopics button[aria-pressed=true]{color:var(--berry);border-color:currentColor;font-weight:700}
+#faqList{margin-bottom:18px}
+#faqList button{color:var(--deep);border-color:var(--keyline)}
+#faqList button:hover{color:var(--brand)}
+@media(max-width:1080px){.r0 .tryQuestions button:nth-child(3){display:none}}
+@media(max-width:760px){
+ .r0 .tryQuestions{justify-content:space-between;gap:0 4px}
+ .r0 .tryQuestions button{font-size:clamp(12px,3.45vw,14px)}
+ .r0 .tryQuestions .faqLink span{display:none}
+ .watch .r0 .copyLive h1 br{display:none}
+ .watch .r0 .copyLive h1{font-size:min(9.2vw,5.6dvh);white-space:nowrap}
+ .watch .r0 .copyLive .act,.watch .r0 .copyLive .scrollNext{min-height:44px}
+ .sheet .faqTitle{font-size:23px}
+ .faqTopics button{font-size:14px}
+}
+@media(min-width:761px) and (max-width:900px){.r0 .tryQuestions{gap:0 9px}.r0 .tryQuestions button{font-size:13px}}
+@media(max-height:490px) and (max-width:760px){.watch .r0 .copyLive{max-height:calc(100% - 62px);overflow:auto;pointer-events:auto}}
+.faqTopics{justify-content:space-between;column-gap:2px}
+.faqTopics button{min-width:44px}
+@media(min-width:761px){.faqTopics{justify-content:flex-start;column-gap:26px}}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="gifts()">赢礼物</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -798,14 +825,14 @@ function home(){
  ${j?'<button class=vidTouch aria-label="播放或暂停" onclick="pauseReel()"></button>':''}
  <aside><button class=face onclick="about()"><img src="${shots.coach}" alt="黑勇简介"><b>黑勇</b></button>
  <button class="like ${user().saved.includes(p)?'liked':''}" onclick="heart(${p})">${ico('heart',true)}<b>${user().saved.includes(p)?'已收藏':'收藏'}</b></button>
- <button onclick="askStyle()">${ico('talk')}<b>问穿搭</b></button>
+ ${j?'<button onclick="askStyle()">'+ico('talk')+'<b>问穿搭</b></button>':''}
  <button onclick="piece(${p})">${ico('shop')}<b>单品</b></button>
  ${j?'<button class=sound aria-label="切换声音" onclick="sound()">'+ico('mute')+'</button>':''}</aside>
  <div class=copyLive>${j?'<div class="wideOnly reelCount">FILM　0'+j+'　/　04</div>':''}<div class=labelLive><i></i>${k}${j?'　/　黑勇回放':''}</div>
- <h1>${j?h:'今天，<br>怎么穿<i>?</i>'}</h1>${j?'<p>'+t+'</p>':askForm()}
+ <h1>${j?h:'今天，<br>怎么穿<i>?</i>'}</h1>${j?'<p>'+t+'</p>':askForm()+exampleQuestions()}
  <button class=act onclick="poll(${j})">${j?'我来答':'今日一题'} ${ico('play',true)}</button>
  ${j?'':'<button class=scrollNext onclick="jump(1)"><span class=phoneOnly>上滑看回放 ↑</span><span class=wideOnly>看黑勇回放 ↓</span></button>'}
- ${j?'<div class="wideOnly filmNav"><button onclick="jump('+(j-1)+')">↑ '+(j===1?'造型师':'上一段')+'</button>'+(j<4?'<button onclick="jump('+(j+1)+')">下一段 ↓</button>':'')+'</div>':'<div class="wideOnly ideas"><button onclick="styleAnswer(2)">参加婚礼怎么穿？</button><button onclick="styleAnswer(8)">羊绒衫为什么起球？</button></div>'}
+ ${j?'<div class="wideOnly filmNav"><button onclick="jump('+(j-1)+')">↑ '+(j===1?'造型师':'上一段')+'</button>'+(j<4?'<button onclick="jump('+(j+1)+')">下一段 ↓</button>':'')+'</div>':''}
  </div><small class=fine>${j?'录播片段':'视频观点整理 · 非官方演示'}</small><div class=track></div></section>`).join('')+'</div><div class="liveHead fullbleed"><button onclick="jump(0)">HEI <i>YONG</i> <i class=styleMark>STYLE</i></button><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button class=points onclick="ranks()">✳　'+pts(user())+' 分</button></div></div>',4)
  document.body.classList.add('watch');bar(0)
  let root=main.querySelector('.stream');root.scrollTop=0
@@ -1414,8 +1441,28 @@ function dictate(button){
 
 const askForm=()=>`<form class="atelier" onsubmit="event.preventDefault();consult(this.elements.topic.value)"><button type="button" class="lens" onclick="photoDesk()" aria-label="拍衣服，试搭配">${lensIcon}</button><input name="topic" maxlength="100" autocomplete="off" aria-label="问穿搭" placeholder="问黑勇怎么穿" enterkeyhint="search">${micButton()}<button aria-label="找黑勇的讲解">↗</button></form>`;
 const prompts=ids=>'<div class="prompts">'+ids.map(i=>'<button onclick="styleAnswer('+i+')">'+advice[i][1]+'<b>↗</b></button>').join('')+'</div>';
-function askStyle(){
- sheet('私人造型师','<h2>今天想怎么穿？</h2>'+askForm()+'<p class="byline">点相机，用自己的衣服试搭配。文字在本机匹配黑勇的视频观点，语音由浏览器识别。非本人实时回复。</p>'+prompts([37,36,38,29,0,32,33,30,31,35,34,27,2,8,24,23,15,14,16])+'<button class="outline" onclick="questionBox()">写一条直播提问</button>')
+const faqTopics=[
+ ['日常搭配',[37,32,15,36,6,31,34,29,14,13,38]],
+ ['场合着装',[2,20,27,5,4,3,30]],
+ ['配色灵感',[0,1,33,24,19,16]],
+ ['挑选单品',[21,12,18,11,22,7,10,26,25,28]],
+ ['洗护难题',[8,9,17,35,23]]
+]
+const extraQuestions=advice.map((_,i)=>i).filter(i=>!faqTopics.some(([,ids])=>ids.includes(i)))
+if(extraQuestions.length)faqTopics.unshift(['新讲解',extraQuestions])
+const faqLabel=i=>i===1?'驼色大衣除了蓝色，还能配什么？':advice[i][1]
+function exampleQuestions(){
+ return '<div class="tryQuestions" role="group" aria-label="试试这样问">'+[0,9,2].map(i=>'<button type="button" onclick="styleAnswer('+i+')">'+faqLabel(i)+'</button>').join('')+'<button type="button" class="faqLink" onclick="askStyle()">常见问题<span aria-hidden="true"> ↗</span></button></div>'
+}
+function selectFaq(n){
+ let d=document.querySelector('dialog.sheet'),list=d.querySelector('#faqList')
+ d.querySelectorAll('.faqTopics button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+ list.innerHTML=faqTopics[n][1].map(i=>'<button onclick="styleAnswer('+i+',\'\','+n+')">'+faqLabel(i)+'<b aria-hidden="true">↗</b></button>').join('')
+ list.setAttribute('aria-label',faqTopics[n][0])
+}
+function askStyle(n=0){
+ sheet('问黑勇','<h2 class="faqTitle">穿搭常见问题 <em>'+advice.length+' 问</em></h2>'+askForm()+'<p class="byline">说说你有什么单品、要去哪里。也可以点相机，用自己的衣服试搭配。回答整理自黑勇的视频，非本人实时回复。</p><div class="faqTopics" role="group" aria-label="问题分类">'+faqTopics.map(([topic],j)=>'<button aria-controls="faqList" onclick="selectFaq('+j+')">'+({日常搭配:'日常',场合着装:'场合',配色灵感:'配色',挑选单品:'选购',洗护难题:'洗护'}[topic]||topic)+'</button>').join('')+'</div><div class="prompts" id="faqList" role="group"></div><button class="outline" onclick="questionBox()">没找到？写一条直播提问</button>')
+ selectFaq(n)
 }
 function findStyle(q){
  let exact=advice.findIndex(r=>r[1]===q);if(exact>=0)return exact
@@ -1457,15 +1504,15 @@ function consult(q){
  q=q.trim();if(!q)return askStyle()
  let i=findStyle(q)
  if(i>=0)return styleAnswer(i,q)
- sheet('私人造型师','<h2>还没找到对应的讲解</h2><p class="echo"></p>'+askForm()+'<p>换一个单品或场合试试，也可以把原问题留给直播间。</p>'+prompts([0,8,2])+'<button class="outline" id="draftStyle">带着问题去写草稿</button>')
+ sheet('私人造型师','<h2>还没找到对应的讲解</h2><p class="echo"></p>'+askForm()+'<p>换一个单品或场合试试，也可以把原问题留给直播间。</p>'+prompts([0,8,2])+'<button class="outline" onclick="askStyle()">浏览常见问题</button><button class="outline" id="draftStyle">带着问题去写草稿</button>')
  let dialog=document.querySelector('dialog.sheet')
  dialog.querySelector('.echo').textContent=q
  dialog.querySelector('#draftStyle').onclick=()=>{questionBox();let draft=document.querySelector('#askHei');draft.value=q.slice(0,draft.maxLength);draft.oninput()}
 }
-function styleAnswer(i,q=''){
+function styleAnswer(i,q='',topic=0){
  const [url,title,keys,h,body,colors,time]=advice[i],related=[[1,26],[0,24],[3,27],[2,4],[7,5],[6,2],[7,15],[6,4],[9,11],[8,10],[11,9],[8,10],[13,0],[12,14],[5,6],[16,6],[15,4],[18,5],[17,6],[0,16],[2,21],[11,20],[8,10],[9,22],[0,19],[14,12],[6,17],[2,3],[13,23],[32,6],[11,20],[35,33],[29,17],[31,19],[31,29],[31,9],[37,32],[6,36],[15,37]][i]||[0,2]
- sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class="outline" onclick="askStyle()">更多穿搭问题</button>')
- document.querySelector('.echo').textContent=q&&q!==title?'相关讲解 · '+title:title
+ sheet('黑勇讲穿搭','<section class="styleNote"><div class="swatch">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div><small>STYLE NOTE　 /　'+num(i+1)+'</small><div class="echo"></div><h2>'+h+'</h2><p>'+body+'</p><a class="sourceLook" target="_blank" rel="noopener noreferrer" href="'+url+'">看黑勇原片　'+time+'　↗</a><small>视频观点整理 · 配色示意 · 非实时回复</small></section>'+askForm()+'<div class="byline">接着问</div>'+prompts(related)+'<button class="outline" onclick="askStyle('+topic+')">浏览常见问题</button>')
+ document.querySelector('.echo').textContent=q&&q!==title?'相关讲解 · '+faqLabel(i):faqLabel(i)
 }
 
 function questionBox(){sheet('直播提问','<h2>想问黑勇什么？</h2><textarea id=askHei maxlength=140 placeholder="比如，肩宽的人怎么挑西装驳领？"></textarea>'+micButton('语音输入')+'<p>问题只保存在本机。复制后可自行粘贴到直播间。</p><button class=primary onclick="copyNote(this)">复制问题</button>');let box=document.querySelector('#askHei');box.value=user().memo||'';box.oninput=()=>{user().memo=box.value;save()}}
