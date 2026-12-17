@@ -1157,7 +1157,7 @@ dialog.sheet:has(.singleDesk,.fitBoard){width:min(970px,96vw);max-height:94dvh;m
 .singleDesk.noPics{display:block}
 .noPics>section:first-child{display:grid;grid-template-columns:42% 1fr;gap:5%;align-items:center}
 .entryArt{position:relative}
-.entryArt .couture{width:min(100%,30dvh);margin:auto}
+.entryArt .roomCanvas{width:min(100%,44dvh)}
 .entryArt small{display:block;text-align:center;font-size:11px;margin-top:6px}
 .singleDesk.hasPics>section:first-child{grid-column:1;grid-row:1}
 .singleDesk.hasPics>section:nth-child(2){grid-column:1;grid-row:2}
@@ -1217,7 +1217,7 @@ dialog.sheet .goFit,.codePage .pickCode{font:500 17px system-ui;width:100%;borde
 .stageArt small{font-size:10px}
 dialog.sheet:has(.singleDesk,.fitBoard){width:100vw;margin:auto auto 0;padding:20px 5vw calc(22px + env(safe-area-inset-bottom));max-height:96dvh}
 .singleDesk,.fitBoard,.noPics>section:first-child{display:block;margin-top:14px}
-.entryArt{display:none}
+.entryArt{margin:0 auto 12px;width:min(100%,41dvh)}.entryArt .roomCanvas{width:min(100%,21dvh)}.entryArt small{display:none}
 .fitTitle .lights button{font-size:13px;padding:0 8px}
 .fitGrid{gap:8px;padding:10px}
 .swatchPic{height:clamp(88px,14dvh,145px)}
@@ -1636,8 +1636,8 @@ function setBody(el){
  else x.size=el.value
  renderRoom()
 }
-function roomStage(){
- return '<div class="mirrorSet '+modelView+'">'+lensFor().map(role=>'<canvas class="lit roomCanvas" width=768 height=1024 data-person="'+role+'" role=img aria-label="'+(role==='man'?'男':'女')+'模特正面及左右两侧的背面镜像"></canvas>').join('')+'</div>'
+function roomStage(view=modelView){
+ return '<div class="mirrorSet '+view+'">'+(view==='pair'?['man','woman']:[view]).map(role=>'<canvas class="lit roomCanvas" width=768 height=1024 data-person="'+role+'" role=img aria-label="'+(role==='man'?'男':'女')+'模特正面及左右两侧的背面镜像"></canvas>').join('')+'</div>'
 }
 async function renderRoom(){
  const views=[...document.querySelectorAll('.roomCanvas')]
@@ -1647,12 +1647,15 @@ async function renderRoom(){
  for(const canvas of views){
   if(!canvas.isConnected)continue
   const role=canvas.dataset.person
-  paintRoom(canvas,role,files,kit,fittingSizes[role])
+  const look=canvas.closest('.entryArt')?entryLook(role):kit
+  paintRoom(canvas,role,files,look,fittingSizes[role])
   canvas.dataset.loaded='yes'
  }
  }catch{
  roomFiles=null
- for(const c of views)if(c.isConnected)c.parentElement.innerHTML='<button onclick="wardrobe()">场景图片暂未加载，点此重试 ↻</button>'
+ for(const c of views)if(c.isConnected){
+  if(c.closest('.entryArt')){c.closest('.entryArt').innerHTML='<button onclick="refreshEntry()">重新加载试衣间 ↻</button>';continue}
+  c.parentElement.innerHTML='<button onclick="wardrobe()">场景图片暂未加载，点此重试 ↻</button>'}
  }
 }
 // Local silhouettes keep the three changing views independent of the room finishes.
@@ -2487,6 +2490,7 @@ function photoDesk(note=''){
  </section><section class=rightPane>${a.length&&!readingPhotos?wardrobeActions():''}${vaultPanel()}
  ${a.length>1?`<details class=multi ${a.length>1?'open':''}><summary>多件衣物 · AI 选搭与本机配色</summary><div class=occasion>穿去哪里？<select aria-label="穿着场合" onchange="closetMood=Number(this.value)">${pickList(moods,closetMood)}</select></div>${readingPhotos?'':deskChoice()}<button class=localOnly onclick="recommend()" ${readingPhotos?'disabled':''}>仅用本机配色试搭 ↗</button></details>`:''}
  <small>本机试搭只看类别、场合和颜色。AI 建议参考视频整理，不代表黑勇本人点评，尺码与面料请核对实物。</small></section></div>`)
+ if(!a.length)renderRoom()
 }
 function rateOutfit(set,mood){
  let colors=set.map(x=>x.color),unique=[...new Set(colors)],bold=unique.filter(c=>c>6),has=n=>colors.includes(n)
@@ -3010,9 +3014,6 @@ function setLamp(n){
  try{localStorage.setItem('hy-light',night?'night':'day')}catch{}
 }
 setLamp(+night)
-function scenePhoto(n,mode){
- return '<div class="couture lit '+mode+'" role=img aria-label="AI 场景参考 · '+briefs[n][0]+'"><div style="--scene:'+n+'"></div></div>'
-}
 const tagName=x=>x.pid!=null?items[x.pid][0]:hues[x.color]+(garmentTypes[x.sub]&&x.sub?garmentTypes[x.sub]:kinds[x.kind])
 const vaultKey=()=>'hy-vault-v1-'+db.u
 function vault(){
@@ -3099,10 +3100,18 @@ function controls(){
 }
 function changePref(i,j){
  if(i)stylePref=j;else {useCase=j;closetMood=[1,0,2][j]}
- if(document.querySelector('.fitBoard'))makeFit();else document.querySelector('.fitPrefs').outerHTML=controls()
+ if(document.querySelector('.fitBoard'))makeFit();else {document.querySelector('.fitPrefs').outerHTML=controls();refreshEntry()}
+}
+function entryLook(role){
+ const skirt=role==='woman'?11:3
+ return [[0,4,3,8],[7,5,3,10],[9,4,skirt,6]][useCase]
+}
+function refreshEntry(){
+ const block=document.querySelector('.entryArt')
+ if(block){block.outerHTML=entry();renderRoom()}
 }
 function entry(){
- return '<div class=entryArt>'+scenePhoto([0,1,2][useCase],'pair')+'<small>HEI YONG　 /　 AI 场景参考</small></div>'
+ return '<div class=entryArt>'+roomStage(['pair','man','woman'][stylePref])+'<small>HEI YONG　 /　 AI 试搭参考</small></div>'
 }
 function demoOptions(){
  return '<div class=demoCloset><button class=sampleOne onclick="useSample(9)">'+goods(9)+'<span>用示例试搭<br><b>藏蓝单西　↗</b></span></button><button onclick="sampleCloset()">试试三件示例 ↗</button></div>'
