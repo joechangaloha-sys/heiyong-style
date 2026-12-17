@@ -1596,7 +1596,7 @@ dialog.sheet:has(.mixStudio){width:min(960px,96vw);max-height:94dvh;margin:auto;
  #main .personal .consult .hostLine .welcomeTouch{min-height:34px}
  #main .personal .consult .hostLine .miniHost{width:32px}
 }
-</style><link rel="stylesheet" href="wow.css?v=1"><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" onclick="showChannels()"><strong>关注黑勇</strong><i aria-hidden="true"></i><span>抖音</span><span>微信视频号</span><span>小红书</span><em aria-hidden="true">↗</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
+</style><link rel="stylesheet" href="wow.css?v=2"><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" onclick="showChannels()"><strong>关注黑勇</strong><i aria-hidden="true"></i><span>抖音</span><span>微信视频号</span><span>小红书</span><em aria-hidden="true">↗︎</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
 function applyPalette(warm){
@@ -1684,7 +1684,7 @@ if(!repeat)u.log.push({i,d:day,p:points});session.push({i,j,points});save();
 let heading=k<0?['这件可能不适合你','愿意手洗，可以进一步考虑','先问洗衣店，再决定'][j]:j===k?'答对了 · '+a[k]:'参考答案 · '+a[k];
 if(k<0){e=['如果只接受机洗，先跳过这件。可另找洗标明确允许机洗的棉 T 恤。','这件建议手洗，避免热水。下单前再核对实物洗标。','视频里没有确认专业洗护方式。请先确认洗标与店家的处理方式，暂不推荐购买。'][j];p=[2,1,-1][j]}
 let clip=media[g],ranges={18:2,19:9,20:17,21:21,22:28,23:9,24:30,25:43,26:37,27:3,28:43,29:50};
-show(`<div class=line><button onclick="magazine()"> 退出挑战</button><span>${at+1} / ${seq.length}　·　${repeat?'今日已计分':'＋'+points+' 分'}</span></div><div class="grid result"><div>${editFor(i)?sourceCard(i):clip?'<video id=lesson playsinline controls preload=metadata src="'+clip+'"></video><div class=caption>轻触播放，默认静音　·　黑勇讲解　/　'+['繁花的西装','羊毛 T 恤怎么洗','巴黎时装周','The Row'][g]+'</div>':'<div class=box>视频暂未载入</div>'}</div><div class=panel>${streak?'<span class=streak>✳　连对 × '+streak+'</span> ':''}${k===j?'<span class=burst>'+Array.from({length:16},(_,i)=>'<i style="--a:'+i*22.5+'deg"></i>').join('')+'</span>':''}<small>你的选择　${a[j]}</small><h2>${heading}</h2><p>${e}</p>${g===2?'<small>黑勇统计 · 黑 39.7%　白 23.7%</small><div class=hist><div style="width:39.7%;background:black"></div></div><div class=hist><div style="width:23.7%;background:white"></div></div>':''}${p<0?'':'<div class=tag>搭配参考 · 示例商品</div>'+prod(p)}<button class=primary onclick="advance()">${at+1===seq.length?'查看成绩':'下一题　'}</button>${urls[g]?'<a class=sub target=_blank rel=noopener href="'+urls[g]+'">打开抖音原作 </a>':''}</div></div>`);
+show(`<div class=line><button onclick="magazine()"> 退出挑战</button><span>${at+1} / ${seq.length}　·　${repeat?'今日已计分':'＋'+points+' 分'}</span></div><div class="grid result"><div>${editFor(i)?sourceCard(i):clip?'<video id=lesson playsinline controls preload=metadata src="'+clip+'"></video><div class=caption>轻触播放，默认静音　·　黑勇讲解　/　'+['繁花的西装','羊毛 T 恤怎么洗','巴黎时装周','The Row'][g]+'</div>':'<div class=box>视频暂未载入</div>'}</div><div class=panel>${streak?'<span class=streak>✳︎　连对 × '+streak+'</span> ':''}${k===j?'<span class=burst>'+Array.from({length:16},(_,i)=>'<i style="--a:'+i*22.5+'deg"></i>').join('')+'</span>':''}<small>你的选择　${a[j]}</small><h2>${heading}</h2><p>${e}</p>${g===2?'<small>黑勇统计 · 黑 39.7%　白 23.7%</small><div class=hist><div style="width:39.7%;background:black"></div></div><div class=hist><div style="width:23.7%;background:white"></div></div>':''}${p<0?'':'<div class=tag>搭配参考 · 示例商品</div>'+prod(p)}<button class=primary onclick="advance()">${at+1===seq.length?'查看成绩':'下一题　'}</button>${urls[g]?'<a class=sub target=_blank rel=noopener href="'+urls[g]+'">打开抖音原作 </a>':''}</div></div>`);
 let v=document.getElementById('lesson');if(v){if(ranges[i])v.currentTime=ranges[i];v.onplaying=()=>{v.controls=false};v.onpause=()=>{v.controls=true};v.onclick=()=>{if(!v.paused)v.pause()};v.muted=true;v.controls=true;v.onplaying=null;v.onclick=null}}
 function ranks(){let u=user(),l=lv(u),team=db.users.slice().sort((a,b)=>pts(b,true)-pts(a,true));show(`<div class="quiz profile"><section><div class=eyebrow>MY STYLE</div><h2>我的穿搭笔记</h2><div class=box><b>${esc(u.name)}　/　${titles[l]}</b><div class=num>${pts(u)} 分</div>${l<5?'距「'+titles[l+1]+'」还差 '+(levels[l+1]-pts(u))+' 分':'已达到最高等级'}</div><button class=outline onclick="savedOnly()">我的心选　${u.saved.length}</button>${bookLink()}<button class=outline onclick="questionBox()">直播提问草稿</button><button class=outline onclick="showChannels()">关注黑勇 · 抖音 / 微信 / 小红书</button><a class=feedback href="mailto:contact@heiyongstyle.com">意见反馈 · contact@heiyongstyle.com</a></section><section><div class=eyebrow>WEEKLY</div><h2>本周好友榜</h2><p class=sub>同一设备轮流玩 · 每周一重新排名 · 消费不加分</p>${team.map((o,i)=>`<div class="line rank"><span>${team.findIndex(x=>pts(x,true)===pts(o,true))+1}　${esc(o.name)} · ${pts(o,true)} 分</span><button class=pill onclick="db.u=${db.users.indexOf(o)};save();magazine()">${o===u?'继续挑战':'切换玩家'}</button></div>`).join('')}<form class=line onsubmit="add(event)"><input name=nick aria-label=昵称 placeholder="好友昵称" maxlength=12 required><button class=pill>加入挑战</button></form><div class=tag id=msg></div>${inviteButtons('primary')}<details><summary>六级称号</summary>${titles.map((v,i)=>v+'　'+levels[i]+' 分').join('<br>')}</details></section></div>`,2)}
 function add(ev){ev.preventDefault();let name=ev.target.elements.nick.value.trim();if(!name||db.users.some(u=>u.name===name)){document.querySelector('#msg').textContent='请换一个未使用的昵称';return}db.u=db.users.push({name,saved:[],log:[]})-1;save();magazine()}
@@ -1802,7 +1802,7 @@ function show(html,n=0){
  })
  document.querySelectorAll('nav button').forEach((b,i)=>b.className=[0,1,-1][i]===(n===3?0:n)?'on':'');
  document.querySelector('#status').textContent=persist?'进度存于本机　·　商品仅作示例':'仅本次有效　·　商品仅作示例';
- document.querySelector('#player').innerHTML='<span class=meLabel>我的</span><span class=star>✳</span> '+pts(user())+' <span class=light>分</span>　<span class=lv>LV.0'+(lv(user())+1)+'</span>';
+ document.querySelector('#player').innerHTML='<span class=meLabel>我的</span><span class=star>✳︎</span> '+pts(user())+' <span class=light>分</span>　<span class=lv>LV.0'+(lv(user())+1)+'</span>';
  window.scrollTo(0,top);
 }
 function ask(){
@@ -1853,7 +1853,7 @@ function magazine(){
  <h1>黑勇出题，<br><span>你来接招！<svg viewBox="0 0 290 21" aria-hidden="true"><path d="M4 17 Q144 -4 280 10 Q263 8 204 17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span></h1>
  <p>从面料到配色　·　今天已答 ${count} / 6</p>
  <button class=play onclick="start(4)">${count===6?'再练一次':count?'继续答题':'开始挑战'}　↗</button>${count===0?'<button class=day onclick="start(5)">只玩三题</button>':''}</section>
- <div class=runway aria-hidden=true><img class=plum alt="" src="f5a72ce699daa8bc.jpg"><img class=gold alt="" src="${shots.yellow}"><i>✦</i><b>✳</b>
+ <div class=runway aria-hidden=true><img class=plum alt="" src="f5a72ce699daa8bc.jpg"><img class=gold alt="" src="${shots.yellow}"><i>✦</i><b>✳︎</b>
  <svg viewBox="0 0 120 120"><defs><path id="ringType" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><circle cx="60" cy="60" r="58" fill="#af243e"/><text fill="#fff4d3" font-size="11.5" font-family="Georgia" letter-spacing="2.2"><textPath href="#ringType" textLength="268">HEI YONG STYLE ✦ PLAY WITH STYLE ✦ </textPath></text><text x="60" y="74" fill="#ffe5a4" font-family="Georgia" font-size="45" font-style="italic" text-anchor="middle">06</text></svg></div></div>
  <div class=sideGames>
  <button class=detailGame onclick="match()"><img src="${shots.tailor}" alt=""><span><i>THE CLOSE-UP</i><strong>看细节，猜全貌</strong>三轮眼力赛</span><b>↗</b></button>
@@ -1913,7 +1913,7 @@ function roomReady(){
  return roomFiles
 }
 function bodyTools(){
- return '<details class=bodyTools><summary>身高与尺码　↕</summary>'+lensFor().map(person=>{
+ return '<details class=bodyTools><summary>身高与尺码　↕︎</summary>'+lensFor().map(person=>{
  const x=fittingSizes[person]
  return '<div data-for="'+person+'"><b>'+(person==='man'?'男模':'女模')+'</b><label>身高 <input type=number oninput="if(this.valueAsNumber>=140&&this.valueAsNumber<=210)setBody(this)" inputmode=numeric min=140 max=210 value="'+x.cm+'" onchange="setBody(this)"> cm</label><label>尺码 <select onchange="setBody(this)">'+sizing.map(t=>'<option '+(x.size===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label></div>'
  }).join('')+'<small>140–210 cm · 仅模拟身形比例，不预测实际合身度。数据仅在本页使用。</small></details>'
@@ -2132,14 +2132,14 @@ function hunt(){huntStep=mistakes=0;huntDone=false;ordered=finds.map(x=>shuffle(
 function roundH(){
  let [h,t]=finds[huntStep];
  show(`<section class=hunt><div class=hud><button onclick="gifts()" aria-label="退出寻宝">×</button>黑勇的衣橱谜案　／　${num(huntStep+1)} <span>0${huntStep} / 03</span></div>
- <div class=seals>${finds.map((_,j)=>'<i class="'+(j<huntStep?'won':'')+'">'+(j<huntStep?'✳':num(j+1))+'</i>').join('')}</div>
+ <div class=seals>${finds.map((_,j)=>'<i class="'+(j<huntStep?'won':'')+'">'+(j<huntStep?'✳︎':num(j+1))+'</i>').join('')}</div>
  <h1>${h}</h1><p>${t}</p><div class=choices>${ordered[huntStep].map(p=>'<button onclick="testH('+p+',this)">'+goods(p)+'<span>'+items[p][0]+'</span></button>').join('')}</div>
  <div id=hintH aria-live=polite>点选一件单品 · 找齐三枚印章，免费领取穿搭手册</div>
  <details><summary>礼遇规则</summary>答错可以重试。三关全部解开即可下载本期电子手册，不需要购买或填写资料。实物为演示道具，本机模拟共 3 份，每位玩家限 1 份。演示不会发货。</details></section>`,3)
 }
 function testH(p,b){if(locked)return;let [h,t,a,k,e,idx,ts]=finds[huntStep],f=document.querySelector('#hintH');
  if(p!==k){mistakes++;b.disabled=true;f.innerText=['再看一眼，哪件像晚宴上的一抹红？','看裤脚，哪一件有两道宽宽的轮廓？','找一找带有羊毛成分的那件。'][huntStep];return}
- locked=true;b.classList.add('selected');let s=document.querySelectorAll('.seals i')[huntStep];s.classList.add('won');s.innerText='✳';document.querySelector('.hunt .hud span').innerText=num(huntStep+1)+' / 03';
+ locked=true;b.classList.add('selected');let s=document.querySelectorAll('.seals i')[huntStep];s.classList.add('won');s.innerText='✳︎';document.querySelector('.hunt .hud span').innerText=num(huntStep+1)+' / 03';
  if(huntStep===2){huntDone=true;let g=receipt();if(!g)rewards()[db.u]={status:0,best:mistakes};else g.best=Math.min(g.best,mistakes);save()}
  f.innerHTML=`<b>找到了！</b> ${e} <a class=sub target=_blank rel=noopener href="${sourceLinks[idx]}">原作 ${ts} </a><button class=primary onclick="nextH()">${huntDone?'拆开礼物':'收好印章，下一关'}　</button>`
  sourceHelp(f);document.querySelectorAll('.hunt .choices button').forEach(v=>v.disabled=true)
@@ -2219,7 +2219,7 @@ function personal(){
  <div class="consult">
  <div class="hostLine">
  <button class="miniHost" onclick="greeting()" aria-label="放大播放黑勇无声开场">
- <video class="welcomeFilm" src="welcome-7ec15121.mp4" muted playsinline webkit-playsinline preload="metadata"></video><i>▶</i></button>
+ <video class="welcomeFilm" src="welcome-7ec15121.mp4" muted playsinline webkit-playsinline preload="metadata"></video><i>▶︎</i></button>
  <button class="signature" onclick="about()">黑勇 · 私人造型师　↗</button>
  <button class="welcomeTouch" onclick="welcomeToggle()"><span class="welcomeState">播放</span> · 无声 0:05</button>
  </div>
@@ -2345,7 +2345,7 @@ function home(){
  let m=main.querySelector('.stream');if(m){m.scrollTo({top:0,behavior:'smooth'});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)playWelcome(m.querySelector('.welcomeFilm'));return}
  show('<div class="stream fullbleed journal" tabindex="0">'+reels.map(([k,h,t,g,p],j)=>!j?personal():`<section class="reel r${j}" data-no="${j}">
  ${fashionPage(j)}
- <div class="filmPlate"><video playsinline muted loop preload="none" poster="poster-${media[j-1].replace('.mp4','')}.jpg"></video><button class=vidTouch aria-label="播放或暂停" onclick="pauseReel()"></button><span class=duration>▶ 回放 · ${['0:05','0:15','0:30','1:00'][j-1]}</span><div class=track></div></div>
+ <div class="filmPlate"><video playsinline muted loop preload="none" poster="poster-${media[j-1].replace('.mp4','')}.jpg"></video><button class=vidTouch aria-label="播放或暂停" onclick="pauseReel()"></button><span class=duration>▶︎ 回放 · ${['0:05','0:15','0:30','1:00'][j-1]}</span><div class=track></div></div>
  <div class="folio">
  <aside><button class=face onclick="about()"><img src="${shots.coach}" alt="黑勇简介"><b>黑勇</b></button>
 
@@ -2357,7 +2357,7 @@ function home(){
  <h2 class=reelTitle>${h}</h2><p>${t}</p>
  <button class=act onclick="poll(${j})">我来答 ${ico('play',true)}</button><button class=readText onclick="lessonText(${j})">看文字版</button>
  ${j?'<div class="wideOnly filmNav"><button onclick="jump('+(j-1)+')">↑ '+(j===1?'造型师':'上一段')+'</button>'+(j<4?'<button onclick="jump('+(j+1)+')">下一段 ↓</button>':'')+'</div>':''}
- </div><small class=fine>${j?'录播片段':'视频观点整理 · 非官方演示'}</small></div></section>`).join('')+'</div><div class="liveHead fullbleed"><button onclick="jump(0)">HEI <i>YONG</i> <i class=styleMark>STYLE</i></button><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button class=points onclick="ranks()">✳　'+pts(user())+' 分</button></div></div>',4)
+ </div><small class=fine>${j?'录播片段':'视频观点整理 · 非官方演示'}</small></div></section>`).join('')+'</div><div class="liveHead fullbleed"><button onclick="jump(0)">HEI <i>YONG</i> <i class=styleMark>STYLE</i></button><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button class=points onclick="ranks()">✳︎　'+pts(user())+' 分</button></div></div>',4)
  document.body.classList.add('watch');bar(0);prepareWelcome();setupStories()
  let root=main.querySelector('.stream');root.scrollTop=0
  observer=new IntersectionObserver(es=>{for(let e of es)if(e.isIntersecting&&e.intersectionRatio>.6)activate(e.target)},{root,threshold:[.6]})
@@ -3257,7 +3257,7 @@ function listBook(){
  <div class=links><button onclick="photoDesk()">拍衣橱试搭 ↗</button>${closetPhotos.length?'<button onclick="fromWardrobe()">用本页衣橱匹配</button>':''}${bookQ?'<button onclick="openBook()">清除条件</button>':'<button onclick="openBook(\'风衣配牛仔裤\')">试试「风衣配牛仔裤」</button>'}</div>
  <div class=topics>${filters.map(t=>'<button aria-pressed="'+(t===bookFilter)+'" data-filter="'+t+'">'+t+'</button>').join('')}</div>
  <p class=context>${bookWard?'按衣橱中已标注的主色、类别和场合匹配。服装款式仅供参考。':bookFilter==='已收藏'?'本机当前玩家收藏的整套搭配。':'本机按关键词、场合和收藏偏好排序。搭配为编辑示例，原片可查。'}</p>
- <div id=bookAI></div><div class=bookIndex>${bookSet.map(({r,why},n)=>'<button data-look="'+n+'" onclick="readBook('+n+')">'+bookArt(r)+'<small>'+(chosenBook().includes(r.key)?'♥　':'')+r.occasion+'　/　'+r.time+'</small><b>'+r.title+'</b>'+(why&&bookFilter!=='已收藏'?'<span class=context>匹配 · '+why+'</span>':'')+'</button>').join('')}</div>
+ <div id=bookAI></div><div class=bookIndex>${bookSet.map(({r,why},n)=>'<button data-look="'+n+'" onclick="readBook('+n+')">'+bookArt(r)+'<small>'+(chosenBook().includes(r.key)?'♥︎　':'')+r.occasion+'　/　'+r.time+'</small><b>'+r.title+'</b>'+(why&&bookFilter!=='已收藏'?'<span class=context>匹配 · '+why+'</span>':'')+'</button>').join('')}</div>
  ${bookSet.length?'':'<p>'+(bookFilter==='已收藏'?'还没收藏整套搭配，先挑一套喜欢的。':'暂时没有匹配的搭配。试试衣服名称或换一个场合。')+'</p><button class=primary onclick="openBook()">浏览全部搭配</button>'}
  </section>`)
  const d=document.querySelector('dialog.sheet')
@@ -3370,7 +3370,7 @@ function poll(j){
 }
 function resolvePoll(b){
  let i=feedQuestion,[g,t,a,k,e,p]=Q[i],u=user(),points=u.log.some(r=>r.i===i&&r.d===day)?0:k===b?10:2;
- if(points){u.log.push({i,d:day,p:points});save();document.querySelector('.points').innerText='✳　'+pts(u)+' 分';document.querySelector('#player').innerHTML='<span class=meLabel>我的</span> ✳ '+pts(u)+' 分　LV.0'+(lv(user())+1)}
+ if(points){u.log.push({i,d:day,p:points});save();document.querySelector('.points').innerText='✳︎　'+pts(u)+' 分';document.querySelector('#player').innerHTML='<span class=meLabel>我的</span> ✳︎ '+pts(u)+' 分　LV.0'+(lv(user())+1)}
  let heading=k<0?['这件可能不适合你','可以进一步考虑','先问洗衣店'][b]:k===b?'答对了，'+a[k]:'参考答案 · '+a[k]
  if(k<0){e=['只机洗的话，先看洗标明确允许机洗的棉 T 恤。','这件细羊毛 T 恤建议手洗，避免热水。请核对实物洗标。','这段没有说明能否专业洗护，建议先核对洗标。'][b];p=[2,1,-1][b]}
  if(editFor(i))return sheet(points?'冬日衣橱　＋'+points+' 分':'今日已参与','<h2>'+heading+'</h2><p>穿搭提示 · '+e+'</p>'+sourceCard(i)+'<button class=primary onclick="this.closest(\'dialog\').close();start(6)">'+(remaining(6).fresh.length?'继续冬日挑战':'重温冬日三题')+'</button>')
@@ -3478,7 +3478,7 @@ const dayParts=['见客户','周末','晚宴'],cuts=['不限','男装','女装']
 let useCase=0,stylePref=0,focusItem=0,currentFit=null,night=false,slotStart=Date.now()
 try{night=localStorage.getItem('hy-light')==='night'}catch{}
 function lightPanel(){
- return '<div class=lights role=group aria-label="模拟光线">'+['☀ 日光','☾ 晚间'].map((v,i)=>'<button aria-pressed="'+(+night===i)+'" onclick="setLamp('+i+')">'+v+'</button>').join('')+'</div>'
+ return '<div class=lights role=group aria-label="模拟光线">'+['☀︎ 日光','☾ 晚间'].map((v,i)=>'<button aria-pressed="'+(+night===i)+'" onclick="setLamp('+i+')">'+v+'</button>').join('')+'</div>'
 }
 function setLamp(n){
  night=!!n
@@ -3735,4 +3735,4 @@ function trackFirst(saved){
  }catch{}
 }
 
-if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><script src="wow.js?v=1" defer></script></html>
+if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><script src="wow.js?v=2" defer></script></html>
