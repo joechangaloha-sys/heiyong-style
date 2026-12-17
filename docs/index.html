@@ -1308,6 +1308,18 @@ dialog.sheet .fitBoard .fitTitle h2{font-size:clamp(20px,4.8vw,30px);margin:0}
  #main .bodyTools summary{font-size:12px}
  #main .stageArt .lights button{font-size:12px;padding:0 7px}
 }
+
+#main .journal .r0 aside .followHY{color:var(--brand);font:600 13px system-ui;white-space:nowrap;width:auto;min-height:44px}
+.channelsHY{max-width:660px;margin:auto;color:var(--deep)}
+.channelsHY article{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--keyline);padding:16px 0}
+.channelsHY article strong{display:block;font:500 21px/1.6 "Songti SC",serif}
+.channelsHY article span{font:14px/1.7 system-ui;user-select:text;-webkit-user-select:text}
+.channelsHY article button,.channelsHY a,.storeHY{display:inline-flex;align-items:center;min-height:44px;color:var(--brand);font:600 14px system-ui;white-space:nowrap}
+.channelsHY article div:last-child{display:grid;text-align:right;justify-items:end}
+.channelsHY p,.channelsHY output{display:block;font:14px/1.65 system-ui;margin:10px 0}
+.channelsHY output{color:var(--brand)}
+.channelsHY input{width:100%;font-size:16px;padding:8px}
+@media(max-width:390px){#main .journal .r0 aside{justify-content:space-between;gap:3px}#main .journal .r0 aside button{font-size:12px;padding-inline:0}#main .journal .r0 aside .followHY{font-size:12px}}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -1398,7 +1410,7 @@ if(k<0){e=['如果只接受机洗，先跳过这件。可另找洗标明确允�
 let clip=media[g],ranges={18:2,19:9,20:17,21:21,22:28,23:9,24:30,25:43,26:37,27:3,28:43,29:50};
 show(`<div class=line><button onclick="magazine()"> 退出挑战</button><span>${at+1} / ${seq.length}　·　${repeat?'今日已计分':'＋'+points+' 分'}</span></div><div class="grid result"><div>${editFor(i)?sourceCard(i):clip?'<video id=lesson playsinline controls preload=metadata src="'+clip+'"></video><div class=caption>轻触播放，默认静音　·　黑勇讲解　/　'+['繁花的西装','羊毛 T 恤怎么洗','巴黎时装周','The Row'][g]+'</div>':'<div class=box>视频暂未载入</div>'}</div><div class=panel>${streak?'<span class=streak>✳　连对 × '+streak+'</span> ':''}${k===j?'<span class=burst>'+Array.from({length:16},(_,i)=>'<i style="--a:'+i*22.5+'deg"></i>').join('')+'</span>':''}<small>你的选择　${a[j]}</small><h2>${heading}</h2><p>${e}</p>${g===2?'<small>黑勇统计 · 黑 39.7%　白 23.7%</small><div class=hist><div style="width:39.7%;background:black"></div></div><div class=hist><div style="width:23.7%;background:white"></div></div>':''}${p<0?'':'<div class=tag>搭配参考 · 示例商品</div>'+prod(p)}<button class=primary onclick="advance()">${at+1===seq.length?'查看成绩':'下一题　'}</button>${urls[g]?'<a class=sub target=_blank rel=noopener href="'+urls[g]+'">打开抖音原作 </a>':''}</div></div>`);
 let v=document.getElementById('lesson');if(v){if(ranges[i])v.currentTime=ranges[i];v.onplaying=()=>{v.controls=false};v.onpause=()=>{v.controls=true};v.onclick=()=>{if(!v.paused)v.pause()};v.muted=true;v.controls=true;v.onplaying=null;v.onclick=null}}
-function ranks(){let u=user(),l=lv(u),team=db.users.slice().sort((a,b)=>pts(b,true)-pts(a,true));show(`<div class="quiz profile"><section><div class=eyebrow>MY STYLE</div><h2>我的穿搭笔记</h2><div class=box><b>${esc(u.name)}　/　${titles[l]}</b><div class=num>${pts(u)} 分</div>${l<5?'距「'+titles[l+1]+'」还差 '+(levels[l+1]-pts(u))+' 分':'已达到最高等级'}</div><button class=outline onclick="savedOnly()">我的心选　${u.saved.length}</button>${bookLink()}<button class=outline onclick="questionBox()">直播提问草稿</button><a class=feedback href="mailto:contact@heiyongstyle.com">意见反馈 · contact@heiyongstyle.com</a></section><section><div class=eyebrow>WEEKLY</div><h2>本周好友榜</h2><p class=sub>同一设备轮流玩 · 每周一重新排名 · 消费不加分</p>${team.map((o,i)=>`<div class="line rank"><span>${team.findIndex(x=>pts(x,true)===pts(o,true))+1}　${esc(o.name)} · ${pts(o,true)} 分</span><button class=pill onclick="db.u=${db.users.indexOf(o)};save();magazine()">${o===u?'继续挑战':'切换玩家'}</button></div>`).join('')}<form class=line onsubmit="add(event)"><input name=nick aria-label=昵称 placeholder="好友昵称" maxlength=12 required><button class=pill>加入挑战</button></form><div class=tag id=msg></div>${inviteButtons('primary')}<details><summary>六级称号</summary>${titles.map((v,i)=>v+'　'+levels[i]+' 分').join('<br>')}</details></section></div>`,2)}
+function ranks(){let u=user(),l=lv(u),team=db.users.slice().sort((a,b)=>pts(b,true)-pts(a,true));show(`<div class="quiz profile"><section><div class=eyebrow>MY STYLE</div><h2>我的穿搭笔记</h2><div class=box><b>${esc(u.name)}　/　${titles[l]}</b><div class=num>${pts(u)} 分</div>${l<5?'距「'+titles[l+1]+'」还差 '+(levels[l+1]-pts(u))+' 分':'已达到最高等级'}</div><button class=outline onclick="savedOnly()">我的心选　${u.saved.length}</button>${bookLink()}<button class=outline onclick="questionBox()">直播提问草稿</button><button class=outline onclick="showChannels()">关注黑勇 · 抖音 / 微信 / 小红书</button><a class=feedback href="mailto:contact@heiyongstyle.com">意见反馈 · contact@heiyongstyle.com</a></section><section><div class=eyebrow>WEEKLY</div><h2>本周好友榜</h2><p class=sub>同一设备轮流玩 · 每周一重新排名 · 消费不加分</p>${team.map((o,i)=>`<div class="line rank"><span>${team.findIndex(x=>pts(x,true)===pts(o,true))+1}　${esc(o.name)} · ${pts(o,true)} 分</span><button class=pill onclick="db.u=${db.users.indexOf(o)};save();magazine()">${o===u?'继续挑战':'切换玩家'}</button></div>`).join('')}<form class=line onsubmit="add(event)"><input name=nick aria-label=昵称 placeholder="好友昵称" maxlength=12 required><button class=pill>加入挑战</button></form><div class=tag id=msg></div>${inviteButtons('primary')}<details><summary>六级称号</summary>${titles.map((v,i)=>v+'　'+levels[i]+' 分').join('<br>')}</details></section></div>`,2)}
 function add(ev){ev.preventDefault();let name=ev.target.elements.nick.value.trim();if(!name||db.users.some(u=>u.name===name)){document.querySelector('#msg').textContent='请换一个未使用的昵称';return}db.u=db.users.push({name,saved:[],log:[]})-1;save();magazine()}
 const inviteURL='https://heiyongstyle.com/?play=1'
 function canSendInvite(){
@@ -1929,6 +1941,7 @@ function home(){
  <div class="filmPlate">${j?'<video playsinline muted loop preload="none" poster="'+[photos[0],photos[1],shots.red,shots.black][g]+'"></video><button class=vidTouch aria-label="播放或暂停" onclick="pauseReel()"></button><div class=track></div>':'<video class="welcomeFilm" src="welcome-7ec15121.mp4" muted playsinline webkit-playsinline preload="metadata" aria-label="黑勇穿搭课 · 无声开场"></video><button class="vidTouch welcomeTouch" aria-label="播放开场" onclick="welcomeToggle()"><span class="welcomeLine">黑勇穿搭课</span><span class="welcomeState">播放开场</span></button>'}</div>
  <div class="folio">
  <aside><button class=face onclick="about()"><img src="${shots.coach}" alt="黑勇简介"><b>黑勇</b></button>
+ ${j?'':'<button class=followHY onclick="showChannels()">＋ 关注黑勇</button>'}
  <button class="like ${user().saved.includes(p)?'liked':''}" title="${items[p][0]}" onclick="heart(${p})">${ico('heart',true)}<b>${user().saved.includes(p)?'已收藏':'收藏'}</b></button>
  ${j?'<button onclick="askStyle()">'+ico('talk')+'<b>问穿搭</b></button>':''}
  <button onclick="journalLook(${j})">${ico('shop')}<b>看搭配</b></button>
@@ -3100,8 +3113,30 @@ function vaultPanel(){
  v.looks.map(({fit,useCase},i)=>'<div><button onclick="restoreFit('+i+')">'+dayParts[useCase]+' · '+esc(fit.parts[0].name)+' ↗</button><button onclick="forgetVault('+i+')" aria-label="删除搭配 '+(i+1)+'">删除</button></div>').join('')+
  (v.photos.length||v.looks.length?'<button onclick="forgetVault(-1)">清除本机衣橱和搭配</button>':'')+'</div>'
 }
+function showChannels(fromShop=false){
+ sheet(fromShop?'商品橱窗':'关注黑勇',`<section class=channelsHY>
+ <h2>${fromShop?'去哪里看实物？':'在这里找到黑勇'}</h2>
+ <article><div><strong>抖音</strong><span>黑勇 Hei Yong<br>bodyta2015</span></div><div>
+ <a href="https://www.douyin.com/user/MS4wLjABAAAAMEDeXeF3GtRIzPrdt5SEBxstrYGOjd7rqnIXd6pshvo" target="_blank" rel="noopener noreferrer">打开主页 ↗</a>
+ <button onclick="copyHY(0)">复制抖音号</button></div></article>
+ <article><div><strong>微信视频号</strong><span>黑勇 HeiYong</span></div><button onclick="copyHY(1)">复制名称</button></article>
+ <article><div><strong>小红书</strong><span>黑勇 · 189436670</span></div><button onclick="copyHY(2)">复制小红书号</button></article>
+ <output aria-live="polite">复制后，在对应平台搜索。</output>
+ <p>在抖音或微信视频号主页点「商品橱窗」，在小红书主页点「店铺」。商品、价格与库存以店铺为准。</p>
+ ${fromShop?'<button class=outline onclick="showCodes()">返回直播单品</button>':''}</section>`)
+}
+async function copyHY(i){
+ const out=document.querySelector('.channelsHY output'),value=['bodyta2015','黑勇 HeiYong','189436670'][i]
+ try{
+  await navigator.clipboard.writeText(value)
+  out.textContent='已复制，请在'+['抖音','微信的「视频号」','小红书'][i]+'搜索「'+value+'」。'
+ }catch{
+  out.innerHTML='请手动复制，在对应平台搜索。<input readonly aria-label="账号或名称">'
+  const input=out.querySelector('input');input.value=value;input.focus();input.select()
+ }
+}
 function showCodes(){
- sheet('直播单品',`<section class=codePage><h2>今晚，哪一件？</h2><p>试试输入「今晚 03」，或直接选一件。以下为演示编号，未接入直播库存。</p>
+ sheet('直播单品',`<section class=codePage><h2>今晚，哪一件？</h2><p>试试输入「今晚 03」，或直接选一件。以下为演示编号，未接入直播库存。</p><button class=storeHY onclick="showChannels(true)">查看黑勇的商品橱窗 ↗</button>
  <form onsubmit="event.preventDefault();byCode(this.elements.code.value)"><input name=code placeholder="今晚 03" maxlength=12 aria-label="直播编号"><button>查找 ↗</button></form><p role=status></p>
  ${[0,7,9].map((p,i)=>'<button onclick="byCode(\'0'+(i+1)+'\')">'+goods(p)+'0'+(i+1)+'　'+items[p][0]+' ↗</button>').join('')}</section>`)
 }
