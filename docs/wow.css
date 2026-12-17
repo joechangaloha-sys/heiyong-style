@@ -200,3 +200,103 @@
  #main .journal .reel:not(.r0) .copyLive h2.reelTitle{font-size:clamp(30px,min(3.1vw,7dvh),64px)}
 }
 footer.siteEnd .channelBar{gap:8px}
+
+/* ---------- 黑勇心选 closet (closet.js) ---------- */
+.pkPair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.pkPair .seasonEntry{margin:0}
+.pkEntry{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--keyline);color:var(--deep);text-align:left}
+.pkEntry b{display:block;font:600 15px/1.3 var(--serif,serif)}
+.pkEntry small{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.pkEntry em{margin-left:auto;font-style:normal;font-size:18px}
+.pkEntryArt{display:flex;flex:none}
+.pkEntryArt span{width:22px;height:28px;margin-right:-5px}
+.pkEntryArt svg{width:100%;height:100%}
+.pkPair .seasonEntry,.pkPair .pkEntry{padding:10px 12px;gap:10px}
+.pkPair :is(.seasonEntry,.pkEntry) small{font-size:11px}
+@media(max-width:420px){.pkPair .seasonEntryDots i{width:15px;height:15px}.pkPair :is(.seasonEntry,.pkEntry) em{display:none}}
+
+.pkPage{max-width:1240px;margin:0 auto;padding:clamp(18px,4vw,48px) clamp(16px,4.5vw,64px) 60px;color:var(--deep)}
+.pkHead{text-align:center;margin-bottom:clamp(18px,3vw,34px)}
+.pkHead .eyebrow{letter-spacing:.22em;font-size:12px;color:var(--berry)}
+.pkHead h1{font:500 clamp(34px,5vw,64px)/1.1 var(--serif,serif);margin:8px 0 10px;color:var(--deep)}
+.pkHead>p{margin:0 auto;max-width:34em;opacity:.8;line-height:1.7}
+.pkTabs{display:flex;justify-content:center;gap:clamp(4px,1.2vw,14px);margin-top:clamp(16px,2.6vw,28px);border-bottom:1px solid var(--keyline);overflow-x:auto;scrollbar-width:none}
+.pkTabs button{padding:12px clamp(8px,1.4vw,18px);font:500 15px system-ui;color:var(--deep);opacity:.65;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.pkTabs button[aria-selected=true]{opacity:1;color:var(--brand);border-color:var(--brand)}
+.pkTabs sup{font-size:10px;margin-left:3px;opacity:.7}
+.pkChips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 10px}
+.pkChips button{padding:7px 16px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--keyline);font-size:14px;color:var(--deep)}
+.pkChips button[aria-pressed=true]{background:var(--brand);color:var(--paper);box-shadow:none}
+.pkChips .pkClear{background:var(--blend)}
+.pkCount{text-align:center;font-size:13px;opacity:.6;margin:0 0 18px}
+.pkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:clamp(14px,1.8vw,24px)}
+.pkLook{display:flex;flex-direction:column;background:var(--paper);border-radius:4px;box-shadow:0 0 0 1px var(--keyline);overflow:hidden}
+.pkArt{position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:4px;padding:22px 16px 16px;aspect-ratio:4/3;background:color-mix(in srgb,var(--pk) 16%,var(--paper))}
+.pkArt span{display:block;height:100%}
+.pkArt svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px #3a271a22)}
+.pkArt em{position:absolute;right:10px;top:10px;font:500 12px system-ui;font-style:normal;padding:4px 10px;border-radius:12px;background:#fffdf6d9;color:var(--deep);opacity:0;transition:opacity .2s}
+.pkArt:hover em,.pkArt:focus-visible em{opacity:1}
+.pkBody{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}
+.pkBody small{font-size:12px;letter-spacing:.08em;color:var(--berry)}
+.pkBody h3{font:500 20px/1.35 var(--serif,serif);margin:6px 0 8px}
+.pkBody ul{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.pkBody li i,.pkRank small i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 1px #0002}
+.pkBody p{font-size:14px;line-height:1.65;opacity:.8;margin:0 0 12px}
+.pkActs{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.pkActs a{color:var(--brand);font-weight:600}
+.pkSave{color:var(--deep)}
+.pkSave[aria-pressed=true]{color:var(--berry)}
+.pkLead{text-align:center;max-width:36em;margin:6px auto 22px;line-height:1.7;opacity:.85}
+.pkRank{list-style:none;padding:0;margin:0 auto;max-width:860px;display:grid;gap:10px}
+.pkRank button{display:grid;grid-template-columns:36px 54px 1fr auto;align-items:center;gap:14px;width:100%;padding:10px 16px;background:var(--paper);box-shadow:0 0 0 1px var(--keyline);border-radius:4px;text-align:left;color:var(--deep)}
+.pkRank b{font:italic 20px Georgia;color:var(--berry)}
+.pkRankArt{height:62px}.pkRankArt svg{width:100%;height:100%}
+.pkRank strong{display:block;font:500 17px var(--serif,serif)}
+.pkRank small{display:block;margin-top:4px;font-size:12px;opacity:.75;line-height:1.7}
+.pkRank em{font-style:normal;font-size:13px;color:var(--brand);white-space:nowrap}
+.pkRank button:hover{box-shadow:0 0 0 1px var(--brand)}
+.pkShop{max-width:560px;margin:0 auto}
+.pkMore{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px}
+.pkMore button,.pkItems{color:var(--brand);font-weight:600}
+.pkItems{display:block;margin:24px auto 0}
+.pkEmpty{text-align:center;padding:30px 10px}
+.pkEmpty button{margin-top:10px;padding:11px 22px;background:var(--brand);color:var(--paper);border-radius:22px}
+.pkFine{display:block;text-align:center;margin-top:34px;font-size:11px;opacity:.6}
+.wow .pkLook{animation:pkRise .5s both}
+@keyframes pkRise{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:560px){
+ .pkGrid{grid-template-columns:1fr 1fr;gap:10px}
+ .pkArt{padding:14px 8px 10px}
+ .pkBody{padding:10px 10px 12px}.pkBody h3{font-size:16px}.pkBody p{display:none}
+ .pkBody ul{font-size:12px;flex-direction:column;gap:2px}
+ .pkActs{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px}
+ .pkRank button{grid-template-columns:26px 40px 1fr;gap:10px;padding:10px}
+ .pkRank em{grid-column:3;font-size:12px}
+ .pkRankArt{height:48px}
+}
+header .headTools .pkNav{display:none;font:500 15px system-ui;color:var(--deep);margin-right:clamp(18px,2.4vw,36px)}
+header .headTools .pkNav[aria-current],header .headTools .pkNav:hover{color:var(--berry)}
+@media(min-width:761px){header .headTools{display:flex;align-items:center;justify-content:flex-end}header .headTools .pkNav{display:inline-block}}
+.pkShop.codePage{padding:0;max-width:560px}
+.pkActs{flex-wrap:wrap}
+.pkActs a{order:1}.pkActs .pkSave{order:2}
+.pkActs .sourceHelp{order:3;flex-basis:100%;margin:2px 0 0;padding:0;border:0;font-size:12px;opacity:.75}
+.pkActs .sourceHelp summary{font-size:12px;padding:0;min-height:0}
+.pkActs .sourceHelp:before,.pkActs .sourceHelp:after{display:none}
+@media(max-width:560px){
+ .pkTabs{justify-content:space-between;gap:0}
+ .pkTabs button{flex:1;padding:12px 2px;font-size:14px}
+ .pkTabs sup{display:none}
+ .pkPair{gap:8px}
+ .pkPair :is(.seasonEntry,.pkEntry) small{display:none}
+ .pkPair :is(.seasonEntry,.pkEntry) b{font-size:14px}
+ .pkPair .seasonEntryDots i{width:14px;height:14px}
+ .pkEntryArt span{width:16px;height:22px}
+}
+@media(max-width:560px){
+ .pkLook .sourceHelp{display:none}
+ .pkActs{flex-direction:column;align-items:flex-start}
+ .pkPair :is(.seasonEntry,.pkEntry) b{font-size:13px}
+ .pkFine .pkPhoneHelp{display:block}
+}
+.pkPhoneHelp{display:none;margin-bottom:6px}
