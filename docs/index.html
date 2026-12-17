@@ -1537,6 +1537,39 @@ dialog.sheet:has(.mixStudio){width:min(960px,96vw);max-height:94dvh;margin:auto;
 #main .personal .coverNav button{padding-bottom:4px;text-decoration:none}
 #main .styleCover .coverShot{object-position:50% 1%}
 .sheet .mixStudio .lesson details{margin:8px 0;padding:0}
+@media (orientation:landscape) and (max-height:580px) and (min-width:550px){
+ #main .personal .salon{display:grid;width:96%;grid-template-columns:minmax(0,1fr) minmax(312px,52%);height:100%;min-height:0;gap:3%;align-items:start}
+ #main .personal .styleCover{min-height:0}
+ #main .personal .consult{width:100%;height:100%;padding:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center}
+ #main .personal .consult>*{flex:none}
+ #main .personal .consult .hostLine{grid-template-columns:36px 1fr auto;gap:6px;min-height:38px}
+ #main .hostLine .miniHost{grid-row:auto}
+ #main .hostLine .miniHost i{width:16px;height:16px;font-size:8px}
+ #main .hostLine :is(.signature,.welcomeTouch){font-size:12px}
+ #main .personal .consult h1{font-size:26px;margin:0 0 4px}
+ #main .personal .consult p{display:none}
+ #main .journal .personal .consult .dressMe{height:44px;font-size:16px}
+ #main .journal .personal .consult .atelier{height:46px;margin:6px 0 0;padding:0 2px 0 10px}
+ #main .personal .consult .atelier button:last-child{height:40px;width:54px}
+ #main .personal .starter,#main .personal .shelf{margin:0;gap:5px}
+ #main .personal :is(.starter,.shelf) button{min-height:40px;font-size:12px}
+ #main .personal .consult small{margin:1px 0;font-size:11px}
+ #main .journal .reel:not(.r0) .folio{padding:3px 10px;overflow:auto;justify-content:safe center}
+ #main .journal .reel:not(.r0) .copyLive h1{font-size:24px;margin:4px 0}
+ #main .journal .reel:not(.r0) .copyLive p{font:14px/1.4 system-ui;margin:4px 0}
+ #main .journal .reel .reelCount{display:none}
+ #main .journal .reel .filmNav,#main .journal .reel aside{margin:0}
+ #main .journal .reel .labelLive{font-size:12px}
+ #main .journal .reel .fine{margin:0}
+}
+@media (orientation:landscape) and (min-width:550px) and (max-width:760px) and (max-height:430px){
+ #main .personal .consult h1,#main .personal .consult small{display:none}
+ #main .personal .consult .hostLine{height:36px;min-height:36px}
+ #main .journal .personal .consult .atelier{margin-top:2px}
+ #main .personal :is(.starter,.shelf) button{min-height:38px}
+ #main .personal .consult .hostLine .welcomeTouch{min-height:34px}
+ #main .personal .consult .hostLine .miniHost{width:32px}
+}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" onclick="showChannels()"><strong>关注黑勇</strong><i aria-hidden="true"></i><span>抖音</span><span>微信视频号</span><span>小红书</span><em aria-hidden="true">↗</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -2781,8 +2814,8 @@ const photoLaunch=()=>'<button class="photoLaunch" onclick="photoDesk()">'+lensI
 const hues=['黑色','白色','灰色','米色','驼色','棕色','藏青','蓝色','绿色','黄色','红色','粉色','紫色','橙色']
 const swatches=['242531','fefcf6','90939a','e8d6b3','bd8655','69432c','1b3253','558ecd','417454','ecc144','ad2840','eb98ac','9056a4','da6e32']
 const kinds=['选类别','上衣','下装','连衣裙','外套','鞋','配饰']
-const moods=['日常','通勤','约会','度假']
-let closetPhotos=[],closetMood=0,readingPhotos=false,photoEpoch=0
+const moods=['周末','通勤','约会','度假']
+let closetPhotos=[],closetMood=1,readingPhotos=false,photoEpoch=0
 function tone(r,g,b){
  let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,lit=(max+min)/2
  if(max<64&&b-r>13&&b-g>9)return 6
@@ -2837,7 +2870,7 @@ async function intake(el){
  readingPhotos=false
  if(document.querySelector('dialog[open] .photoDesk'))photoDesk([fail?fail+' 张无法读取，请换用 24 MB 以内的 JPG 或 PNG。':'',files.length>space?'最多选十件。':''].join(''))
 }
-function resetPieces(){focusItem=0;occasionNote='';photoEpoch++;closetPhotos=[];readingPhotos=false;closetMood=0;photoDesk()}
+function resetPieces(){focusItem=0;occasionNote='';photoEpoch++;closetPhotos=[];readingPhotos=false;closetMood=[1,0,2][useCase];photoDesk()}
 function sampleGarment(e,i){
  const img=e.currentTarget,box=img.getBoundingClientRect()
  const w=img.naturalWidth,h=img.naturalHeight,scale=Math.min(box.width/w,box.height/h)
@@ -2890,7 +2923,7 @@ function photoDesk(note=''){
  <div class=pieces>${a.map((x,i)=>`<div class=pieceRow><img onclick="sampleGarment(event,${i})" src="${x.image}" alt="单品 ${i+1}"><div>${x.demo?'<small>示例</small>':''} ${x.sub&&x.pid==null?'<small class=detailLabel>款式 · '+garmentTypes[x.sub]+'</small>':''}<select aria-label="单品${i+1}类别" onchange="tagPiece(${i},'kind',this.value)">${pickList(kinds,x.kind)}</select><div class=subRow>${subPicker(x,i)}</div><div class=colorLine><i class=colorDot style="background:#${swatches[x.color]}"></i><select aria-label="单品${i+1}主色" onchange="tagPiece(${i},'color',this.value)">${pickList(hues,x.color)}</select></div></div><button aria-label="移除单品${i+1}" onclick="if(${i}<focusItem)focusItem--;closetPhotos.splice(${i},1);photoDesk()">×</button></div>`).join('')}</div>
  <p class=notice role=status>${note||''}</p>
  </section><section class=rightPane>${a.length&&!readingPhotos?wardrobeActions():''}${vaultPanel()}
- ${a.length>1?`<details class=multi ${a.length>1?'open':''}><summary>多件衣物 · AI 选搭与本机配色</summary><div class=occasion>穿去哪里？<select aria-label="穿着场合" onchange="closetMood=Number(this.value)">${pickList(moods,closetMood)}</select></div>${readingPhotos?'':deskChoice()}<button class=localOnly onclick="recommend()" ${readingPhotos?'disabled':''}>仅用本机配色试搭 ↗</button></details>`:''}
+ ${a.length>1?`<details class=multi ${a.length>1?'open':''}><summary>多件衣物 · AI 选搭与本机配色</summary><div class=occasion>多件选搭场合<select aria-label="穿着场合" onchange="closetMood=Number(this.value)">${pickList(moods,closetMood)}</select></div>${readingPhotos?'':deskChoice()}<button class=localOnly onclick="recommend()" ${readingPhotos?'disabled':''}>仅用本机配色试搭 ↗</button></details>`:''}
  <small>本机试搭只看类别、场合和颜色。AI 建议参考视频整理，不代表黑勇本人点评，尺码与面料请核对实物。</small></section></div>`)
  if(!a.length)renderRoom()
 }
@@ -3466,8 +3499,13 @@ function restoreFit(i){
  const v=vault()
  if(i<0){if(closetPhotos.length&&!confirm('用已存衣橱替换本页选择？'))return;closetPhotos=v.photos;focusItem=0;return photoDesk()}
  const l=v.looks[i];if(!l)return
- currentFit=l.fit;if(currentFit.remix)return paintRemix();useCase=l.useCase;stylePref=l.stylePref
- closetPhotos=Array.from(new Map([...currentFit.parts.filter(p=>p.x).map(p=>p.x),...v.photos].map(x=>[x.image,x])).values()).slice(0,10)
+ if(l.fit.remix){currentFit=l.fit;return paintRemix()}
+ const saved=l.fit.parts.filter(p=>p.x).map(p=>p.x)
+ const pending=closetPhotos.filter(x=>!x.demo)
+ const combined=Array.from(new Map([...saved,...pending,...v.photos,...closetPhotos].map(x=>[x.image,x])).values())
+ if(combined.length>10&&closetPhotos.some(x=>!x.demo&&!combined.slice(0,10).some(y=>y.image===x.image))&&!confirm('打开这套搭配会移除本页部分未保存的衣物。继续吗？'))return
+ currentFit=l.fit;useCase=l.useCase;stylePref=l.stylePref;closetMood=[1,0,2][useCase]
+ closetPhotos=combined.slice(0,10)
  focusItem=0;paintFit()
 }
 function vaultPanel(){
@@ -3520,13 +3558,16 @@ function byCode(str){
  <button class=pickCode>用我的衣服配一下 ↗</button>${like?'<button class=useMine>用已有的相似款</button>':shop&&/^https:\/\//.test(shop)&&pool.some(x=>!x.demo)&&!pool.some(x=>x.kind===4)?external(pid):''}
  <button onclick="showCodes()">换个编号</button></section>`)
  document.querySelector('.pickCode').onclick=()=>useSample(pid,true)
- if(like)document.querySelector('.useMine').onclick=()=>{if(!closetPhotos.includes(like))closetPhotos=vault().photos;focusItem=closetPhotos.findIndex(x=>x.image===like.image);photoDesk()}
+ if(like)document.querySelector('.useMine').onclick=()=>{if(!closetPhotos.some(x=>x.image===like.image)){
+  if(closetPhotos.length>=10)return photoDesk('请先移除一件衣物，留出试搭位置。')
+  closetPhotos.unshift(like)
+ }focusItem=closetPhotos.findIndex(x=>x.image===like.image);photoDesk()}
 }
 async function useSample(pid,live=false){
- const token=photoEpoch
+ const token=photoEpoch,origin=document.querySelector('dialog[open]')?.firstElementChild
  try{
   const img=new Image();img.src=sampleSprite;await img.decode()
-  if(token!==photoEpoch||!document.querySelector('dialog[open]'))return
+  if(token!==photoEpoch||!origin?.isConnected||!origin.closest('dialog[open]'))return
   const c=document.createElement('canvas');c.width=c.height=356
   c.getContext('2d').drawImage(img,220*(pid%4)+2,220*Math.floor(pid/4)+2,216,216,0,0,356,356)
   const [kind,color,sub]=sampleInfo[pid]
@@ -3542,7 +3583,11 @@ function controls(){
  return '<div class=fitPrefs>'+[dayParts,cuts].map((a,i)=>'<div role=group aria-label="'+(i?'款式偏好':'场合')+'">'+a.map((s,j)=>'<button aria-pressed="'+((i?stylePref:useCase)===j)+'" onclick="changePref('+i+','+j+')">'+s+'</button>').join('')+'</div>').join('')+'</div>'
 }
 function changePref(i,j){
- if(i)stylePref=j;else {useCase=j;closetMood=[1,0,2][j]}
+ if(i)stylePref=j;else {
+  useCase=j
+  const select=document.querySelector('.multi .occasion select')
+  if(!select&&closetPhotos.length<2)closetMood=[1,0,2][j]
+ }
  if(document.querySelector('.fitBoard'))makeFit();else {document.querySelector('.fitPrefs').outerHTML=controls();refreshEntry()}
 }
 function entryLook(role){
@@ -3562,7 +3607,7 @@ function demoOptions(){
 function wardrobeActions(){
  const a=closetPhotos
  return (a.length>1?'<label class=keep>保留哪一件？<select onchange="focusItem=+this.value">'+pickList(a.map((x,i)=>(i+1)+' · '+tagName(x)),focusItem)+'</select></label>':'')+
- controls()+'<button class="goFit" onclick="makeFit()">搭一身　↗</button>'+
+ (a.length>1?'<small>保留单品 · 本机试搭场合与偏好</small>':'')+controls()+'<button class="goFit" onclick="makeFit()">搭一身　↗</button>'+
  '<div class=fitHint role=status></div>'
 }
 const sourcePart=x=>({kind:x.kind,name:tagName(x),color:x.color,shape:silhouettes[x.sub],x})
