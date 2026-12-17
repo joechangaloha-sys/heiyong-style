@@ -1135,7 +1135,7 @@ dialog.sheet .storyDetail.styleNote{padding:0;margin-bottom:14px}.storyDetail{di
 .couture:is(.woman,.man)>div{width:184%;height:100%}
 .couture.woman>div{left:-84%}
 .lit,.choices .itemphoto,.selectedStrip .itemphoto{transition:filter .4s ease}
-.evening :is(.lit,.tryStage .itemphoto){filter:sepia(.38) saturate(1.3) brightness(.68) contrast(1.09)}
+.evening :is(.lit:not(.roomCanvas),.tryStage .itemphoto){filter:sepia(.38) saturate(1.3) brightness(.68) contrast(1.09)}
 .evening .couture:after,.evening .swatchPic:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 47% 28%,#ffbb5a33,transparent 49%,#24110860);pointer-events:none}
 .evening .fitGrid{background:#35251e;color:#fff6e4}
 .evening .fitGrid small{color:#f7c78b}
@@ -1156,7 +1156,7 @@ dialog.sheet:has(.singleDesk,.fitBoard){width:min(970px,96vw);max-height:94dvh;m
 .singleDesk,.fitBoard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(18px,4vw,54px);align-items:start;margin-top:20px}
 .singleDesk.noPics{display:block}
 .noPics>section:first-child{display:grid;grid-template-columns:42% 1fr;gap:5%;align-items:center}
-.entryArt{position:relative}
+.entryArt{position:relative}.entryArt .lights{margin:6px auto 0;display:flex;justify-content:center;width:max-content}
 .entryArt .roomCanvas{width:min(100%,44dvh)}
 .entryArt small{display:block;text-align:center;font-size:11px;margin-top:6px}
 .singleDesk.hasPics>section:first-child{grid-column:1;grid-row:1}
@@ -1217,7 +1217,7 @@ dialog.sheet .goFit,.codePage .pickCode{font:500 17px system-ui;width:100%;borde
 .stageArt small{font-size:10px}
 dialog.sheet:has(.singleDesk,.fitBoard){width:100vw;margin:auto auto 0;padding:20px 5vw calc(22px + env(safe-area-inset-bottom));max-height:96dvh}
 .singleDesk,.fitBoard,.noPics>section:first-child{display:block;margin-top:14px}
-.entryArt{margin:0 auto 12px;width:min(100%,41dvh)}.entryArt .roomCanvas{width:min(100%,21dvh)}.entryArt small{display:none}
+.entryArt{margin:0 auto 12px;width:min(100%,41dvh)}.entryArt .roomCanvas{height:auto;width:min(100%,21dvh)}.entryArt small{display:none}
 .fitTitle .lights button{font-size:13px;padding:0 8px}
 .fitGrid{gap:8px;padding:10px}
 .swatchPic{height:clamp(88px,14dvh,145px)}
@@ -1648,7 +1648,7 @@ async function renderRoom(){
   if(!canvas.isConnected)continue
   const role=canvas.dataset.person
   const look=canvas.closest('.entryArt')?entryLook(role):kit
-  paintRoom(canvas,role,files,look,fittingSizes[role])
+  paintRoom(canvas,role,files,look,fittingSizes[role],night)
   canvas.dataset.loaded='yes'
  }
  }catch{
@@ -1674,7 +1674,42 @@ function silhouette(view,w,long,skirt,scarf){
  return top+bottom+left+extra+(scarf?(w?' M1083 193Q1093 124 1144 154Q1197 126 1203 200Z':' M306 193Q320 118 360 142Q415 110 433 192Z'):'')
 }
 
-function paintRoom(canvas,role,photos,selection,measure){
+// Room coordinates are shared by both halves of the backdrop.
+function dinnerLight(ctx){
+ const glow=(x,y,w,h,colors)=>{
+  ctx.save();ctx.translate(x,y);ctx.scale(w,h)
+  const g=ctx.createRadialGradient(0,0,0,0,0,1)
+  colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c))
+  ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()
+ }
+ const lamps=[[102,265,10,23],[309,313,7,17],[512,265,10,23],[719,301,7,18]]
+ const bulbs=[[75,68],[80,79],[225,99],[203,125],[283,130],[552,89],[694,69],[690,79],[658,126]]
+ ctx.save()
+ ctx.globalCompositeOperation='multiply'
+ ctx.fillStyle='#393741';ctx.fillRect(0,0,768,1024)
+ ctx.globalCompositeOperation='screen'
+ glow(365,928,510,180,['#eaac665e','#c98b4d30','#c98b4d00'])
+ for(const [x,y,w,h] of lamps){
+  glow(x,y,151,309,['#ffbd67b0','#ff994644','#ffa54f00'])
+  glow(x,y,65,95,['#ffe9bde8','#ffbd6c66','#ffad5200'])
+  glow(x,657,114,85,['#f7b66438','#f6b45700'])
+  ctx.fillStyle='#fff1c6';ctx.fillRect(x-w,y-h,2*w,2*h)
+ }
+ for(const [x,y] of bulbs){
+  glow(x,y,43,27,['#ffce8275','#ffc46c00'])
+  glow(x,y,11,4,['#fff8ea','#ffefcdde','#ffca8300'])
+ }
+ ctx.restore()
+}
+function shadeLook(ctx){
+ ctx.save()
+ ctx.globalCompositeOperation='multiply'
+ const g=ctx.createRadialGradient(349,240,10,384,310,760)
+ g.addColorStop(0,'#ffdfbc');g.addColorStop(.52,'#d8b59a');g.addColorStop(1,'#ad9690')
+ ctx.fillStyle=g;ctx.fillRect(0,0,768,1024)
+ ctx.restore()
+}
+function paintRoom(canvas,role,photos,selection,measure,dinner=false){
  const ctx=canvas.getContext('2d'),w=role==='woman',offset=w?768:0
  const [j,t,b,a]=selection
  const long=j===7,skirt=b===11
@@ -1682,6 +1717,7 @@ function paintRoom(canvas,role,photos,selection,measure){
  // Reserve room for every size at both height limits.
  const sx=.895+(sy-.895)*.45+step*.052, reflectedWidth=.875+(sy-.895)*.25+step*.041
  ctx.drawImage(photos[1],offset,0,768,1024,0,0,768,1024)
+ if(dinner)dinnerLight(ctx)
  ctx.save();ctx.translate(-offset,0)
  const clip=(d,k=0,color='',filter='none')=>{
   ctx.save();ctx.clip(new Path2D(d),'evenodd');ctx.filter=filter
@@ -1764,6 +1800,7 @@ function paintRoom(canvas,role,photos,selection,measure){
   clip(w?'M1059 978Q1090 984 1112 941L1107 982Q1084 1019 1060 989Z M1160 938Q1183 981 1223 977Q1225 1014 1183 992L1167 978Z':'M265 976Q297 987 325 940L322 971Q301 1009 266 991Z M404 940Q428 978 476 977Q480 1011 424 985L407 969Z',2,'#303038')
  }
  end();ctx.restore()
+ if(dinner)shadeLook(ctx)
 }
 function roomZoom(){
  sheet('试衣间 · 三面镜','<div class=wideRoom>'+lightPanel()+roomStage()+'<small>AI 试搭示意 · 款式、光线与比例仅供参考</small></div>')
@@ -3010,6 +3047,7 @@ function lightPanel(){
 function setLamp(n){
  night=!!n
  document.documentElement.classList.toggle('evening',night)
+ if(document.querySelector('.roomCanvas'))renderRoom()
  document.querySelectorAll('.lights').forEach(el=>Array.from(el.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n)))
  try{localStorage.setItem('hy-light',night?'night':'day')}catch{}
 }
@@ -3111,7 +3149,7 @@ function refreshEntry(){
  if(block){block.outerHTML=entry();renderRoom()}
 }
 function entry(){
- return '<div class=entryArt>'+roomStage(['pair','man','woman'][stylePref])+'<small>HEI YONG　 /　 AI 试搭参考</small></div>'
+ return '<div class=entryArt>'+roomStage(['pair','man','woman'][stylePref])+lightPanel()+'<small>HEI YONG　 /　 AI 试搭参考</small></div>'
 }
 function demoOptions(){
  return '<div class=demoCloset><button class=sampleOne onclick="useSample(9)">'+goods(9)+'<span>用示例试搭<br><b>藏蓝单西　↗</b></span></button><button onclick="sampleCloset()">试试三件示例 ↗</button></div>'
