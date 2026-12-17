@@ -1320,6 +1320,14 @@ dialog.sheet .fitBoard .fitTitle h2{font-size:clamp(20px,4.8vw,30px);margin:0}
 .channelsHY output{color:var(--brand)}
 .channelsHY input{width:100%;font-size:16px;padding:8px}
 @media(max-width:390px){#main .journal .r0 aside{justify-content:space-between;gap:3px}#main .journal .r0 aside button{font-size:12px;padding-inline:0}#main .journal .r0 aside .followHY{font-size:12px}}
+
+.shopPiece{border-block:1px solid var(--keyline);padding:16px 0;margin:14px 0}
+.shopPiece a{display:flex;align-items:center;gap:clamp(12px,3vw,32px);color:var(--deep);text-decoration:none}
+.shopPiece img{width:min(32%,164px);aspect-ratio:1;object-fit:contain}
+.shopPiece strong{display:block;font:500 clamp(16px,2vw,23px)/1.55 system-ui;overflow-wrap:anywhere;margin:7px 0}
+.shopPiece b,.codePage .shopPiece button{color:var(--brand);font:600 14px system-ui}
+.codePage .shopPiece button{display:inline-flex;width:auto;border:0;min-height:44px;margin-right:12px}
+.shopPiece output{font:14px/1.6 system-ui;user-select:text;-webkit-user-select:text}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -2533,7 +2541,7 @@ function photoDesk(note=''){
  <p>一张照片就能开始。最多十件，未保存的照片刷新后清空。</p>
  <div class=photoActions>${a.length<10?`<label>${lensIcon} 拍照<input type=file accept="image/*" capture="environment" onchange="intake(this)" ${readingPhotos?'disabled':''}></label><label>从相册选<input type=file accept="image/*" multiple onchange="intake(this)" ${readingPhotos?'disabled':''}></label>`:''}${a.length?'<button onclick="resetPieces()">清空本页</button>':''}</div>
  ${a.length?'':controls()}<div class=aiArea>${readingPhotos?'':deskAI(a)}</div>
- ${!a.length?'<button class=liveCode onclick="showCodes()">直播单品　/　输入今晚编号 ↗</button>':''}</div></section><section>
+ ${!a.length?'<button class=liveCode onclick="showCodes()">直播单品　/　逛橱窗 ↗</button>':''}</div></section><section>
  ${a.length?'<p class=sampleHelp role=status>点照片取色，也可手动选择款式和颜色。</p>':''}
  <div class=pieces>${a.map((x,i)=>`<div class=pieceRow><img onclick="sampleGarment(event,${i})" src="${x.image}" alt="单品 ${i+1}"><div>${x.demo?'<small>示例</small>':''} ${x.sub&&x.pid==null?'<small class=detailLabel>款式 · '+garmentTypes[x.sub]+'</small>':''}<select aria-label="单品${i+1}类别" onchange="tagPiece(${i},'kind',this.value)">${pickList(kinds,x.kind)}</select><div class=subRow>${subPicker(x,i)}</div><div class=colorLine><i class=colorDot style="background:#${swatches[x.color]}"></i><select aria-label="单品${i+1}主色" onchange="tagPiece(${i},'color',this.value)">${pickList(hues,x.color)}</select></div></div><button aria-label="移除单品${i+1}" onclick="if(${i}<focusItem)focusItem--;closetPhotos.splice(${i},1);photoDesk()">×</button></div>`).join('')}</div>
  <p class=notice role=status>${note||''}</p>
@@ -2736,6 +2744,7 @@ function findStyle(q){
 }
 function consult(q){
  q=q.trim();if(!q)return askStyle()
+ if(/^(商品橱窗|直播单品|黑勇的商品橱窗|CERRUTI( 1881)?)$/i.test(q))return showCodes()
  if(/^(今晚|直播)\s*\d+$/.test(q))return byCode(q)
  if(/上次|已存|上回/.test(q)&&/搭|穿/.test(q))return resumeLook(q)
  let i=findStyle(q)
@@ -3135,8 +3144,14 @@ async function copyHY(i){
   const input=out.querySelector('input');input.value=value;input.focus();input.select()
  }
 }
+async function copyPiece(button){
+ const piece=button.closest('.shopPiece'),title=piece.querySelector('strong').textContent,out=piece.querySelector('output')
+ try{await navigator.clipboard.writeText(title);out.textContent='已复制，可在抖音搜索。'}
+ catch{out.textContent='请长按复制商品名：'+title}
+}
 function showCodes(){
- sheet('直播单品',`<section class=codePage><h2>今晚，哪一件？</h2><p>试试输入「今晚 03」，或直接选一件。以下为演示编号，未接入直播库存。</p><button class=storeHY onclick="showChannels(true)">查看黑勇的商品橱窗 ↗</button>
+ sheet('直播单品',`<section class=codePage><h2>黑勇的商品橱窗</h2><article class="shopPiece" data-id="3713509929429107152"><a target="_blank" rel="noopener noreferrer" href="https://haohuo.jinritemai.com/ecommerce/trade/detail/index.html?id=3713509929429107152&amp;sec_author_id=MS4wLjABAAAAMEDeXeF3GtRIzPrdt5SEBxstrYGOjd7rqnIXd6pshvo&amp;origin_type=2002002002&amp;origin_id=108796959478_3714634668503615975&amp;h5_origin_type=detail_share_v2&amp;app=aweme"><img referrerpolicy="no-referrer" alt="" src="https://p26-item.ecombdimg.com/img/ecom-shop-material/qEQcvWUm_m_776fc0466e80e251ff2b799b4fdbec1a_sx_144720_www800-800~tplv-5mmsx3fupr-image.png" onerror="this.hidden=true"><span><small>黑勇 Hei Yong　/　抖音橱窗</small><strong>【CERRUTI 1881面料】意大利进口面料呢大衣男纯羊毛中长款深蓝色</strong><b>去抖音看商品 ↗</b></span></a><button onclick="copyPiece(this)">复制商品名</button><output aria-live="polite"></output></article><small>商品名称与图片来自抖音分享页，价格、尺码及库存以店铺为准。</small><button class=storeHY onclick="showChannels(true)">如何逛更多单品 ↗</button>
+ <h3>试搭练习 · 示例编号</h3><p>输入「今晚 03」或直接选一件。以下编号仅供演示，与直播库存无关。</p>
  <form onsubmit="event.preventDefault();byCode(this.elements.code.value)"><input name=code placeholder="今晚 03" maxlength=12 aria-label="直播编号"><button>查找 ↗</button></form><p role=status></p>
  ${[0,7,9].map((p,i)=>'<button onclick="byCode(\'0'+(i+1)+'\')">'+goods(p)+'0'+(i+1)+'　'+items[p][0]+' ↗</button>').join('')}</section>`)
 }
