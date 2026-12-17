@@ -1236,6 +1236,78 @@ dialog.sheet .singleDesk .photoActions label{border-radius:45px}
 dialog.sheet .singleDesk .pieceRow{gap:7px}
 dialog.sheet .fitBoard .fitTitle h2{font-size:clamp(20px,4.8vw,30px);margin:0}
 @media(max-width:360px){.singleDesk .pieceRow button{width:30px}.singleDesk .pieceRow .tailoring{font-size:14px}.stageArt .lights button{padding:0 5px}}
+#main .tryStage{max-width:1180px;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+#main .stageArt{width:100%;gap:9px}
+.roomTop,.bodyTools>div,.bodyTools label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.roomTop{width:100%;position:relative;flex-wrap:wrap}
+.roomTop .lights{margin:0}
+.bodyTools{font:14px system-ui;color:var(--brand)}
+.bodyTools summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.bodyTools[open]{width:100%;padding-bottom:8px}
+.bodyTools>div{padding:6px 0;border-top:1px solid var(--keyline);flex-wrap:wrap}
+.bodyTools input,.bodyTools select{width:74px;background:transparent;border:1px solid var(--keyline);border-radius:8px;min-height:40px;font:16px system-ui;padding:4px;color:var(--deep)}
+.mirrorSet{display:flex;gap:2px;justify-content:center;align-items:center;max-width:100%;overflow:hidden}
+.roomCanvas{background:#ecddc8;width:min(100%,41dvh);height:auto;aspect-ratio:3/4;display:block;min-width:0}
+.roomCanvas:not([data-loaded]){opacity:.4}
+.mirrorSet.pair .roomCanvas{max-width:calc(50% - 1px)}
+.zoomRoom{display:block;position:relative;width:100%;cursor:zoom-in}
+.zoomRoom:after{content:'放大 ↗';position:absolute;bottom:9px;right:10px;background:#321d1299;color:#fff;padding:6px 11px;border-radius:20px;font-size:12px}
+.stageArt .selectedStrip button{width:clamp(42px,7dvh,76px)}
+.stageArt .selectedStrip .itemphoto{width:100%}
+.sheet:has(.wideRoom){width:min(96vw,1150px);margin:auto;max-height:96dvh;overflow:auto}
+.wideRoom{text-align:center}
+.wideRoom .mirrorSet{margin:10px auto}
+.wideRoom .roomCanvas{width:min(100%,54dvh)}
+.wideRoom .mirrorSet.pair{flex-wrap:wrap}
+.wideRoom .roomCanvas{max-width:100%!important}
+#main .stageArt .mirrorSet.pair{min-height:0}
+@media(max-width:760px){
+ #main .tryStage{display:block}
+ #main .stageArt{position:relative;top:0;gap:5px;height:auto}
+ .bodyTools{font-size:13px}
+ .bodyTools>div{font-size:13px;gap:4px}
+ .bodyTools input,.bodyTools select{width:60px}
+ .roomCanvas{width:auto;height:min(38dvh,100vw);max-width:100%;object-fit:contain}
+ .mirrorSet.pair .roomCanvas{height:auto;width:50%}
+ #main .stageArt>small{display:none}
+ .zoomRoom:after{bottom:5px;right:0}
+ #main .tryStage .styling{padding:6px 0}
+ #main .tryStage .sceneCaption{display:block}
+ #main .tryStage .sceneCaption i{display:none}
+ #main .tryStage .sceneCaption p{font-size:13px;line-height:1.5;margin:4px 0}
+ #main .tryStage .slots{display:grid;grid-template-columns:repeat(4,1fr);margin:2px 0}
+ #main .tryStage .slots button{font-size:13px;min-height:38px}
+ #main .tryStage .choices{display:flex;gap:6px;align-items:start;min-height:0;justify-content:flex-start}
+ #main .tryStage .choices button{flex:1;max-width:30%;padding:0}
+ #main .tryStage .choices button .itemphoto{width:min(100%,10dvh);margin:auto}
+ #main .tryStage .choices button span{font-size:11px}
+ #main .stageArt .selectedStrip{display:none}
+ #main .stageArt .lights button{min-height:36px;padding:0 10px}
+ #main .stageArt .selectedStrip:empty{display:none}
+ .wideRoom .roomCanvas{width:100%;height:auto}
+ .wideRoom .mirrorSet.pair .roomCanvas{max-width:100%!important;width:100%}
+}
+#main .bodyTools{border:0;margin:0;padding:0}
+#main .bodyTools summary{margin:0;padding:0;font:14px system-ui}
+#main .bodyTools[open]{padding-bottom:5px}
+#main .stageArt:not(.pair) .zoomRoom{width:min(100%,44dvh)}
+#main .stageArt:not(.pair) .roomCanvas{width:100%}
+@media(max-width:760px){
+#main .stageArt:not(.pair) .zoomRoom{width:min(100%,29dvh)}
+#main .roomTop{margin:0 0 2px}
+#main .tryStage .styling .primary{margin-top:4px}
+#main .stageArt:not(.pair) .roomCanvas{height:auto}
+}
+.roomTop:has(.bodyTools[open]) .lights{position:absolute;right:0;top:0}
+#main .bodyTools[open] summary{width:fit-content}
+@media(min-width:761px){
+ #main .stageArt:has(.bodyTools[open]):not(.pair) .zoomRoom{width:min(100%,max(235px,calc(75dvh - 264px)))}
+ #main .stageArt:has(.bodyTools[open]) .mirrorSet.pair .roomCanvas{width:min(49%,max(235px,calc(75dvh - 311px)))}
+}
+@media(max-width:360px){
+ #main .bodyTools summary{font-size:12px}
+ #main .stageArt .lights button{font-size:12px;padding:0 7px}
+}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -1541,7 +1613,161 @@ function pickModel(kind){
 function modelControls(){
  return '<div class="modelControls" role="group" aria-label="切换场景模特">'+[['pair','双人'],['man','男模'],['woman','女模']].map(([mode,label])=>'<button aria-pressed="'+(mode===modelView)+'" onclick="pickModel(&quot;'+mode+'&quot;)">'+label+'</button>').join('')+'</div>'
 }
+const fittingSizes={man:{cm:178,size:'M'},woman:{cm:166,size:'M'}}
+const sizing=['XS','S','M','L','XL','XXL']
+const lensFor=()=>modelView==='pair'?['man','woman']:[modelView]
+const atelierImages=['0fe09e9e','b011394f','56179482','42870467','2b2584c2','5d804c87']
+let roomFiles
+function roomReady(){
+ if(!roomFiles)roomFiles=Promise.all(atelierImages.map(async key=>{
+  const im=new Image();im.src='studio-'+key+'.webp';await im.decode();return im
+ }))
+ return roomFiles
+}
+function bodyTools(){
+ return '<details class=bodyTools><summary>身高与尺码　↕</summary>'+lensFor().map(person=>{
+ const x=fittingSizes[person]
+ return '<div data-for="'+person+'"><b>'+(person==='man'?'男模':'女模')+'</b><label>身高 <input type=number oninput="if(this.valueAsNumber>=140&&this.valueAsNumber<=210)setBody(this)" inputmode=numeric min=140 max=210 value="'+x.cm+'" onchange="setBody(this)"> cm</label><label>尺码 <select onchange="setBody(this)">'+sizing.map(t=>'<option '+(x.size===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label></div>'
+ }).join('')+'<small>140–210 cm · 仅模拟身形比例，不预测实际合身度。数据仅在本页使用。</small></details>'
+}
+function setBody(el){
+ const role=el.closest('[data-for]').dataset.for,x=fittingSizes[role]
+ if(el.tagName==='INPUT'){x.cm=Math.min(210,Math.max(140,Math.round(Number(el.value)||x.cm)));el.value=x.cm}
+ else x.size=el.value
+ renderRoom()
+}
+function roomStage(){
+ return '<div class="mirrorSet '+modelView+'">'+lensFor().map(role=>'<canvas class="lit roomCanvas" width=768 height=1024 data-person="'+role+'" role=img aria-label="'+(role==='man'?'男':'女')+'模特正面、侧面和背面"></canvas>').join('')+'</div>'
+}
+async function renderRoom(){
+ const views=[...document.querySelectorAll('.roomCanvas')]
+ if(!views.length||!window.Path2D)return
+ try{
+ const files=await roomReady()
+ for(const canvas of views){
+  if(!canvas.isConnected)continue
+  const role=canvas.dataset.person
+  paintRoom(canvas,role,files,kit,fittingSizes[role])
+  canvas.dataset.loaded='yes'
+ }
+ }catch{
+ roomFiles=null
+ for(const c of views)if(c.isConnected)c.parentElement.innerHTML='<button onclick="wardrobe()">场景图片暂未加载，点此重试 ↻</button>'
+ }
+}
+function paintRoom(canvas,role,photos,selection,measure){
+ const ctx=canvas.getContext('2d'),w=role==='woman',offset=w?768:0
+ const [j,t,b,a]=selection
+ const long=j===7,skirt=b===11
+ const sy=.895+(measure.cm-(w?166:178))*.0025,sx=sy*(1+(sizing.indexOf(measure.size)-2)*.064)
+ ctx.drawImage(photos[1],offset,0,768,1024,0,0,768,1024)
+ ctx.save();ctx.translate(-offset,0)
+ const clip=(d,k=0,color='',filter='none')=>{
+  ctx.save();ctx.clip(new Path2D(d),'evenodd');ctx.filter=filter
+  ctx.drawImage(photos[k],0,0);ctx.filter='none'
+  if(color){ctx.globalCompositeOperation='multiply';ctx.fillStyle=color;ctx.fillRect(0,0,1536,1024)}
+  ctx.restore()
+ }
+ const start=(x,y,mirror=false)=>{
+  ctx.save();ctx.translate(x,y)
+  ctx.save();ctx.scale(mirror?0.56:1,.18);const shadow=ctx.createRadialGradient(0,-40,0,0,-40,169);shadow.addColorStop(0,'#45230f48');shadow.addColorStop(1,'#45230f00');ctx.fillStyle=shadow;ctx.fillRect(-174,-211,349,349);ctx.restore()
+  ctx.scale(mirror?Math.min(1.015,sx):Math.min(1.115,sx),sy)
+  ctx.translate(-x,-y)
+ }
+ const end=()=>ctx.restore()
+ const navy='#344069',ink='#424247'
+ const suit=j===9?navy:j===0?'#c0c7ce':'#edd7b7'
+ const front=w?1139:370,back=w?1425:652
+ const jacket=w?'M1112 164Q1100 180 1035 197Q1019 231 1009 510L1047 504L1050 530Q1082 538 1090 509Q1120 457 1111 375Q1114 240 1112 164Z M1165 163L1244 200Q1258 233 1267 508L1232 504L1228 530Q1195 543 1184 486L1173 379Z':'M337 150L252 190Q222 252 238 507L274 501L284 526Q303 529 333 395L340 270Z M399 150L481 190Q504 225 503 504L465 498L457 525Q435 531 415 395L402 259Z'
+ const neck=w?'M1112 191Q1142 205 1168 191L1174 382Q1143 387 1111 383Z':'M337 171Q369 188 400 171L414 394Q375 401 333 395L341 285Z'
+ const hem=w?'M1112 381L1174 381Q1187 542 1228 530L1231 505L1266 508L1276 856L1190 881L1229 1004H1153L1155 881L1112 880L1119 1009H1050L1071 922L1080 880L1001 855L1040 578L1014 544L1014 506L1045 505L1050 530Q1111 552 1112 381Z':'M333 395L415 395Q438 549 459 523L465 499L498 506L494 556L472 575L510 853L435 881L487 1009H395L402 880L323 879L331 1009H257L287 880L230 856L268 572L241 530L241 508L275 501L284 526Q302 534 333 395Z'
+ const pants=w?'M1112 381L1174 381Q1185 534 1227 530L1228 577L1235 578L1220 936Q1194 943 1167 938L1138 562L1113 939L1057 932L1042 576L1052 582L1050 531Q1111 549 1112 381Z':'M333 395L415 395Q437 536 459 523L456 569L471 567L464 932H410L371 553L329 935L279 930L268 571L283 579L284 526Q307 531 333 395Z'
+ // Layer order keeps hands, waistlines, shoes and the rear view aligned.
+ // Left mirror. Reconstruct unoccupied wall and floor from a clean strip inside the same frame.
+ ctx.drawImage(photos[4],offset,0,196,1024,offset,0,196,1024)
+ ctx.drawImage(photos[4],offset+28,126,18,607,offset+29,126,145,607)
+ start(offset+103,705,true)
+ ctx.save();ctx.translate(offset,0)
+ const side=(d,k=4,shade='')=>{
+  ctx.save();ctx.clip(new Path2D(d));ctx.drawImage(photos[k],-offset,0)
+  if(shade){ctx.globalCompositeOperation='multiply';ctx.fillStyle=shade;ctx.fillRect(0,0,200,770)}
+  ctx.restore()
+ }
+ side('M41 129H163V716H41Z')
+ const sideJ=w?'M85 219L118 241Q157 290 158 387L153 434L138 436L135 431L114 437L61 433L68 377Q79 332 66 282Q69 246 85 219Z':'M78 213L112 233Q160 307 151 411L145 436L132 435L130 428L109 436L59 436L66 371L56 276Q60 237 78 213Z'
+ side(sideJ,4,suit)
+ if(!skirt)side(w?'M69 435L114 438L116 478L135 476L114 680L76 684L72 569L80 466Z':'M68 436L109 438L112 474L134 473L115 680L76 684L72 572L78 466Z',4,b===3?ink:'#ded1bb')
+ if(skirt){
+  ctx.save()
+  ctx.beginPath();ctx.moveTo(69,435);ctx.lineTo(137,435);ctx.lineTo(151,659);ctx.lineTo(51,659);ctx.closePath();ctx.clip()
+  ctx.drawImage(photos[5],offset+49,552,108,110,49,433,108,228);ctx.restore()
+  side('M52 641H156V713H52Z',5)
+  side('M107 438L134 427L141 468L114 479Z')
+ }
+ if(long)side('M70 232Q40 255 48 538L49 556H165L156 338L119 250Z',5)
+ if(a===10)side(w?'M68 237Q72 186 127 216Q169 264 163 350H144Q144 239 68 237Z':'M60 230Q58 177 130 214Q158 256 161 348H140Q140 238 60 230Z',5)
+ if(a===6)side(w?'M78 219Q96 216 118 238L119 246Q98 227 78 229Z':'M78 210Q96 208 114 228L115 239Q95 219 76 219Z',4,'#ac101c')
+ if(a===8)side('M75 682L113 679L145 687L153 703H75Z',skirt?5:4,'#282530')
+ ctx.restore();end()
+ start(back,w?724:726,true)
+ const backShape=w?'M1404 240L1406 219Q1378 160 1428 159Q1467 162 1460 201L1460 228L1443 241L1477 266L1497 456L1495 486L1473 493L1451 700L1478 709Q1485 730 1390 729L1374 461Q1350 290 1371 265Z':'M630 224L634 212Q605 161 651 151Q702 145 692 203L688 228L671 233L709 249L728 445L727 476L705 482L681 694L715 707L714 723L596 726L589 635L595 455Q560 273 602 253Z'
+ ctx.save()
+ if(skirt){ctx.beginPath();ctx.rect(0,0,1536,620);ctx.clip()}
+ clip(backShape);ctx.restore()
+ const rear=w?'M1402 239L1370 269L1369 456L1374 456V464H1474L1472 462L1495 455L1476 264L1442 239Z':'M633 222L586 264L589 445H593V456L704 458L703 450L727 445L708 248L663 221Z'
+ clip(rear,0,suit)
+ if(skirt)clip(w?'M1378 463H1473L1495 655L1442 664L1444 697L1479 720L1387 730L1390 662L1350 656Z':'M594 455H705L722 649L667 659L675 701L710 722L592 728L602 657L568 646Z',2)
+ else clip(w?'M1378 464H1471L1450 704L1417 704L1415 582L1413 696L1385 696Z':'M596 456H702L682 705H642L637 569L629 695L598 697L590 593Z',0,b===3?ink:'#ded1bb')
+ if(long)clip(w?'M1403 246L1370 267L1355 583H1492L1499 409L1477 270L1444 245Z':'M630 231L580 263L578 583H730L709 251L666 230Z',3)
+ if(a===6)clip(w?'M1414 234Q1432 226 1446 241L1444 249Q1431 238 1411 239Z':'M635 220Q656 213 674 226L673 233Q650 222 632 227Z',2)
+ if(a===10)clip(w?'M1393 259Q1398 204 1467 244V263Z':'M615 248Q636 184 691 225L696 252Z',3)
+ if(a===8&&skirt)clip(w?'M1391 700L1447 708L1474 714L1465 723L1390 720Z':'M600 698L640 704L694 714L695 722L600 717Z',2,'#29252b')
+ if(a===8&&!skirt)clip(w?'M1387 694L1412 694L1418 703L1451 700L1474 716L1470 724L1418 722L1418 716L1386 718Z':'M597 697L629 694L643 705L678 702L711 709L712 721L644 726L642 713L598 715Z',0,'#252428')
+ end()
+ start(front,998)
+ const body=w?'M1110 165L1110 149Q1060 97 1097 53Q1104 15 1145 23Q1182 25 1187 94L1170 161L1246 198Q1270 370 1268 510L1259 510Q1272 540 1235 584L1221 938L1227 998Q1196 1010 1169 1002L1138 603L1114 939L1105 1003Q1049 1010 1061 976L1070 940L1056 933L1041 580Q1012 558 1017 510L1009 510Q1013 309 1034 196Z':'M335 153L335 128Q281 53 344 16Q372 -5 411 32L421 70L401 127L401 155L484 188Q517 343 503 506L495 508Q500 546 472 571L465 930L486 980L481 1002L410 999L398 926L371 564L331 936L314 1001L261 1001L269 955L280 931L270 570Q241 549 245 510L236 510Q217 317 250 188Z'
+ ctx.save()
+ if(skirt){ctx.beginPath();ctx.rect(0,0,1536,762);ctx.clip()}
+ clip(body);ctx.restore()
+ if(skirt)clip(hem,2)
+ else clip(pants,0,b===3?ink:'#ded1bb')
+ clip(jacket,0,suit)
+ if(long){
+  clip(w?'M1114 167L1035 198L1001 502L1022 517L1021 737L1105 756L1111 365L1117 218Z M1165 169L1246 198L1275 505L1255 515L1258 740L1190 758L1172 375Z':'M335 159L247 193L223 512L245 519L249 738L326 753L330 380L334 220Z M400 155L487 194L510 512L496 521L489 737L417 753L413 386Z',3)
+ }
+ if(t===1)clip(neck,0,'#202c46')
+ if(t===2)clip(neck,0,'','brightness(1.06)')
+ if(t===4){
+  clip(neck,2)
+  // Keep the shirt placket but replace the photographed neck accessory.
+  clip(w?'M1112 161H1168L1176 244L1155 217L1142 251L1124 208L1109 207Z':'M336 144H400L406 238L387 216L372 246L351 205L331 195Z',0)
+  const x=w?1141:371,y=w?192:180
+  ctx.save();ctx.translate(x,y)
+  for(const dir of [-1,1]){
+   ctx.save();ctx.scale(dir,1);ctx.fillStyle='#f7f2ed';ctx.strokeStyle='#c6b7a9';ctx.lineWidth=1.7
+   ctx.fill(new Path2D('M0 9L30 -21L37 47L9 28L0 76Z'));ctx.stroke(new Path2D('M0 9L30 -21L37 47L9 28L0 76'));ctx.restore()
+  }ctx.restore()
+ }
+ if(t===5){
+  clip(neck,0,'#efd6ad')
+  ctx.save();ctx.clip(new Path2D(neck));ctx.fillStyle='#80562518'
+  for(let i=front-54;i<front+55;i+=4)ctx.fillRect(i,170,1.6,240)
+  ctx.restore()
+ }
+ if(a===6)clip(w?'M1114 157Q1136 184 1165 158L1166 182Q1182 200 1169 243L1152 219L1144 229L1145 192Q1113 191 1114 157Z':'M339 145Q368 170 398 145L399 174Q407 203 399 235L387 209L376 222L376 180Q341 181 339 145Z',2)
+ if(a===10)clip(w?'M1110 141Q1077 153 1079 192L1094 227L1100 512L1134 516L1131 242L1159 242L1151 542L1198 539L1193 224Q1221 173 1168 141Q1135 174 1110 141Z':'M336 126Q283 156 321 210L318 532L360 535L350 224L384 224L384 523L423 530L424 200Q457 158 400 126Q371 163 336 126Z',3)
+ if(a===8&&!skirt)clip(w?'M1072 938H1112L1107 981Q1088 1018 1061 990L1061 971Z M1168 942L1210 939L1224 982Q1224 1006 1196 1000L1170 975Z':'M286 931H328L316 977Q300 1007 265 989L271 959Z M409 934L453 930L480 973Q485 1007 447 992L410 966Z',0,'#202328')
+ if(skirt&&a===8){
+  clip(w?'M1059 978Q1090 984 1112 941L1107 982Q1084 1019 1060 989Z M1160 938Q1183 981 1223 977Q1225 1014 1183 992L1167 978Z':'M265 976Q297 987 325 940L322 971Q301 1009 266 991Z M404 940Q428 978 476 977Q480 1011 424 985L407 969Z',2,'#303038')
+ }
+ end();ctx.restore()
+}
+function roomZoom(){
+ sheet('试衣间 · 三面镜','<div class=wideRoom>'+lightPanel()+roomStage()+'<small>AI 试搭示意 · 款式、光线与比例仅供参考</small></div>')
+ renderRoom()
+}
 function wardrobe(){
+ const toolsOpen=!!document.querySelector(".bodyTools[open]")
  let b=briefs[bi],u=user(),total=kit.filter(Number.isInteger).length,met=b.slice(2,4).map(ids=>kit.some(p=>ids.includes(p))),score=met.filter(Boolean).length;
 
  const tabs=bins.map((_,k)=>'<button aria-pressed="'+(k===category&&!verdict)+'" onclick="category='+k+';verdict=false;wardrobe()">'+sections[k]+(kit[k]!=null?'<i>✓</i>':'')+'</button>').join('')
@@ -1549,7 +1775,7 @@ function wardrobe(){
  <div class="fittingHead"><h2>造型室 <i>Atelier</i></h2>${modelControls()}<button class=pill onclick="savedOnly()">我的心选　${u.saved.length}</button></div>
  <div class=briefs>${briefs.map((r,j)=>'<button class="'+(bi===j?'sel':'')+'" aria-pressed="'+(bi===j)+'" onclick="changeBrief('+j+')">'+r[0]+'</button>').join('')}</div>
  <div class=tryStage>
- <div class="stageArt ${modelView}" ondragover="event.preventDefault()" ondrop="dropItem(event)">${scenePhoto(({9:0,0:1,7:2})[kit[0]]??bi,modelView)}<div class=lampBar>${lightPanel()}</div><div class=selectedStrip>${kit.map((p,i)=>'<button aria-label="更换'+items[p][0]+'" onclick="category='+i+';verdict=false;wardrobe()">'+goods(p)+'</button>').join('')}</div><small>AI 场景参考 · 外套联动</small></div>
+ <div class="stageArt ${modelView}" ondragover="event.preventDefault()" ondrop="dropItem(event)"><div class=roomTop>${lightPanel()}${bodyTools()}</div><button class=zoomRoom aria-label="放大试衣间" onclick="roomZoom()">${roomStage()}</button><div class=selectedStrip>${kit.map((p,i)=>'<button aria-label="更换'+items[p][0]+'" onclick="category='+i+';verdict=false;wardrobe()">'+goods(p)+'</button>').join('')}</div><small>AI 试搭 · 侧面 · 正面 · 侧背面</small></div>
  <div class=styling>
  <div class=sceneCaption><i>Look 0${bi+1}</i><h2>${b[0]}</h2><p>${b[1]}</p></div>
  <div class=slots>${tabs}</div>
@@ -1558,7 +1784,9 @@ function wardrobe(){
 
  <div class=tryFoot><span role=status>${total?('已选 '+total+' 件'):'点选单品搭配'}</span><button onclick="kit=[];category=0;verdict=false;wardrobe()" ${total?'':'disabled'}>重置 ↺</button></div>
  </div></div>
- <div class=studioAfter>${photoLaunch()}${bookLink(true)}</div>${ribbon()}<small>单品及搭配为 AI 示意　/　模特展示相近外套，所选单品见下方缩略图。晚间为模拟暖光。</small></div>`,1)
+ <div class=studioAfter>${photoLaunch()}${bookLink(true)}</div>${ribbon()}<small>单品及搭配为 AI 示意　/　模拟光线与身形，非实际量体。内搭从正面观察，未选部位以基础款示意。</small></div>`,1) 
+ if(toolsOpen)document.querySelector('.bodyTools').open=true
+ renderRoom()
 }
 function saveLook(){user().saved=[...new Set([...user().saved,...kit])];save();savedOnly()}
 function savedOnly(){
