@@ -189,6 +189,7 @@ async function presentCard(opts){
   }catch(e){if(e.name!=='AbortError')toast('可以长按图片保存后再分享')}
  }
 }
+window.wowPresentCard=presentCard
 window.wowHomeCard=()=>{
  try{
   const [id,where,title,tip,colors]=stories[storyIndex]
