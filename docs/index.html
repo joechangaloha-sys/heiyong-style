@@ -141,7 +141,9 @@ header .wordmark:after{content:" STYLE";font:italic 13px Georgia;letter-spacing:
 .scarf:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 22%,var(--pop-c5191961,#7b163461) 50%,var(--pop-c51919,#7f1732) 95%)}
 .lookStudy.feature{margin:18px auto;width:min(100%,320px);height:auto;aspect-ratio:866/1420;background:var(--campaign) center/cover}
 .lookStudy:before{display:none}
-.lookStudy .pin0{left:69%;top:50%}.lookStudy .pin1{left:25%;top:72%}.lookStudy .pin2{left:55%;top:66%}
+.lookStudy .pin0{left:84%;top:50%;touch-action:manipulation}
+.lookStudy .pin0::before{content:"";position:absolute;inset:-7px;pointer-events:auto}
+.lookStudy .pin1{left:25%;top:72%}.lookStudy .pin2{left:55%;top:66%}
 .lookStudy .pin{width:40px;height:40px;background:var(--pop-113e26b3,#173354b3)}
 .lookStudy .hint{bottom:2%;padding:20px;font-size:14px}
 @media(max-width:760px){
