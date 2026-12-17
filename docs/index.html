@@ -1423,6 +1423,120 @@ body.watch #main .journal{height:calc(var(--screen) - var(--mast,0px) - 45px)}
  #main .personal .salon{width:100%}
  #main .personal .consult{width:85%}
 }
+#main .personal .salon{width:min(91%,1320px);height:94%;gap:clamp(32px,6vw,96px);grid-template-columns:minmax(0,1fr) minmax(354px,.96fr)}
+.styleCover{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:#674432;color:#fff9ea;isolation:isolate}
+.featureImage,.coverLink,.coverShot{position:absolute;inset:0;width:100%;height:100%;display:block}
+#main .styleCover .coverShot{object-fit:cover;object-position:center 10%}
+.coverLink:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#12080460,transparent 32%),linear-gradient(0deg,#1c0f08bd,transparent 45%)}
+.coverLink:focus-visible{outline-offset:-4px}
+.coverIndex,.coverCaption{position:absolute;left:6%;z-index:1;color:#fffaf3;text-shadow:0 1px 8px #1c10096b}
+.coverIndex{top:5%;font:italic 26px Georgia,serif}
+.coverIndex em{font:14px Georgia}
+.coverCaption{bottom:6%;text-align:left}
+.storyTones{display:flex;align-items:center;gap:4px}
+.storyTones i{width:15px;height:15px;border-radius:50%;border:1px solid #fff8}
+.storyTones small{color:inherit;font:13px system-ui;margin-left:7px}
+.coverCaption strong{display:block;font:500 clamp(26px,2.5vw,42px)/1.4 "Songti SC",serif;margin:8px 0}
+.seeEdit{font:15px system-ui}
+.coverNav{position:absolute;right:5%;bottom:6%;display:flex;gap:9px}
+.coverNav button{height:46px;width:46px;border-radius:50%;border:1px solid #fffe;background:#21130842;color:white;font:30px/1 Georgia;backdrop-filter:blur(12px);padding-bottom:4px}
+.coverNav button:hover{background:#fff4;text-decoration:none}
+#main .personal .consult{max-width:575px;min-width:0;justify-self:center}
+.hostLine{display:grid;grid-template-columns:62px 1fr;column-gap:14px;align-items:center;justify-items:start}
+.miniHost{display:block;position:relative;grid-row:1/3;width:100%;aspect-ratio:1;background:#d5c0ad url(host.jpg) center / cover;border-radius:50%}
+#main .hostLine .miniHost video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:70% 45%;border-radius:50%}
+.miniHost i{position:absolute;bottom:0;right:0;color:white;border:2px solid var(--paper);font:10px/20px system-ui;background:var(--brand);height:24px;width:24px;border-radius:50%}
+#main .hostLine .signature,#main .hostLine .welcomeTouch{display:block;position:static;color:var(--brand);font:600 15px system-ui;background:none;padding:0;height:auto;min-height:30px;letter-spacing:.05em;width:auto}
+#main .hostLine .welcomeTouch{font:13px system-ui;color:var(--deep);opacity:.85;letter-spacing:0}
+#main .hostLine .welcomeState{padding:0;border:0}
+#main .personal .consult h1{font-size:clamp(39px,4.5vw,72px);margin:clamp(12px,2.8vh,38px) 0 10px}
+.personal .starter{justify-content:flex-start;gap:17px}
+.personal .starter button{font-size:14px}
+.personal .starter button:last-child{margin-left:auto}
+.personal .shelf{margin-top:clamp(8px,3.5vh,40px)}
+.personal .shelf button{position:relative}
+.personal .consult small{font-size:12px;letter-spacing:.02em}
+.introPlayer video{display:block;width:100%;max-height:60dvh;object-fit:contain}
+dialog.sheet:has(.mixStudio){width:min(960px,96vw);max-height:94dvh;margin:auto;padding:24px clamp(20px,3vw,42px);overflow:auto;overscroll-behavior:contain}
+.mixStudio{display:grid;grid-template-columns:40% 1fr;gap:5%;margin-top:20px}
+.mixPhoto{position:relative;min-height:300px}
+.mixPhoto img{position:absolute;inset:0;object-fit:cover;object-position:center 12%;width:100%;height:100%}
+.mixPhoto>span{position:absolute;bottom:12px;left:12px;color:white;background:#25160ba8;padding:5px 10px;font:12px system-ui}
+.mixHeading,.mixActions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sheet .mixHeading h2{margin:0;font-size:clamp(23px,2vw,30px)}
+.mixPieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mixPieces button{background:#efe3d4;padding:8px 4px;color:#443128;font:14px/1.4 system-ui;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mixPieces b{color:var(--brand);font-size:13px;margin-top:auto}
+.mixPieces .swatchPic{display:block;height:clamp(92px,16vh,164px);width:100%}
+.mixActions{margin:12px 0}
+.mixActions button{font:15px system-ui;color:var(--brand);min-height:44px}
+.mixActions button:disabled{opacity:.6}
+.mixActions .mixSave{border-radius:40px;padding:0 18px;background:var(--brand);color:white}
+.sheet .mixDetails p{font:15px/1.55 system-ui;margin:10px 0}
+.sheet .mixDetails .lesson{margin:6px 0;padding:10px 0}
+.sheet .mixDetails .bookLink{margin:5px 0}
+@media(prefers-reduced-motion:no-preference){
+ .coverShot,.mixPieces svg{animation:sheetIn .32s ease-out}
+}
+@media(max-width:1040px){
+ #main .personal .salon{width:94%;gap:4%}
+ .personal .starter button{font-size:12px}
+ .personal .starter{gap:6px}
+}
+@media(min-width:761px) and (orientation:portrait){
+ #main .personal .salon{height:min(88%,68vw)}
+}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){
+ #main .personal .salon{width:100%;gap:0;height:100%;min-height:400px}
+ .styleCover{flex:1;min-height:114px}
+ #main .styleCover .coverShot{object-position:50% 2%}
+ .coverCaption{left:5%;bottom:14px}
+ .coverIndex{font-size:19px;top:14px;left:5%}
+ .coverCaption strong{font-size:24px;margin:3px 0}
+ .storyTones small,.seeEdit{font-size:12px}
+ .storyTones i{width:12px;height:12px}
+ .coverNav{bottom:14px;gap:6px}
+ .coverNav button{width:44px;height:44px}
+ #main .personal .consult{width:90%;padding:12px 0 7px}
+ .hostLine{grid-template-columns:40px auto 1fr;column-gap:9px}
+ .miniHost{grid-row:auto}
+ .miniHost i{line-height:14px;font-size:8px;width:18px;height:18px}
+ #main .hostLine .signature{font-size:13px;letter-spacing:0}
+ #main .hostLine .welcomeTouch{justify-self:end;font-size:11px;min-height:40px}
+ #main .personal .consult h1{font-size:min(9vw,42px);margin:6px 0}
+ .personal .consult p{margin:0 0 12px;font-size:14px}
+ .personal .starter button{font-size:min(3.35vw,14px)}
+ .personal .shelf{margin:0}
+ .personal .consult small{font-size:11px;margin-top:6px}
+ #main .personal .consult .atelier input{font-size:16px;padding:0}
+ #main .personal .consult .atelier button:last-child{width:55px}
+}
+@media(max-width:760px){
+ dialog.sheet:has(.mixStudio){width:100vw;margin:auto auto 0;padding:18px 5% calc(24px + env(safe-area-inset-bottom));max-height:96dvh}
+ .mixStudio{display:block;margin-top:12px}
+ .mixPhoto{display:none}
+ .mixPieces button{font-size:13px}
+ .mixHeading .lights button{font-size:12px}
+}
+@media(max-height:740px) and (max-width:760px){
+ .personal .consult p{display:none}
+ #main .personal .consult{padding:4px 0}
+ #main .personal .consult h1{margin:0 0 4px;font-size:30px}
+ .coverCaption strong{font-size:20px}
+ .storyTones{display:none}
+ #main .styleCover .coverShot{object-position:center 12%}
+ .coverLink:after{background:linear-gradient(90deg,#160b06ab,transparent 48%,#180b0745)}
+}
+@media(max-height:610px) and (max-width:600px){
+ .coverIndex,.personal .consult small{display:none}
+ #main .styleCover .coverShot{object-position:center 14%}
+ .hostLine{grid-template-columns:34px auto 1fr;gap:5px}
+ #main .personal .consult h1{font-size:27px}
+}
+#main .personal .coverNav button,#main .personal .miniHost i{display:grid;place-items:center;text-align:center;padding:0}
+#main .personal .coverNav button{padding-bottom:4px;text-decoration:none}
+#main .styleCover .coverShot{object-position:50% 1%}
+.sheet .mixStudio .lesson details{margin:8px 0;padding:0}
 </style><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" onclick="showChannels()"><strong>关注黑勇</strong><i aria-hidden="true"></i><span>抖音</span><span>微信视频号</span><span>小红书</span><em aria-hidden="true">↗</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -2039,18 +2153,23 @@ function coverNote(){styleAnswer(document.documentElement.getAttribute('data-moo
 function personal(){
  return `<section class="reel r0 personal" data-no="0">
  <div class="salon">
- <div class="portrait">
- <video class="welcomeFilm" src="welcome-7ec15121.mp4" muted playsinline webkit-playsinline preload="metadata" aria-label="黑勇 · 无声开场"></video>
- <button class="welcomeTouch" onclick="welcomeToggle()"><span>黑勇　/　无声开场 · 0:05</span><b class="welcomeState">播放开场</b></button>
+ <div class="styleCover" role="group" aria-label="本期造型">
+ <div class="featureImage" aria-live="polite">${storyCard()}</div>
+ <div class="coverNav"><button onclick="shiftStory(-1)" aria-label="上一套">‹</button><button onclick="shiftStory(1)" aria-label="下一套">›</button></div>
  </div>
  <div class="consult">
- <button class="signature" onclick="about()">黑勇　 /　 私人造型师　↗</button>
+ <div class="hostLine">
+ <button class="miniHost" onclick="greeting()" aria-label="放大播放黑勇无声开场">
+ <video class="welcomeFilm" src="welcome-7ec15121.mp4" muted playsinline webkit-playsinline preload="metadata"></video><i>▶</i></button>
+ <button class="signature" onclick="about()">黑勇 · 私人造型师　↗</button>
+ <button class="welcomeTouch" onclick="welcomeToggle()"><span class="welcomeState">播放</span> · 无声 0:05</button>
+ </div>
  <h1>今天，怎么穿？</h1>
- <p>拍一件衣服，或说说你准备去哪儿。</p>
+ <p>从衣橱里挑一件，搭出今天的一身。</p>
  <button class="dressMe" onclick="photoDesk()">${lensIcon} 拍衣服问搭配</button>
- ${askForm().replace(/<button type="button" class="lens".*?<\/button>/,'').replace('问黑勇 · 穿搭或今晚 03','说出我的问题').replace('>↗</button>','>提问</button>')}
- <div class="starter"><button onclick="styleAnswer(0)">驼色大衣怎么搭？</button><button onclick="compareCoats()">两件大衣怎么选？</button><button onclick="askStyle()">更多问题 ↗</button></div>
- <div class="shelf"><button onclick="openBook()">搭配手记</button><button onclick="jump(1)">▶ 看回放</button><button onclick="poll(0)">今日一题</button><button onclick="showCodes()">商品橱窗</button></div>
+ ${askForm().replace(/<button type="button" class="lens".*?<\/button>/,'').replace('问黑勇 · 穿搭或今晚 03','比如，明天见客户穿什么？').replace('>↗</button>','>提问</button>')}
+ <div class="starter"><button onclick="styleAnswer(starterId())">${starterLabel()}</button><button onclick="compareCoats()">两件大衣怎么选？</button><button onclick="askStyle()">更多问题 ↗</button></div>
+ <div class="shelf"><button onclick="openBook()">搭配手记</button><button onclick="jump(1)">穿搭回放</button><button onclick="poll(0)">今日一题</button><button onclick="showCodes()">商品橱窗</button></div>
  <small>依据黑勇视频整理 · AI 辅助搭配 · 非官方演示</small>
  </div></div></section>`
 }
@@ -2081,6 +2200,87 @@ function approvedNote(q){
 }
 const approvedAnswers=[]
 
+const stories=[
+ [0,'通勤','驼色与浅蓝','看领口的配色',['#b18058','#91acc4','#f7e8d5']],
+ [3,'周末','衬衫当夹克','看叠穿的层次',['#717050','#fcf7eb','#a2b7cb']],
+ [1,'晚餐','牛仔裤的夜场','看外套的长度',['#442d26','#f3e3cd','#8ba3b7']],
+ [2,'度假','海边一身白','看材质的对比',['#fffdf4','#f0e8d6','#c29554']]
+]
+let storyIndex=0
+const starterId=()=>[0,29,32,31][storyIndex]
+const starterLabel=()=>['驼色大衣怎么搭？','衬衫外套怎么搭？','牛仔裤配什么？','亚麻长裤怎么搭？'][storyIndex]
+const mixScene=ref=>stories.find(s=>s[0]===editions.indexOf(ref))[1]
+const featuredRow=()=>editions[stories[storyIndex][0]]
+function storyCard(){
+ const [id,where,title,tip,colors]=stories[storyIndex]
+ return `<button class="coverLink" onclick="beginRemix()" aria-label="${title}，试换单品">
+ <img fetchpriority="high" class="coverShot shot${id}" src="look-${id}.webp" alt="">
+ <span class="coverIndex">Look 0${storyIndex+1} <em> / 04</em></span>
+ <span class="coverCaption"><span class="storyTones">${colors.map(c=>'<i style="background:'+c+'"></i>').join('')}<small>${where}　·　AI 示意</small></span>
+ <strong>${title}</strong><span class="seeEdit">试换单品　↗</span></span></button>`
+}
+function shiftStory(step){
+ storyIndex=(storyIndex+step+stories.length)%stories.length
+ const cover=document.querySelector('.featureImage')
+ cover.innerHTML=storyCard()
+ document.querySelector('.starter button').textContent=starterLabel()
+}
+function setupStories(){
+ const cover=main.querySelector('.featureImage')
+ let start
+ cover.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ cover.ontouchend=e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){if(e.cancelable)e.preventDefault();shiftStory(dx<0?1:-1)}
+  start=null
+ }
+}
+function greeting(){
+ sheet('黑勇　/　无声开场','<div class="introPlayer"><video autoplay controls muted playsinline poster="host.jpg" src="welcome-7ec15121.mp4"></video><button class="bookLink" onclick="about()">看懂黑勇这身搭配 ↗</button><button class="outline" onclick="this.closest(\'dialog\').close();jump(1)">看完整讲解 ↗</button></div>')
+}
+function beginRemix(ref=featuredRow()){
+ const row=bookRows[ref]
+ currentFit={ref,parts:row.pieces.map(piecePart),remix:true}
+ paintRemix()
+}
+function paintRemix(){
+ const {ref,parts}=currentFit,r=bookRows[ref]
+ const changed=parts.some((p,i)=>p.name!==r.pieces[i][0])
+ const photo=editions.indexOf(ref)
+ sheet('试搭　/　LOOK 0'+(stories.findIndex(s=>s[0]===photo)+1),`<section class="mixStudio">
+ <div class="mixPhoto"><img src="look-${photo}.webp" alt="原搭配，AI 示意"><span>原搭配 · AI 示意</span></div>
+ <div class="mixDetails"><div class="mixHeading"><h2>${stories.find(s=>s[0]===photo)[2]}</h2>${lightPanel()}</div>
+ <p>点一件换款，预览下方配色变化。</p>
+ <div class="mixPieces">${parts.map((p,i)=>'<button onclick="cycleMix('+i+')" aria-label="替换'+esc(p.name)+'"><span class="swatchPic lit">'+drawPiece(p.art)+'</span><span>'+esc(p.name)+'</span><b>换一件 ↻</b></button>').join('')}</div>
+ <div class="mixActions"><button onclick="beginRemix(${ref})" disabled>恢复原搭配</button><button class="mixSave" onclick="storeFit(this,true)">♡ 存到本机衣橱</button></div>
+ <div class="lesson"><small>黑勇视频要点 · 原搭配</small><p>${r.lesson}</p>${videoEvidence(r)}</div>
+ <button class="bookLink" onclick="photoDesk()">拍我的衣服试搭 ↗</button>
+ <div class="checkFit"><small>点击后仅将单品名称、场合和相关视频要点发送给 DeepSeek。</small><button onclick="checkFit(this)">请 AI 点评这一套 ↗</button><div role="status"></div></div>
+ </div></section>`)
+ const reset=document.querySelector('.mixActions button')
+ reset.disabled=!changed
+}
+function cycleMix(i){
+ const f=currentFit,p=f.parts[i],r=bookRows[f.ref]
+ const stock=[r.pieces[i],...videoEdits.flatMap(v=>v[4])]
+ const options=stock.filter((t,j)=>kindCode(t[1])===p.kind&&stock.findIndex(x=>x[0]===t[0])===j&&
+  (p.kind!==6||t[1]==='bag')&&
+  (r.occasion!=='通勤'||!['tank','shorts','shortskirt','sandal'].includes(t[1]))&&
+  (f.ref!==5||!['skirt','shortskirt','tank'].includes(t[1])))
+ const next=options[(options.findIndex(t=>t[0]===p.name)+1)%options.length]
+ f.parts[i]=piecePart(next)
+ const b=document.querySelectorAll('.mixPieces button')[i]
+ b.querySelector('.swatchPic').innerHTML=drawPiece(next)
+ b.children[1].textContent=next[0]
+ b.setAttribute('aria-label','替换'+next[0])
+ const save=document.querySelector('.mixSave')
+ save.disabled=false;save.textContent='♡ 存到本机衣橱'
+ document.querySelector('.mixActions button').disabled=f.parts.every((x,k)=>x.name===r.pieces[k][0])
+ const result=document.querySelector('.mixStudio .checkFit [role=status]')
+ result.replaceWith(result.cloneNode(false))
+}
+
 function home(){
  pos=0;
  let m=main.querySelector('.stream');if(m){m.scrollTo({top:0,behavior:'smooth'});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)playWelcome(m.querySelector('.welcomeFilm'));return}
@@ -2099,7 +2299,7 @@ function home(){
  <button class=act onclick="poll(${j})">我来答 ${ico('play',true)}</button><button class=readText onclick="lessonText(${j})">看文字版</button>
  ${j?'<div class="wideOnly filmNav"><button onclick="jump('+(j-1)+')">↑ '+(j===1?'造型师':'上一段')+'</button>'+(j<4?'<button onclick="jump('+(j+1)+')">下一段 ↓</button>':'')+'</div>':''}
  </div><small class=fine>${j?'录播片段':'视频观点整理 · 非官方演示'}</small></div></section>`).join('')+'</div><div class="liveHead fullbleed"><button onclick="jump(0)">HEI <i>YONG</i> <i class=styleMark>STYLE</i></button><div class=headTools><button class=paletteSwitch aria-label="切换配色" title="切换配色" onclick="flipPalette()"><i></i><span>换色</span></button><button class=points onclick="ranks()">✳　'+pts(user())+' 分</button></div></div>',4)
- document.body.classList.add('watch');bar(0);prepareWelcome()
+ document.body.classList.add('watch');bar(0);prepareWelcome();setupStories()
  let root=main.querySelector('.stream');root.scrollTop=0
  observer=new IntersectionObserver(es=>{for(let e of es)if(e.isIntersecting&&e.intersectionRatio>.6)activate(e.target)},{root,threshold:[.6]})
  root.querySelectorAll('section').forEach(s=>observer.observe(s))
@@ -2107,7 +2307,7 @@ function home(){
 }
 function jump(n){main.querySelectorAll('.reel')[n]?.scrollIntoView({behavior:'smooth'})}
 function welcomeState(v,label){
- const b=v.parentElement?.querySelector('.welcomeTouch')
+ const b=v.closest('.hostLine')?.querySelector('.welcomeTouch')
  if(!b)return
  b.setAttribute('aria-label',label+' · 无声开场')
  b.querySelector('.welcomeState').textContent=label
@@ -2122,7 +2322,7 @@ function playWelcome(v){
 function welcomeToggle(){
  const v=main.querySelector('.welcomeFilm')
  if(!v)return
- if(v.readyState<2&&v.parentElement.querySelector('.welcomeState').textContent==='重新加载')v.load()
+ if(v.readyState<2&&v.closest('.hostLine').querySelector('.welcomeState').textContent==='重新加载')v.load()
  if(v.paused||v.ended||v.error)playWelcome(v)
  else v.pause()
 }
@@ -3266,7 +3466,7 @@ function restoreFit(i){
  const v=vault()
  if(i<0){if(closetPhotos.length&&!confirm('用已存衣橱替换本页选择？'))return;closetPhotos=v.photos;focusItem=0;return photoDesk()}
  const l=v.looks[i];if(!l)return
- currentFit=l.fit;useCase=l.useCase;stylePref=l.stylePref
+ currentFit=l.fit;if(currentFit.remix)return paintRemix();useCase=l.useCase;stylePref=l.stylePref
  closetPhotos=Array.from(new Map([...currentFit.parts.filter(p=>p.x).map(p=>p.x),...v.photos].map(x=>[x.image,x])).values()).slice(0,10)
  focusItem=0;paintFit()
 }
@@ -3274,7 +3474,7 @@ function vaultPanel(){
  const v=vault()
  return '<div class=vault>'+(!readingPhotos&&closetPhotos.some(x=>!x.demo)?'<button onclick="storeFit(this,false)">仅保存到这台设备　＋</button>':'')+
  (v.photos.length?'<button onclick="restoreFit(-1)">打开已存衣橱 · '+v.photos.length+' 件 ↗</button>':'')+
- v.looks.map(({fit,useCase},i)=>'<div><button onclick="restoreFit('+i+')">'+dayParts[useCase]+' · '+esc(fit.parts[0].name)+' ↗</button><button onclick="forgetVault('+i+')" aria-label="删除搭配 '+(i+1)+'">删除</button></div>').join('')+
+ v.looks.map(({fit,useCase},i)=>'<div><button onclick="restoreFit('+i+')">'+(fit.remix?mixScene(fit.ref):dayParts[useCase])+' · '+esc(fit.parts[0].name)+' ↗</button><button onclick="forgetVault('+i+')" aria-label="删除搭配 '+(i+1)+'">删除</button></div>').join('')+
  (v.photos.length||v.looks.length?'<button onclick="forgetVault(-1)">清除本机衣橱和搭配</button>':'')+'</div>'
 }
 function showChannels(fromShop=false){
@@ -3434,10 +3634,10 @@ function paintFit(){
 }
 async function checkFit(b){
  const out=b.nextElementSibling;b.disabled=true;out.textContent='正在查找相关讲解…'
- const query=dayParts[useCase]+'，'+cuts[stylePref]+'，保留第一件。'+currentFit.parts.map(x=>x.name).join('、')+'。这样搭配合适吗？'
+ const query=(currentFit.remix?mixScene(currentFit.ref)+'，':dayParts[useCase]+'，'+cuts[stylePref]+'，保留第一件。')+currentFit.parts.map(x=>x.name).join('、')+'。这样搭配合适吗？'
  try{
  const {reason,source}=await wardrobeApi('ask',{query:query.slice(0,100)})
- if(!reason||!out.isConnected)throw Error()
+ if(!reason||!out.isConnected||b.nextElementSibling!==out)throw Error()
  out.innerHTML='<p>AI 参考视频整理 · 非本人回复</p>'+esc(reason)+videoEvidence(source)+gapPanel();sourceHelp(out)
  }catch(e){out.textContent=e===422?'没有找到足够贴合这套衣服的讲解。':'暂时无法查询，请稍后再试。'}finally{b.disabled=false}
 }
