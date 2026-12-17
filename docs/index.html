@@ -1247,7 +1247,7 @@ dialog.sheet .fitBoard .fitTitle h2{font-size:clamp(20px,4.8vw,30px);margin:0}
 .bodyTools>div{padding:6px 0;border-top:1px solid var(--keyline);flex-wrap:wrap}
 .bodyTools input,.bodyTools select{width:74px;background:transparent;border:1px solid var(--keyline);border-radius:8px;min-height:40px;font:16px system-ui;padding:4px;color:var(--deep)}
 .mirrorSet{display:flex;gap:2px;justify-content:center;align-items:center;max-width:100%;overflow:hidden}
-.roomCanvas{background:#ecddc8;width:min(100%,41dvh);height:auto;aspect-ratio:3/4;display:block;min-width:0}
+.roomCanvas{background:#f6f4ef;width:min(100%,41dvh);height:auto;aspect-ratio:3/4;display:block;min-width:0}
 .roomCanvas:not([data-loaded]){opacity:.4}
 .mirrorSet.pair .roomCanvas{max-width:calc(50% - 1px)}
 .zoomRoom{display:block;position:relative;width:100%;cursor:zoom-in}
@@ -1616,7 +1616,7 @@ function modelControls(){
 const fittingSizes={man:{cm:178,size:'M'},woman:{cm:166,size:'M'}}
 const sizing=['XS','S','M','L','XL','XXL']
 const lensFor=()=>modelView==='pair'?['man','woman']:[modelView]
-const atelierImages=['0fe09e9e','b011394f','56179482','42870467','2b2584c2','5d804c87']
+const atelierImages=['0fe09e9e','4ab47bec','56179482','42870467','2b2584c2','5d804c87']
 let roomFiles
 function roomReady(){
  if(!roomFiles)roomFiles=Promise.all(atelierImages.map(async key=>{
@@ -1637,7 +1637,7 @@ function setBody(el){
  renderRoom()
 }
 function roomStage(){
- return '<div class="mirrorSet '+modelView+'">'+lensFor().map(role=>'<canvas class="lit roomCanvas" width=768 height=1024 data-person="'+role+'" role=img aria-label="'+(role==='man'?'男':'女')+'模特正面、侧面和背面"></canvas>').join('')+'</div>'
+ return '<div class="mirrorSet '+modelView+'">'+lensFor().map(role=>'<canvas class="lit roomCanvas" width=768 height=1024 data-person="'+role+'" role=img aria-label="'+(role==='man'?'男':'女')+'模特正面及左右两侧的背面镜像"></canvas>').join('')+'</div>'
 }
 async function renderRoom(){
  const views=[...document.querySelectorAll('.roomCanvas')]
@@ -1655,6 +1655,22 @@ async function renderRoom(){
  for(const c of views)if(c.isConnected)c.parentElement.innerHTML='<button onclick="wardrobe()">场景图片暂未加载，点此重试 ↻</button>'
  }
 }
+// Local silhouettes keep the three changing views independent of the room finishes.
+function silhouette(view,w,long,skirt,scarf){
+ if(view==='back'){
+ const head=w?'M1409 239L1414 222Q1382 177 1410 169Q1431 149 1455 178L1459 212L1452 227L1442 230L1439 247':'M634 224L635 210Q609 163 651 155Q674 152 690 171L687 198L688 210L682 227L668 225L665 233'
+ const right=w?'L1475 266Q1480 277 1492 452L1489 480L1472 487':'L707 251L725 444L719 470L705 476'
+ const below=w?(skirt?'L1490 650L1441 663L1440 698L1470 714L1470 720L1418 723L1413 716L1390 717L1396 660L1355 652L1378 466':'L1450 702L1473 715L1473 721L1418 724L1416 715L1388 716L1379 469'):(skirt?'L717 644L664 657L663 696L698 714L698 719L642 722L638 710L600 713L607 657L572 644L597 457':'L680 700L710 710L710 719L645 724L644 712L599 714L592 614L598 456')
+ const left=w?'L1371 457L1374 412Q1364 298 1373 270L1409 239Z':'L590 445Q568 267 599 252L634 224Z'
+ return head+right+below+left+(long?(w?' M1373 362L1471 361L1484 576L1366 576Z':' M596 355H703L715 571H586Z'):'')
+ }
+ const top=w?'M1114 166L1113 141L1102 120Q1087 109 1095 91Q1086 68 1105 48Q1109 18 1145 26Q1170 26 1177 57L1186 95L1174 114L1165 141L1165 165L1180 178L1243 201Q1262 297 1265 505L1256 505Q1262 558 1231 576':'M339 154L338 123L328 104L321 82Q302 48 344 19Q387 -4 413 43L414 72L406 98L398 120L398 154L480 191Q507 315 501 502L494 502Q496 554 466 566'
+ const bottom=w?(skirt?'L1270 849L1187 877L1186 936Q1237 992 1213 995Q1157 1000 1159 878H1110L1109 957Q1108 1003 1067 997Q1053 984 1086 934L1083 876L1006 851L1044 572':'L1219 934L1208 939L1222 981Q1225 1008 1183 994L1172 974L1166 935L1138 546L1111 936L1103 978Q1051 1029 1067 963L1078 938L1059 931L1044 574'):(skirt?'L505 848L434 878L433 938L472 974Q481 1003 439 991L407 975L404 878L321 878L322 956Q316 999 272 994Q257 985 291 942L289 878L234 851L270 567':'L463 927L452 933L479 975Q483 998 448 990L411 970L399 842L395 699L372 540L348 693L329 932L311 984Q258 1012 269 974L288 932L280 928L271 569')
+ const left=w?'Q1017 552 1020 506L1012 506Q1016 331 1037 199L1100 179Z':'Q246 550 248 505L240 505Q222 301 254 193L328 164Z'
+ const extra=long?(w?' M1041 558H1235L1253 734L1189 750L1186 723H1101V751L1029 737Z':' M269 543H469L485 731L419 747L417 717H324V748L255 734Z'):''
+ return top+bottom+left+extra+(scarf?(w?' M1083 193Q1093 124 1144 154Q1197 126 1203 200Z':' M306 193Q320 118 360 142Q415 110 433 192Z'):'')
+}
+
 function paintRoom(canvas,role,photos,selection,measure){
  const ctx=canvas.getContext('2d'),w=role==='woman',offset=w?768:0
  const [j,t,b,a]=selection
@@ -1669,8 +1685,8 @@ function paintRoom(canvas,role,photos,selection,measure){
   ctx.restore()
  }
  const start=(x,y,mirror=false)=>{
-  ctx.save();ctx.translate(x,y)
-  ctx.save();ctx.scale(mirror?0.56:1,.18);const shadow=ctx.createRadialGradient(0,-40,0,0,-40,169);shadow.addColorStop(0,'#45230f48');shadow.addColorStop(1,'#45230f00');ctx.fillStyle=shadow;ctx.fillRect(-174,-211,349,349);ctx.restore()
+  ctx.save();ctx.translate(mirror?offset+622:offset+384,y)
+  ctx.save();ctx.scale(mirror?0.48:.96,.13);const shadow=ctx.createRadialGradient(0,-40,0,0,-40,169);shadow.addColorStop(0,'#35251f62');shadow.addColorStop(1,'#45230f00');ctx.fillStyle=shadow;ctx.fillRect(-174,-211,349,349);ctx.restore()
   ctx.scale(mirror?Math.min(1.015,sx):Math.min(1.115,sx),sy)
   ctx.translate(-x,-y)
  }
@@ -1683,33 +1699,12 @@ function paintRoom(canvas,role,photos,selection,measure){
  const hem=w?'M1112 381L1174 381Q1187 542 1228 530L1231 505L1266 508L1276 856L1190 881L1229 1004H1153L1155 881L1112 880L1119 1009H1050L1071 922L1080 880L1001 855L1040 578L1014 544L1014 506L1045 505L1050 530Q1111 552 1112 381Z':'M333 395L415 395Q438 549 459 523L465 499L498 506L494 556L472 575L510 853L435 881L487 1009H395L402 880L323 879L331 1009H257L287 880L230 856L268 572L241 530L241 508L275 501L284 526Q302 534 333 395Z'
  const pants=w?'M1112 381L1174 381Q1185 534 1227 530L1228 577L1235 578L1220 936Q1194 943 1167 938L1138 562L1113 939L1057 932L1042 576L1052 582L1050 531Q1111 549 1112 381Z':'M333 395L415 395Q437 536 459 523L456 569L471 567L464 932H410L371 553L329 935L279 930L268 571L283 579L284 526Q307 531 333 395Z'
  // Layer order keeps hands, waistlines, shoes and the rear view aligned.
- // Left mirror. Reconstruct unoccupied wall and floor from a clean strip inside the same frame.
- ctx.drawImage(photos[4],offset,0,196,1024,offset,0,196,1024)
- ctx.drawImage(photos[4],offset+28,126,18,607,offset+29,126,145,607)
- start(offset+103,705,true)
- ctx.save();ctx.translate(offset,0)
- const side=(d,k=4,shade='')=>{
-  ctx.save();ctx.clip(new Path2D(d));ctx.drawImage(photos[k],-offset,0)
-  if(shade){ctx.globalCompositeOperation='multiply';ctx.fillStyle=shade;ctx.fillRect(0,0,200,770)}
-  ctx.restore()
- }
- side('M41 129H163V716H41Z')
- const sideJ=w?'M85 219L118 241Q157 290 158 387L153 434L138 436L135 431L114 437L61 433L68 377Q79 332 66 282Q69 246 85 219Z':'M78 213L112 233Q160 307 151 411L145 436L132 435L130 428L109 436L59 436L66 371L56 276Q60 237 78 213Z'
- side(sideJ,4,suit)
- if(!skirt)side(w?'M69 435L114 438L116 478L135 476L114 680L76 684L72 569L80 466Z':'M68 436L109 438L112 474L134 473L115 680L76 684L72 572L78 466Z',4,b===3?ink:'#ded1bb')
- if(skirt){
-  ctx.save()
-  ctx.beginPath();ctx.moveTo(69,435);ctx.lineTo(137,435);ctx.lineTo(151,659);ctx.lineTo(51,659);ctx.closePath();ctx.clip()
-  ctx.drawImage(photos[5],offset+49,552,108,110,49,433,108,228);ctx.restore()
-  side('M52 641H156V713H52Z',5)
-  side('M107 438L134 427L141 468L114 479Z')
- }
- if(long)side('M70 232Q40 255 48 538L49 556H165L156 338L119 250Z',5)
- if(a===10)side(w?'M68 237Q72 186 127 216Q169 264 163 350H144Q144 239 68 237Z':'M60 230Q58 177 130 214Q158 256 161 348H140Q140 238 60 230Z',5)
- if(a===6)side(w?'M78 219Q96 216 118 238L119 246Q98 227 78 229Z':'M78 210Q96 208 114 228L115 239Q95 219 76 219Z',4,'#ac101c')
- if(a===8)side('M75 682L113 679L145 687L153 703H75Z',skirt?5:4,'#282530')
- ctx.restore();end()
+ // Reuse the dressed rear view across the room centreline.
+ for(const leftMirror of [false,true]){
+ ctx.save()
+ if(leftMirror){ctx.translate(2*offset+768,0);ctx.scale(-1,1)}
  start(back,w?724:726,true)
+ ctx.clip(new Path2D(silhouette('back',w,long,skirt,a===10)))
  const backShape=w?'M1404 240L1406 219Q1378 160 1428 159Q1467 162 1460 201L1460 228L1443 241L1477 266L1497 456L1495 486L1473 493L1451 700L1478 709Q1485 730 1390 729L1374 461Q1350 290 1371 265Z':'M630 224L634 212Q605 161 651 151Q702 145 692 203L688 228L671 233L709 249L728 445L727 476L705 482L681 694L715 707L714 723L596 726L589 635L595 455Q560 273 602 253Z'
  ctx.save()
  if(skirt){ctx.beginPath();ctx.rect(0,0,1536,620);ctx.clip()}
@@ -1724,7 +1719,10 @@ function paintRoom(canvas,role,photos,selection,measure){
  if(a===8&&skirt)clip(w?'M1391 700L1447 708L1474 714L1465 723L1390 720Z':'M600 698L640 704L694 714L695 722L600 717Z',2,'#29252b')
  if(a===8&&!skirt)clip(w?'M1387 694L1412 694L1418 703L1451 700L1474 716L1470 724L1418 722L1418 716L1386 718Z':'M597 697L629 694L643 705L678 702L711 709L712 721L644 726L642 713L598 715Z',0,'#252428')
  end()
+ ctx.restore()
+ }
  start(front,998)
+ ctx.clip(new Path2D(silhouette('front',w,long,skirt,a===10)))
  const body=w?'M1110 165L1110 149Q1060 97 1097 53Q1104 15 1145 23Q1182 25 1187 94L1170 161L1246 198Q1270 370 1268 510L1259 510Q1272 540 1235 584L1221 938L1227 998Q1196 1010 1169 1002L1138 603L1114 939L1105 1003Q1049 1010 1061 976L1070 940L1056 933L1041 580Q1012 558 1017 510L1009 510Q1013 309 1034 196Z':'M335 153L335 128Q281 53 344 16Q372 -5 411 32L421 70L401 127L401 155L484 188Q517 343 503 506L495 508Q500 546 472 571L465 930L486 980L481 1002L410 999L398 926L371 564L331 936L314 1001L261 1001L269 955L280 931L270 570Q241 549 245 510L236 510Q217 317 250 188Z'
  ctx.save()
  if(skirt){ctx.beginPath();ctx.rect(0,0,1536,762);ctx.clip()}
@@ -1775,7 +1773,7 @@ function wardrobe(){
  <div class="fittingHead"><h2>造型室 <i>Atelier</i></h2>${modelControls()}<button class=pill onclick="savedOnly()">我的心选　${u.saved.length}</button></div>
  <div class=briefs>${briefs.map((r,j)=>'<button class="'+(bi===j?'sel':'')+'" aria-pressed="'+(bi===j)+'" onclick="changeBrief('+j+')">'+r[0]+'</button>').join('')}</div>
  <div class=tryStage>
- <div class="stageArt ${modelView}" ondragover="event.preventDefault()" ondrop="dropItem(event)"><div class=roomTop>${lightPanel()}${bodyTools()}</div><button class=zoomRoom aria-label="放大试衣间" onclick="roomZoom()">${roomStage()}</button><div class=selectedStrip>${kit.map((p,i)=>'<button aria-label="更换'+items[p][0]+'" onclick="category='+i+';verdict=false;wardrobe()">'+goods(p)+'</button>').join('')}</div><small>AI 试搭 · 侧面 · 正面 · 侧背面</small></div>
+ <div class="stageArt ${modelView}" ondragover="event.preventDefault()" ondrop="dropItem(event)"><div class=roomTop>${lightPanel()}${bodyTools()}</div><button class=zoomRoom aria-label="放大试衣间" onclick="roomZoom()">${roomStage()}</button><div class=selectedStrip>${kit.map((p,i)=>'<button aria-label="更换'+items[p][0]+'" onclick="category='+i+';verdict=false;wardrobe()">'+goods(p)+'</button>').join('')}</div><small>AI 试搭 · 背面镜像 · 正面 · 背面镜像</small></div>
  <div class=styling>
  <div class=sceneCaption><i>Look 0${bi+1}</i><h2>${b[0]}</h2><p>${b[1]}</p></div>
  <div class=slots>${tabs}</div>
