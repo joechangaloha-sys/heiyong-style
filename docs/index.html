@@ -1675,7 +1675,9 @@ function paintRoom(canvas,role,photos,selection,measure){
  const ctx=canvas.getContext('2d'),w=role==='woman',offset=w?768:0
  const [j,t,b,a]=selection
  const long=j===7,skirt=b===11
- const sy=.895+(measure.cm-(w?166:178))*.0025,sx=sy*(1+(sizing.indexOf(measure.size)-2)*.064)
+ const sy=.895+(measure.cm-(w?166:178))*.0025,step=sizing.indexOf(measure.size)-2
+ // Reserve room for every size at both height limits.
+ const sx=.895+(sy-.895)*.45+step*.052, reflectedWidth=.875+(sy-.895)*.25+step*.041
  ctx.drawImage(photos[1],offset,0,768,1024,0,0,768,1024)
  ctx.save();ctx.translate(-offset,0)
  const clip=(d,k=0,color='',filter='none')=>{
@@ -1687,7 +1689,7 @@ function paintRoom(canvas,role,photos,selection,measure){
  const start=(x,y,mirror=false)=>{
   ctx.save();ctx.translate(mirror?offset+622:offset+384,y)
   ctx.save();ctx.scale(mirror?0.48:.96,.13);const shadow=ctx.createRadialGradient(0,-40,0,0,-40,169);shadow.addColorStop(0,'#35251f62');shadow.addColorStop(1,'#45230f00');ctx.fillStyle=shadow;ctx.fillRect(-174,-211,349,349);ctx.restore()
-  ctx.scale(mirror?Math.min(1.015,sx):Math.min(1.115,sx),sy)
+  ctx.scale(mirror?reflectedWidth:sx,sy)
   ctx.translate(-x,-y)
  }
  const end=()=>ctx.restore()
