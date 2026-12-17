@@ -300,3 +300,92 @@ header .headTools .pkNav[aria-current],header .headTools .pkNav:hover{color:var(
  .pkFine .pkPhoneHelp{display:block}
 }
 .pkPhoneHelp{display:none;margin-bottom:6px}
+
+/* ---------- 最新视频 latest clips (clips.js) ---------- */
+.clipsReel{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;background:var(--paper);color:var(--deep);box-sizing:border-box;overflow:hidden}
+.clWrap{width:100%;padding:clamp(14px,3dvh,32px) max(4.5vw,calc((100vw - 1320px) / 2));box-sizing:border-box;display:flex;flex-direction:column;max-height:100%}
+.clHead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(12px,2.6dvh,28px)}
+.clHead .eyebrow{letter-spacing:.22em;font-size:12px;color:var(--berry)}
+.clHead h2{font:500 clamp(28px,3.4vw,52px)/1.15 var(--serif,serif);margin:6px 0 8px}
+.clHead p{margin:0;opacity:.75;font-size:14px;line-height:1.6}
+.clHeadActs{display:flex;gap:18px;flex:none}
+.clHeadActs button{color:var(--brand);font-weight:600;font-size:14px;white-space:nowrap}
+.clRow{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,19vw,260px);gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;overscroll-behavior-x:contain}
+.clRow::-webkit-scrollbar{display:none}
+.clCard{display:flex;flex-direction:column;scroll-snap-align:start;background:var(--paper);box-shadow:0 0 0 1px var(--keyline);border-radius:4px;overflow:hidden;text-align:left;color:var(--deep);text-decoration:none}
+.clCard:hover{box-shadow:0 0 0 1px var(--brand)}
+.clArt{position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:3px;padding:16px 12px 12px;aspect-ratio:3/4;max-height:38dvh;background:color-mix(in srgb,var(--pk,#c99759) 16%,var(--paper))}
+.clArt span{height:100%}.clArt svg{width:100%;height:100%;filter:drop-shadow(0 5px 7px #3a271a22)}
+.clPoster{display:block;padding:0;background:#1c1a18}
+.clPoster img{width:100%;height:100%;object-fit:cover;display:block}
+.clPoster b{position:absolute;left:10px;top:10px;font:500 12px system-ui;color:#fff;background:#241811a6;border-radius:14px;padding:5px 10px}
+.clBands{display:flex;flex-direction:column;padding:0;gap:0}
+.clBands i{flex:1}
+.clBands em{position:absolute;left:12px;bottom:12px;font:500 12px system-ui;font-style:normal;background:#fffdf6e0;color:var(--deep);padding:4px 10px;border-radius:12px}
+.clBody{display:flex;flex-direction:column;gap:5px;padding:12px 14px 14px;flex:1}
+.clBody small{font-size:12px;color:var(--berry);letter-spacing:.04em}
+.clNew{display:inline-block;background:var(--brand);color:var(--paper);font-size:11px;padding:1px 7px;border-radius:9px;margin-right:6px;font-weight:600}
+.clBody strong{font:500 17px/1.35 var(--serif,serif)}
+.clBody>span{font-size:13px;line-height:1.55;opacity:.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clBody em{margin-top:auto;padding-top:6px;font-style:normal;font-size:13px;font-weight:600;color:var(--brand)}
+.clNav{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.clNav button{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--keyline);color:var(--deep);font-size:16px}
+.clNav button:hover{box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand)}
+.clFine{display:block;margin-top:8px;font-size:11px;opacity:.55;text-align:center}
+#main .journal .filmNav .clDown{font-size:14px;min-height:44px}
+.clAll ol{list-style:none;padding:0;margin:12px 0 0}
+.clAll li a{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--keyline);color:var(--deep);text-decoration:none}
+.clAll time{font-size:13px;color:var(--berry)}
+.clAll strong{display:block;font:500 16px/1.4 var(--serif,serif)}
+.clAll small{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.clAll b{color:var(--brand)}
+.clAll .clYear{font:italic 18px Georgia;color:var(--berry);padding:18px 0 4px}
+@media(max-width:760px){
+ .clipsReel{align-items:flex-start}
+ .clWrap{padding:22px 0 18px}
+ .clHead{flex-direction:column;align-items:flex-start;gap:10px;padding:0 20px}
+ .clHead h2{font-size:28px}
+ .clRow{grid-auto-columns:62%;padding:2px 20px 6px;scroll-padding-left:20px}
+ .clArt{max-height:30dvh}
+ .clNav{display:none}
+ .clFine{padding:0 20px}
+}
+
+/* ---------- 我的衣橱 as a page, not a pop-up (photoDesk -> deskSheet) ---------- */
+.deskPage{width:min(100%,540px);max-width:100vw;margin:auto auto 0;border-radius:25px 25px 0 0;background:#fcfbf8;color:#171615;padding:28px 22px calc(29px + env(safe-area-inset-bottom));max-height:89dvh;animation:rise .25s;overscroll-behavior:contain}
+.deskPage{background:#fff6eb;color:var(--pop-113e26,#142c52)}
+@media(min-width:761px){.deskPage{width:min(760px,86vw);max-height:86dvh;margin:auto;border-radius:18px;padding:36px 48px}}
+html body:not(.watch),html body header,html .watch header,html .deskPage{background:var(--paper);color:var(--deep)}
+.deskPage .styleNote,.deskPage .close,.sheet .pickLive,.sheet .displayPiece,.watchSource{background:var(--blend);color:var(--deep)}
+#main :is(.quizBody,.panel,.styling,.profile,.hunt,.end) h2,.deskPage h2{font-family:var(--serif);font-weight:500;line-height:1.35}
+#main :is(.primary,.outline),.deskPage :is(.primary,.outline,.photoActions label,.photoActions button,select,textarea,.outfit,.flatlay,.pieceRow,.displayPiece,.pickLive){border-radius:2px;box-shadow:none}
+html body .deskPage{background:var(--paper);color:var(--deep);border:0;border-top:3px solid var(--brand);border-radius:0;padding:clamp(20px,3vw,42px);padding-bottom:max(28px,env(safe-area-inset-bottom));max-height:90dvh;overflow:auto}
+.deskPage>small:first-of-type{display:block;padding:7px 40px 17px 0;border-bottom:1px solid var(--keyline);letter-spacing:.12em;color:var(--brand);margin-bottom:17px}
+.deskPage .close{min-width:44px;min-height:44px}
+.deskPage .styleNote{background:none;color:var(--deep);padding-inline:0}
+.deskPage .styleNote p{line-height:1.95;font-size:16px}
+.deskPage .styleNote .echo{color:var(--berry)}
+.deskPage .faqTopics button{border-radius:0;min-height:44px}
+.deskPage #faqList button{border:0;border-bottom:1px solid var(--keyline);border-radius:0;background:none;color:var(--deep);text-align:left;min-height:48px}
+.deskPage #faqList button:hover{color:var(--berry)}
+.deskPage:has(.invitation){width:min(100%,510px);margin:auto;max-height:94dvh}
+.deskPage .invitation h2{font-size:clamp(18px,5.4vw,26px);margin:10px 0}
+.deskPage .invitation p{font-size:14px;line-height:1.6;margin:10px 0}
+#main .sourceHelp,.deskPage .sourceHelp{font:14px/1.6 system-ui;color:var(--deep);margin:6px 0;text-align:left}
+html body .deskPage:has(.editBook){width:min(960px,100%);max-width:100%;max-height:93dvh}
+.deskPage .storyDetail.styleNote{padding:0;margin-bottom:14px}
+.deskPage{width:min(970px,96vw);max-height:94dvh;margin:auto;box-sizing:border-box;padding:26px clamp(20px,3.5vw,46px);overflow:auto;overscroll-behavior:contain}
+.deskPage :is(.singleDesk,.fitBoard) h2{font:500 clamp(24px,2.65vw,38px)/1.35 var(--serif);margin:0 0 10px}
+.deskPage .singleDesk p{font:400 14px/1.6 system-ui;margin:8px 0}
+.deskPage .goFit,.codePage .pickCode{font:500 17px system-ui;width:100%;border-radius:60px;display:grid;place-items:center;min-height:50px;background:var(--brand);color:white}
+@media(max-width:760px){.deskPage{width:100vw;margin:auto auto 0;padding:20px 5vw calc(22px + env(safe-area-inset-bottom));max-height:96dvh}}
+.deskPage .singleDesk .sampleHelp,.deskPage .singleDesk .notice{color:var(--deep);font-size:13px}
+.deskPage .singleDesk .photoActions label{border-radius:45px}
+.deskPage .singleDesk .pieceRow{gap:7px}
+.deskPage .fitBoard .fitTitle h2{font-size:clamp(20px,4.8vw,30px);margin:0}
+.deskPage:has(.mixStudio){width:min(960px,96vw);max-height:94dvh;margin:auto;padding:24px clamp(20px,3vw,42px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:760px){.deskPage:has(.mixStudio){width:100vw;margin:auto auto 0;padding:18px 5% calc(24px + env(safe-area-inset-bottom));max-height:96dvh}}
+html body #main .deskPage{width:min(1000px,100%);max-width:none;max-height:none;overflow:visible;margin:0 auto;border:0;border-radius:0;box-shadow:none;animation:none;background:transparent;padding:clamp(18px,3vw,40px) clamp(16px,4vw,48px) 48px;box-sizing:border-box}
+#main .deskPage>.close{display:none}
+#main .deskPage>small:first-of-type{padding-right:0}
+.clBands{align-items:stretch}

@@ -1596,7 +1596,7 @@ dialog.sheet:has(.mixStudio){width:min(960px,96vw);max-height:94dvh;margin:auto;
  #main .personal .consult .hostLine .welcomeTouch{min-height:34px}
  #main .personal .consult .hostLine .miniHost{width:32px}
 }
-</style><link rel="stylesheet" href="wow.css?v=7"><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" aria-label="关注黑勇：抖音、微信视频号、小红书" onclick="showChannels()"><strong>关注黑勇</strong><em aria-hidden="true">↗︎</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
+</style><link rel="stylesheet" href="wow.css?v=8"><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" aria-label="关注黑勇：抖音、微信视频号、小红书" onclick="showChannels()"><strong>关注黑勇</strong><em aria-hidden="true">↗︎</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
 function applyPalette(warm){
@@ -1770,7 +1770,7 @@ function trackTab(n){
  tabIndex=n
 }
 window.addEventListener('popstate',e=>{
- const draw=[magazine,wardrobe,ranks,gifts,home][e.state?.hyTab]
+ const draw=[magazine,wardrobe,ranks,gifts,home,()=>photoDesk()][e.state?.hyTab]
  if(!draw)return
  returning=true
  try{document.querySelectorAll('dialog[open]').forEach(d=>d.close());draw()}finally{returning=false}
@@ -2899,7 +2899,7 @@ async function intake(el){
  }
  if(token!==photoEpoch)return
  readingPhotos=false
- if(document.querySelector('dialog[open] .photoDesk'))photoDesk([fail?fail+' 张无法读取，请换用 24 MB 以内的 JPG 或 PNG。':'',files.length>space?'最多选十件。':''].join(''))
+ if(document.querySelector('#main .photoDesk,dialog[open] .photoDesk'))photoDesk([fail?fail+' 张无法读取，请换用 24 MB 以内的 JPG 或 PNG。':'',files.length>space?'最多选十件。':''].join(''))
 }
 function resetPieces(){focusItem=0;occasionNote='';photoEpoch++;closetPhotos=[];readingPhotos=false;closetMood=[1,0,2][useCase];photoDesk()}
 function sampleGarment(e,i){
@@ -2940,12 +2940,22 @@ function needed(){
  return a.includes(1)?'还差一件下装。':a.includes(2)?'还差一件上衣。':'再选一件上衣和一件下装，或一条连衣裙。'
 }
 const pickList=(a,value)=>a.map((s,j)=>'<option value="'+j+'" '+(value===j?'selected':'')+'>'+s+'</option>').join('')
+function deskSheet(title,body){
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close())
+ const html='<small>HEI YONG　 /　'+title+'</small>'+body
+ let page=main.querySelector('.deskPage')
+ if(page)page.innerHTML=html
+ else{show('<div class="deskPage sheet">'+html+'</div>',5);page=main.querySelector('.deskPage')}
+ sourceHelp(page)
+ bar(2)
+ document.querySelectorAll('header nav button').forEach((b,i)=>{b.className=i===2?'on':'';if(i===2)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
+}
 function photoDesk(note=''){
  let a=closetPhotos
  if(!a.length&&!document.querySelector('.singleDesk'))slotStart=Date.now()
  trackFirst(false)
  if(!a[focusItem])focusItem=0
- sheet('我的衣橱',`<div class="photoDesk singleDesk ${a.length?'hasPics':'noPics'}"><section>${a.length?'':entry()}<div><h2>${a.length?'选好主角，搭一身。':'拍一件，看看怎么搭'}</h2>
+ deskSheet('我的衣橱',`<div class="photoDesk singleDesk ${a.length?'hasPics':'noPics'}"><section>${a.length?'':entry()}<div><h2>${a.length?'选好主角，搭一身。':'拍一件，看看怎么搭'}</h2>
  <p>一张照片就能开始。最多十件，未保存的照片刷新后清空。</p>
  <div class=photoActions>${a.length<10?`<label>${lensIcon} 拍照<input type=file accept="image/*" capture="environment" onchange="intake(this)" ${readingPhotos?'disabled':''}></label><label>从相册选<input type=file accept="image/*" multiple onchange="intake(this)" ${readingPhotos?'disabled':''}></label>`:''}${a.length?'<button onclick="resetPieces()">清空本页</button>':''}</div>
  ${a.length?'':controls()}<div class=aiArea>${readingPhotos?'':deskAI(a)}</div>
@@ -3596,10 +3606,10 @@ function byCode(str){
  }focusItem=closetPhotos.findIndex(x=>x.image===like.image);photoDesk()}
 }
 async function useSample(pid,live=false){
- const token=photoEpoch,origin=document.querySelector('dialog[open]')?.firstElementChild
+ const token=photoEpoch,origin=document.querySelector('dialog[open]')?.firstElementChild||document.querySelector('#main .deskPage .photoDesk')
  try{
   const img=new Image();img.src=sampleSprite;await img.decode()
-  if(token!==photoEpoch||!origin?.isConnected||!origin.closest('dialog[open]'))return
+  if(token!==photoEpoch||!origin?.isConnected||!origin.closest('dialog[open],#main'))return
   const c=document.createElement('canvas');c.width=c.height=356
   c.getContext('2d').drawImage(img,220*(pid%4)+2,220*Math.floor(pid/4)+2,216,216,0,0,356,356)
   const [kind,color,sub]=sampleInfo[pid]
@@ -3741,4 +3751,4 @@ function trackFirst(saved){
  }catch{}
 }
 
-if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><script src="wow.js?v=3" defer></script><script src="season.js?v=2" defer></script><script src="closet.js?v=1" defer></script></html>
+if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><script src="wow.js?v=3" defer></script><script src="season.js?v=2" defer></script><script src="closet.js?v=1" defer></script><script src="clips.js?v=1" defer></script></html>
