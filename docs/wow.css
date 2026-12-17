@@ -1,0 +1,90 @@
+/* WOW layer · motion, feedback and share cards on top of index.html.
+   Everything animated is gated on html.wow, which wow.js only sets when
+   the visitor has not asked for reduced motion. */
+
+/* Hero: slow push-in, cross-fade between looks, palette dots arrive in turn */
+.wow #main .styleCover .coverShot{animation:sheetIn .32s ease-out,wowKen 9s cubic-bezier(.2,.6,.2,1) both}
+@keyframes wowKen{from{scale:1.075}to{scale:1}}
+.styleCover .wowGhost{z-index:0;pointer-events:none;transition:opacity .85s ease}
+.styleCover .wowGhost.out{opacity:0}
+.wow .styleCover .storyTones i{animation:wowDot .5s cubic-bezier(.3,1.6,.5,1) both}
+.wow .styleCover .storyTones i:nth-child(2){animation-delay:.12s}
+.wow .styleCover .storyTones i:nth-child(3){animation-delay:.24s}
+@keyframes wowDot{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+.wow .styleCover .coverCaption strong{animation:wowRise .7s .18s ease-out both}
+@keyframes wowRise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+
+/* Film headlines rise in when their section scrolls into view */
+.wow .reel:not(.r0) .copyLive>*{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),color .2s,background .25s}
+.wow .reel:not(.r0) .copyLive:not(.wowIn)>*{opacity:0;translate:0 18px}
+.wow .reel .copyLive>*:nth-child(2){transition-delay:.08s}
+.wow .reel .copyLive>*:nth-child(3){transition-delay:.16s}
+.wow .reel .copyLive>*:nth-child(4){transition-delay:.24s}
+.wow .reel .copyLive>*:nth-child(n+5){transition-delay:.32s}
+.filmPlate video{background:#1c1a18}
+
+/* Quiz: one neutral colour for every option, then show right / wrong */
+.sheet .pickLive:nth-child(odd){background:var(--blend)}
+.sheet .pickLive{transition:background .3s,color .3s,box-shadow .3s,opacity .3s}
+.sheet .pickLive:disabled{cursor:default}
+.sheet .pickLive.wowRight{background:#e3efe2;color:#1f4d2b;box-shadow:inset 0 0 0 2px #3f8a55}
+.sheet .pickLive.wowWrong{background:#f6e1dc;color:#7a2418;box-shadow:inset 0 0 0 2px #c0462f}
+.sheet .pickLive.wowRight:after{content:'✓';margin-left:auto;font-weight:700}
+.sheet .pickLive.wowWrong:after{content:'×';margin-left:auto;font-weight:700}
+.sheet .pickLive:disabled:not(.wowRight):not(.wowWrong){opacity:.55}
+.wow .sheet .pickLive.wowRight{animation:wowNod .45s ease}
+.wow .sheet .pickLive.wowWrong{animation:wowShake .4s ease}
+@keyframes wowNod{50%{scale:1.03}}
+@keyframes wowShake{25%{translate:-6px 0}75%{translate:6px 0}}
+
+/* Points, level-ups and streak */
+.wow #player.wowPop{animation:wowPop .55s cubic-bezier(.3,1.7,.5,1)}
+@keyframes wowPop{40%{scale:1.18}}
+.wowPlus{position:fixed;z-index:1001;font:700 15px/1 system-ui;color:var(--berry,#8a2f22);pointer-events:none;animation:wowFloat 1.2s ease-out forwards}
+@keyframes wowFloat{from{opacity:0;translate:0 6px}20%{opacity:1}to{opacity:0;translate:0 -34px}}
+#wowStreak{font:600 12px/1 system-ui;letter-spacing:.04em;padding:5px 9px;border-radius:20px;background:var(--blend,#f3e5d3);color:var(--deep,#5a2a1f);white-space:nowrap}
+#wowStreak b{font-size:13px}
+.wowToast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:1002;translate:-50% 20px;opacity:0;transition:opacity .35s,translate .35s;background:#1c1a18;color:#fbf7ed;padding:14px 22px;border-radius:14px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 34px #0004;font-size:14px;max-width:90vw}
+.wowToast.on{opacity:1;translate:-50% 0}
+.wowToast b{font:600 16px var(--serif,serif)}
+.wowToast button{color:#f3c9a9;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:761px){.wowToast{bottom:40px}}
+
+/* Dressing room: light sweep across the mirrors on every swap,
+   a lamp fade when the light changes, confetti when the look is complete */
+.mirrorSet{position:relative}
+.wow .mirrorSet.wowSwap canvas{animation:wowCanvas .5s ease-out}
+@keyframes wowCanvas{from{opacity:.35;filter:blur(3px)}to{opacity:1;filter:none}}
+.wow .mirrorSet.wowSwap:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff8c 50%,transparent 65%) no-repeat;background-size:250% 100%;animation:wowSweep 1s ease-out forwards}
+@keyframes wowSweep{from{background-position:120% 0}to{background-position:-30% 0}}
+.wow .stageArt{position:relative}
+.wow .stageArt.wowLamp:before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;animation:wowLamp .9s ease-out forwards;background:radial-gradient(circle at 50% 18%,#ffe7b866,#1a120c99 70%)}
+.wow .stageArt.wowLamp.day:before{background:radial-gradient(circle at 50% 18%,#fffdf5dd,#fff7e655 70%)}
+@keyframes wowLamp{from{opacity:1}to{opacity:0}}
+.wowConfetti{position:fixed;inset:0;pointer-events:none;z-index:1001;overflow:hidden}
+.wowConfetti i{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;animation:wowFall 1.9s cubic-bezier(.25,.6,.4,1) forwards}
+@keyframes wowFall{to{translate:var(--dx) 105vh;rotate:var(--r)}}
+.wowCardBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 4px;padding:13px 18px;border-radius:60px;background:var(--berry,#7a2e22);color:#fff;font-weight:600}
+.wowCardBtn:hover{filter:brightness(1.08)}
+.styleCover .wowCardHome{position:absolute;top:16px;right:16px;z-index:3;padding:7px 13px;border-radius:30px;background:#fbf7edde;color:#3a2a22;font:600 12px/1.2 system-ui;letter-spacing:.04em;backdrop-filter:blur(6px)}
+
+/* Share card sheet */
+.wowCard{text-align:center}
+.wowCard img{width:min(100%,420px);margin:14px auto;border-radius:6px;box-shadow:0 10px 30px #0002}
+.wowCard p{opacity:.75;font-size:14px}
+.wowCard .wowRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.wowCard .wowRow a,.wowCard .wowRow button{padding:11px 22px;border-radius:40px;border:1px solid currentColor;font-weight:600;text-decoration:none;color:inherit}
+.wowCard .wowRow a{background:var(--berry,#7a2e22);border-color:var(--berry,#7a2e22);color:#fff}
+
+/* Style profile on 我的 */
+.wowProfile .wowSwatches{display:flex;gap:10px;margin:14px 0 6px}
+.wowProfile .wowSwatches i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.wow .wowProfile .wowSwatches i{animation:wowDot .5s cubic-bezier(.3,1.6,.5,1) both}
+.wow .wowProfile .wowSwatches i:nth-child(2){animation-delay:.1s}
+.wow .wowProfile .wowSwatches i:nth-child(3){animation-delay:.2s}
+.wowProfile .wowLead{font:500 18px/1.5 var(--serif,serif);margin:8px 0}
+.wowProfile ul{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px}
+.wowProfile li{padding:6px 12px;border-radius:20px;background:var(--blend,#f3e5d3);font-size:13px}
+.wowProfile small{display:block;opacity:.6;margin-top:6px}
+
+@media (prefers-reduced-motion:reduce){.wowConfetti{display:none}}
