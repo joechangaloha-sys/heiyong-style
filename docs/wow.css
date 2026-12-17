@@ -176,3 +176,27 @@
  .hostPlay{font-size:11px}
  #main .personal .starter button{font-size:14px;min-height:44px}
 }
+
+/* ---------- Laptop / desktop: one steady grid for every film (2026-12-18) ----------
+   On phones the films stack; on wide screens each film used to size its video column
+   from that clip's own aspect ratio, so the column edges jumped section to section.
+   Here every film shares the same frame as the Hei Yong cover above it. */
+@media (min-width:1041px){
+ #main .journal .reel:not(.r0){
+  --gut:max(4.5vw,calc((100vw - 1320px) / 2));
+  grid-template-areas:"photo story film";
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
+  grid-template-rows:94%;
+  align-content:center;
+  column-gap:clamp(20px,2.2vw,40px);
+  padding:0 var(--gut);
+ }
+ #main .journal .reel:not(.r0) .editorialArt,
+ #main .journal .reel:not(.r0) .filmPlate{border-radius:2px;overflow:hidden}
+ #main .journal .reel:not(.r0) .filmPlate{background:#1c1a18}
+ #main .journal .reel:not(.r0) .filmPlate video{object-fit:cover;object-position:50% 50%}
+ #main .journal .reel:not(.r0) .folio{padding:2dvh 0;text-align:center}
+ #main .journal .reel:not(.r0) .copyLive{margin-inline:auto;max-width:min(100%,520px)}
+ #main .journal .reel:not(.r0) .copyLive h2.reelTitle{font-size:clamp(30px,min(3.1vw,7dvh),64px)}
+}
+footer.siteEnd .channelBar{gap:8px}
