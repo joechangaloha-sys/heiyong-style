@@ -127,7 +127,7 @@ if(player)new MutationObserver(onScore).observe(player,{childList:true,character
 
 /* ---------- 5. Share card (canvas poster with QR) ---------- */
 let qr=null
-try{const m=String(window.share).match(/data:image\/png;base64,[A-Za-z0-9+/=]+/);if(m)qr=m[0]}catch{}
+try{const m=String(window.share).match(/data:image\/png;base64,[A-Za-z0-9+/=]+|img-[0-9a-f]{12}\.png/);if(m)qr=m[0]}catch{}
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})
 function cover(x,img,dx,dy,dw,dh,focusY=.15){
  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height
