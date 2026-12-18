@@ -704,3 +704,39 @@ footer.siteEnd .abFoot:hover{color:var(--berry)}
  .abTile.ab-l strong{font-size:28px}.abTile.ab-l .abNum b{font-size:22px}
  .abTile.ab-m{grid-column:span 1}
 }
+
+/* ---------- 今天穿什么 · weather (weather.js) ---------- */
+.wxHero{position:relative;overflow:hidden;border-radius:6px;padding:clamp(22px,4vw,48px);color:#fff;background:radial-gradient(120% 140% at 85% 0%,var(--b) 0%,var(--a) 62%);margin-bottom:8px}
+.wxHero:after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ffffff55,#fff0 70%);animation:wxGlow 7s ease-in-out infinite alternate}
+@keyframes wxGlow{to{transform:translate(-30px,24px) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.wxHero:after{animation:none}}
+.wxHero .eyebrow{color:#fffc}
+.wxSky{display:flex;align-items:center;gap:14px;margin:14px 0 18px;position:relative;z-index:1}
+.wxIcon{font-size:34px;line-height:1}
+.wxSky>b{font:300 clamp(48px,7vw,84px)/1 Georgia,serif;letter-spacing:-.02em}
+.wxSky strong{display:block;font-size:15px;font-weight:600}
+.wxSky small{opacity:.85;font-size:13px}
+.wxHero h1{position:relative;z-index:1;margin:0;font:500 clamp(26px,3.4vw,44px)/1.25 var(--serif,serif);max-width:20em}
+.wxHero .wxTag{display:inline-block;margin-right:12px;padding:3px 12px;border-radius:14px;background:#ffffff33;color:#fff;font:600 14px/1.4 system-ui;vertical-align:middle}
+.wxHero .wxSub{display:block;margin:12px 0 0;color:#fffe;font:400 15px/1.6 system-ui}
+.wxHero .wxRange{display:block;color:#fffd;font-size:13px;margin-top:2px}
+.wxMsg{margin:14px 0 0;padding:12px 16px;border-radius:4px;background:color-mix(in srgb,var(--brand) 10%,var(--paper));color:var(--deep);font-size:14px;line-height:1.6}
+.wxPts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wxPts em{font-size:12px}
+.wxExtra{color:var(--brand)}
+.wxCities,.wxBands{display:flex;flex-wrap:wrap;gap:6px}
+.wxCities button,.wxBands button{padding:7px 14px;border-radius:18px;font-size:14px;color:var(--deep);box-shadow:inset 0 0 0 1px var(--keyline)}
+.wxCities button:hover,.wxBands button:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+.wxCities [aria-current],.wxBands [aria-current]{background:var(--deep);color:var(--paper);box-shadow:none}
+.wxCities .wxLoc{background:var(--brand);color:var(--paper);box-shadow:none}
+.hyRibbons{display:flex;gap:8px;align-items:center;max-width:100%;margin:0 0 clamp(8px,1.6dvh,16px)}
+.hyRibbons .wkRibbon{margin:0;min-width:0}
+.wxPill{flex:none;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;font-size:13px;color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);white-space:nowrap}
+.wxPill:hover{background:var(--brand);color:var(--paper)}
+@media(max-width:760px){
+ .wxPts{grid-template-columns:1fr}
+ .wxPage .pkPhoneHelp{display:block}
+ .wxCities{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wxCities::-webkit-scrollbar{display:none}
+ .wxCities button{flex:none}
+ .wxPill{padding:8px 11px}.wxPill .wxPC{display:none}
+}
