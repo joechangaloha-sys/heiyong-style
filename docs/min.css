@@ -1,0 +1,79 @@
+/* Minimal layer · everything is scoped to html.mn (see min.js) */
+html.mn{--paper:#f6f3ee;--milk:#f6f3ee;--ink:#1a1816;--deep:#1a1816;--brand:#1a1816;--berry:#8c2f22;--keyline:#e3ddd4;--hair:#e3ddd4;--night:#1a1816;--foot:env(safe-area-inset-bottom);--mute:#8a847c}
+html.mn body{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ---- header: wordmark + search + 目录 ---- */
+html.mn header{display:flex!important;align-items:center;justify-content:space-between;height:72px;width:min(92%,1320px);margin:0 auto;border:0!important;background:transparent;position:relative;z-index:5}
+html.mn header nav,html.mn header .headTools,html.mn .liveHead .headTools{display:none!important}
+html.mn .wordmark,html.mn .liveHead>button:first-child{color:var(--ink);font-size:22px;letter-spacing:.02em}
+html.mn .wordmark i,html.mn .wordmark sup,html.mn .wordmark .styleMark,html.mn .liveHead .styleMark{color:var(--ink)}
+html.mn .mnBar{display:flex;align-items:center;gap:22px;pointer-events:auto}
+html.mn .mnBar button{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font:500 13px/1 system-ui,"PingFang SC";letter-spacing:.2em}
+html.mn .mnMenu i{position:relative;width:22px;height:8px;border-top:1.4px solid currentColor;border-bottom:1.4px solid currentColor}
+html.mn .mnBar button:hover{color:var(--berry)}
+html.mn .liveHead .mnBar button{color:#fff;text-shadow:0 1px 8px #0006}
+html.mn .liveHead>button:first-child{color:#fff}
+html.mn .liveHead>button:first-child i{color:#fff}
+@media(min-width:761px){html.mn .watch .liveHead,html.mn body.watch .liveHead{padding-left:4%;padding-right:4%}}
+
+/* ---- the index ---- */
+html.mnOpen,html.mnOpen body{overflow:hidden}
+#mnIndex{position:fixed;inset:0;z-index:1000;background:var(--paper);color:var(--ink);overflow:auto;opacity:0;transform:translateY(-8px);transition:opacity .26s ease,transform .26s ease;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+#mnIndex.mnIn{opacity:1;transform:none}#mnIndex.mnBye{opacity:0}
+#mnIndex .mnTop{display:flex;justify-content:space-between;align-items:center;height:72px;width:min(92%,1320px);margin:0 auto;padding-top:env(safe-area-inset-top)}
+#mnIndex .mnWord{font:700 22px/1 Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:.02em}
+#mnIndex .mnWord i{font-weight:400}
+#mnIndex .mnClose{min-height:44px;font:500 13px/1 system-ui;letter-spacing:.2em;color:var(--ink)}
+#mnIndex .mnCols{width:min(92%,1320px);margin:6vh auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 5%}
+#mnIndex h3{display:flex;justify-content:space-between;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--ink);font:500 11px/1 system-ui;letter-spacing:.28em;color:var(--ink)}
+#mnIndex h3 span{letter-spacing:.2em;color:var(--mute)}
+#mnIndex ol{list-style:none;margin:0 0 48px;padding:0}
+#mnIndex li button{display:grid;grid-template-columns:34px 1fr;gap:2px 0;width:100%;padding:18px 0;border-bottom:1px solid var(--keyline);text-align:left;transition:padding .2s ease,color .2s ease}
+#mnIndex li button em{grid-row:span 2;font:italic 13px/2.2 Georgia,serif;color:var(--mute)}
+#mnIndex li button b{font:400 clamp(22px,2.2vw,30px)/1.2 var(--serif);letter-spacing:.02em}
+#mnIndex li button small{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+#mnIndex li button:hover{padding-left:10px;color:var(--berry)}
+#mnIndex .mnFine{width:min(92%,1320px);margin:0 auto;font-size:11.5px;color:var(--mute);letter-spacing:.06em;line-height:1.9}
+#mnIndex .mnFine a{color:inherit}
+@media(max-width:760px){#mnIndex .mnCols{grid-template-columns:1fr;margin-top:3vh}#mnIndex ol{margin-bottom:34px}#mnIndex li button{padding:14px 0}#mnIndex li button b{font-size:22px}}
+
+/* ---- footer: one line; no phone dock ---- */
+html.mn #dock{display:none!important}
+html.mn footer.siteEnd{width:min(92%,1320px);margin:12vh auto 0;padding:22px 0 calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--keyline)!important;display:block!important;background:none}
+html.mn footer.siteEnd>*:not(.mnFoot){display:none!important}
+html.mn .mnFoot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 11.5px/1.6 system-ui;letter-spacing:.14em;color:var(--mute)}
+html.mn .mnFoot span:last-child{display:flex;gap:22px}
+html.mn .mnFoot button{color:var(--ink);letter-spacing:.14em}
+html.mn .mnFoot button:hover{color:var(--berry)}
+
+/* ---- calmer pages: flat, one ink, one accent ---- */
+html.mn #main *{box-shadow:none!important;text-shadow:none}
+html.mn #main .eyebrow,html.mn #main [class*="Kicker"],html.mn #main [class*="kicker"]{color:var(--mute)!important;letter-spacing:.26em;font-weight:500}
+html.mn #main h1,html.mn #main h2{font-weight:400;letter-spacing:.01em;color:var(--ink)}
+html.mn #main button.primary,html.mn #main .primary,html.mn #main button.act{background:var(--ink)!important;color:var(--paper)!important;border-radius:0!important;border:0!important}
+html.mn #main button.outline,html.mn #main .outline{border-radius:0!important;border:1px solid var(--ink)!important;background:transparent!important;color:var(--ink)!important}
+html.mn #main .pill{border-radius:0!important}
+html.mn #main .profile .box{background:none!important;color:var(--ink)!important;padding-left:0;border-top:1px solid var(--keyline);border-bottom:1px solid var(--keyline)}
+html.mn #main .profile .box .num{color:var(--ink)!important}
+html.mn #main .profile .meGrid>button{border-radius:0;background:transparent;box-shadow:none!important;border-bottom:1px solid var(--keyline)!important;padding-left:0}
+html.mn #main .profile .meGrid{gap:0 24px}
+html.mn #main .profile [onclick^="flipPalette"]{display:none!important}
+
+/* home: portrait, one question, one field. Everything else lives in 目录 */
+html.mn #main .consult .pkPair,html.mn #main .consult .wxLine,html.mn #main .consult .starter,html.mn #main .consult .pkEntry{display:none!important}
+html.mn #main .consult h1{font-weight:400;letter-spacing:.02em}
+html.mn #main .consult form{border-radius:0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--ink)!important}
+html.mn #main .consult form input{background:transparent}
+html.mn #main .consult form button{border-radius:0!important;background:var(--ink)!important;color:var(--paper)!important}
+html.mn #main .consult .dressMe{border-radius:0!important;border:0!important;background:none!important;color:var(--ink)!important;padding-left:0!important;justify-content:flex-start!important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+html.mn #main .mnMore{display:flex;align-items:center;gap:10px;margin:28px 0 18px;min-height:44px;font:500 12px/1 system-ui;letter-spacing:.22em;color:var(--ink)}
+html.mn #main .mnMore i{font-style:normal;transition:transform .2s}
+html.mn #main .mnMore:hover i{transform:translateX(5px)}
+html.mn #main .profile .meGrid>button.outline,html.mn #main .profile .meGrid>button{border:0!important;border-bottom:1px solid var(--keyline)!important;border-radius:0!important;padding-left:0!important}
+html.mn #main .profile .meH{color:var(--mute);letter-spacing:.24em;font-size:11px;font-weight:500}
+@media(max-width:760px){html.mn body.watch>header{display:none!important}}
+@media(min-width:761px){html.mn .liveHead .mnBar{display:none!important}}
+html.mn header{padding:0!important;max-width:none!important;width:min(92%,1320px)!important}
+html.mn header .wordmark{margin:0!important}
+html.mn .liveHead>button:first-child,html.mn .liveHead>button:first-child i,html.mn .liveHead .mnBar button{color:var(--ink)!important;text-shadow:none!important}
+html.mn .liveHead{background:var(--paper)!important;padding-bottom:6px!important}
