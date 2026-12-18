@@ -501,3 +501,82 @@ footer.siteEnd .abFoot:hover{color:var(--berry)}
  .abTopics{grid-template-columns:1fr}
  .abPage .pkPhoneHelp{display:block}
 }
+
+/* ---------- 面料课 fabric school (fabric.js) ---------- */
+[class*="fbTex-"]{background-color:var(--c)}
+.fbTex-knit{background-image:repeating-linear-gradient(90deg,#0000 0 7px,#0001 7px 8px,#fff2 8px 9px,#0000 9px 16px),repeating-linear-gradient(0deg,#0000 0 5px,#00000014 5px 6px)}
+.fbTex-fluff{background-image:radial-gradient(circle at 20% 30%,#fff3 0 18%,#0000 19%),radial-gradient(circle at 70% 60%,#fff2 0 22%,#0000 23%),radial-gradient(circle at 40% 80%,#0001 0 15%,#0000 16%);background-size:38px 38px,52px 52px,44px 44px}
+.fbTex-twill{background-image:repeating-linear-gradient(45deg,#0000 0 3px,#0002 3px 4px,#fff1 4px 6px)}
+.fbTex-slub{background-image:repeating-linear-gradient(0deg,#0000 0 3px,#0000000f 3px 4px),repeating-linear-gradient(90deg,#0000 0 4px,#fff3 4px 5px,#0000 5px 9px,#0000000d 9px 11px)}
+.fbTex-oxford{background-image:repeating-linear-gradient(90deg,#fff3 0 2px,#0000 2px 4px),repeating-linear-gradient(0deg,#0000 0 2px,#0000001a 2px 4px)}
+.fbTex-sheen{background-image:linear-gradient(115deg,#0000 20%,#fff6 38%,#0000 52%,#fff3 70%,#0000 85%)}
+.fbTex-suede{background-image:radial-gradient(#0002 1px,#0000 1.5px),radial-gradient(#fff2 1px,#0000 1.5px);background-size:5px 5px,7px 7px;background-position:0 0,3px 2px}
+.fbTex-mix{background-image:linear-gradient(90deg,#c9a27e 0 25%,#d8c9a8 0 50%,#e2c6c0 0 75%,#a86f45 0)}
+.fbPage{max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,48px) clamp(16px,4.5vw,64px) 60px;color:var(--deep)}
+.fbMast{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--keyline);padding-bottom:12px}
+.fbMast .eyebrow{letter-spacing:.22em;font-size:12px;color:var(--berry)}
+.fbMast p{margin:6px 0 0;font-size:14px;opacity:.75}
+.fbProg{flex:none;font-size:13px;text-align:right;min-width:120px}.fbProg b{font:500 22px var(--serif,serif);color:var(--brand)}
+.fbProg i{display:block;height:4px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,var(--brand) var(--p),var(--keyline) 0)}
+.fbSyl{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.fbSyl::-webkit-scrollbar{display:none}
+.fbSyl button{flex:none;padding:8px 14px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--keyline);color:var(--deep);font-size:14px;text-align:left}
+.fbSyl button small{display:block;font-size:10px;opacity:.6;letter-spacing:.06em}
+.fbSyl button.fbDone{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 45%,transparent)}
+.fbSyl button.fbDone small:after{content:' ✓'}
+.fbSyl button[aria-current]{background:var(--brand);color:var(--paper);box-shadow:none}.fbSyl button[aria-current] small{opacity:.85}
+.fbLesson{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,4vw,64px);align-items:center;margin:clamp(22px,3.4vw,44px) 0 0}
+.fbSwatch{position:relative;aspect-ratio:5/4;border-radius:4px;box-shadow:inset 0 0 60px #0002,0 18px 30px -18px #3a271a66;overflow:hidden}
+.fbSwatch span{position:absolute;left:18px;bottom:10px;font:italic 500 clamp(54px,7vw,96px)/1 Georgia;color:#fffd;text-shadow:0 2px 10px #0003}
+.fbHead small{font-size:13px;letter-spacing:.1em;color:var(--berry)}
+.fbHead h1{font:500 clamp(30px,4.2vw,58px)/1.18 var(--serif,serif);margin:8px 0 14px}
+.fbHead p{font:400 clamp(16px,1.4vw,20px)/1.8 var(--serif,serif);margin:0}
+.fbH{font:500 clamp(21px,2.2vw,29px)/1.3 var(--serif,serif);margin:clamp(30px,4vw,56px) 0 14px;padding-top:16px;border-top:1px solid var(--keyline)}
+.fbH span{font:400 14px system-ui;opacity:.6}
+.fbPts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;counter-reset:fb}
+.fbPts a{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px dashed var(--keyline);color:var(--deep);text-decoration:none}
+.fbPts time{grid-row:1/3;font:600 13px ui-monospace,monospace;color:var(--brand);padding-top:3px}
+.fbPts span{font-size:15px;line-height:1.7}
+.fbPts em{font-style:normal;font-size:12px;color:var(--berry);opacity:.85}
+.fbPts a:hover span{color:var(--brand)}
+.fbQuiz{margin-top:clamp(26px,3.4vw,44px);padding:22px 24px;border-radius:4px;background:var(--blend)}
+.fbQuiz small{font-size:12px;letter-spacing:.12em;color:var(--berry)}
+.fbQuiz strong{display:block;font:500 clamp(18px,1.8vw,23px)/1.45 var(--serif,serif);margin:6px 0 14px}
+.fbQuiz div{display:flex;flex-wrap:wrap;gap:10px}
+.fbQuiz button{padding:10px 18px;border-radius:22px;background:var(--paper);color:var(--deep);font-size:14px;box-shadow:inset 0 0 0 1px var(--keyline)}
+.fbQuiz button:disabled{opacity:.55}
+.fbQuiz button.fbRight{opacity:1;background:var(--brand);color:var(--paper);box-shadow:none}
+.fbQuiz button.fbWrong{opacity:1;color:var(--berry);box-shadow:inset 0 0 0 1px var(--berry)}.fbQuiz button.fbWrong:after{content:' ✕'}.fbQuiz button.fbRight:after{content:' ✓'}
+.fbQuiz p{margin:14px 0 0;font-size:14px;line-height:1.7}
+.fbLooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fbLook{display:grid;grid-template-rows:auto 1fr;background:var(--paper);box-shadow:0 0 0 1px var(--keyline);border-radius:4px;overflow:hidden}
+.fbLookArt{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:130px;padding:14px;background:var(--blend)}
+.fbLookArt span{width:56px;height:76px}.fbLookArt svg{width:100%;height:100%}
+.fbLook>div{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.fbLook small{font-size:12px;color:var(--berry)}
+.fbLook strong{font:500 17px/1.4 var(--serif,serif)}
+.fbLook ul{margin:0;padding:0;list-style:none;font-size:13px;opacity:.85}
+.fbLook li.fbHit{font-weight:600;color:var(--brand);opacity:1}
+.fbLook a{margin-top:auto;font-size:13px;font-weight:600;color:var(--brand)}
+.fbAdv,.fbVids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fbAdv a,.fbVids a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:14px 16px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--keyline);color:var(--deep);text-decoration:none}
+.fbAdv strong{font:500 16px/1.45 var(--serif,serif)}.fbAdv span{font-size:13px;opacity:.8}.fbAdv em{font-style:normal;font-size:12px;color:var(--brand);font-weight:600;margin-top:auto}
+.fbVids a{flex-direction:row;align-items:center;gap:12px}.fbVids strong{font-weight:500;font-size:15px}.fbVids span{font-size:12px;opacity:.6}.fbVids em{margin-left:auto;font-style:normal;color:var(--brand)}
+.fbAdv a:hover,.fbVids a:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+.fbPager{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(30px,4vw,52px)}
+.fbPager button{color:var(--brand);font-weight:600;font-size:14px}
+.fbPager .fbNext{background:var(--brand);color:var(--paper);padding:12px 22px;border-radius:24px}
+.fbPage .pkPhoneHelp{display:none}
+.pkPair.fbTri{grid-template-columns:1fr 1fr}.pkPair.fbTri .fbEntry{grid-column:1/-1;padding:9px 12px}
+.fbEntryArt{display:flex;flex:none}
+.fbEntryArt i{width:16px;height:26px;border-radius:3px;margin-right:3px;box-shadow:inset 0 0 6px #0002}
+.wkActs .fbWk{color:var(--brand);font-weight:600;font-size:14px}
+@media(max-width:760px){
+ .pkPair.fbTri .fbEntry{display:none}
+ .fbMast{flex-direction:column;align-items:stretch}.fbProg{text-align:left}
+ .fbLesson{grid-template-columns:1fr}
+ .fbSwatch{aspect-ratio:auto;height:150px}
+ .fbPts,.fbAdv,.fbVids,.fbLooks{grid-template-columns:1fr}
+ .fbPage .pkPhoneHelp{display:block}
+ .fbPager{flex-direction:column-reverse}.fbPager .fbNext{text-align:center}
+}
