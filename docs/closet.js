@@ -84,7 +84,7 @@ function entry(){
  }
  const prof=$('#main .profile section')
  if(prof&&!$('.pkProfile',prof)){
-  const b=document.createElement('button');b.className='outline pkProfile';b.textContent='黑勇心选 · 我收藏的整身　'+saved().length
+  const b=document.createElement('button');b.className='outline pkProfile';b.textContent='收藏的整身 · 黑勇心选　'+saved().length
   b.onclick=()=>heiyongPicks(3)
   const first=$('button.outline',prof);first?first.before(b):prof.append(b)
  }

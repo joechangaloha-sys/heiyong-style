@@ -792,3 +792,17 @@ footer.siteEnd .abFoot:hover{color:var(--berry)}
 .pfBtn.pfSmall{padding:5px 12px;font-size:13px}
 .srBar{flex-wrap:wrap;gap:8px}
 .pfCard img{width:min(100%,400px)}
+
+/* ---------- 我的: grouped, calmer (me.js) ---------- */
+#main .profile .meH{margin:22px 0 8px;font:600 12px/1.4 system-ui;letter-spacing:.14em;color:var(--berry)}
+#main .profile .meGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#main .profile .meGrid>button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;margin:0;padding:10px 14px;border:0;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--keyline);color:var(--deep);font:500 14px/1.35 system-ui;letter-spacing:0;text-align:left}
+#main .profile .meGrid>button:hover{box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand)}
+#main .profile .meGrid>button i{font:italic 15px Georgia,serif;color:var(--berry)}
+#main .profile .meQuiet{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:13px}
+#main .profile .meQuiet>*{width:auto;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--deep);opacity:.7;font:400 13px system-ui;letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:761px){#main .profile:before{height:min(470px,62vh);min-height:0;align-self:start;position:sticky;top:100px}}
+@media(max-width:760px){#main .personal .consult>p{display:none}}
+#pkPage .pkHead .wkRibbon{background:none;color:var(--brand);box-shadow:inset 0 0 0 1px var(--keyline)}
+#pkPage .pkHead .wkRibbon:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+@media(max-width:760px){#main .profile .meGrid>button{font-size:13px;padding:9px 11px;min-height:48px}}
