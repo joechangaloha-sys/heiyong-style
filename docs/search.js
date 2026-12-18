@@ -100,7 +100,7 @@ function entry(){
  document.querySelectorAll('.headTools').forEach(t=>{if(!$('.srNav',t)){const b=document.createElement('button');b.className='srNav';b.setAttribute('aria-label','搜黑勇讲过的');b.innerHTML=ICON+'<span>搜索</span>';b.onclick=()=>heiyongSearch();t.prepend(b)}})
  const sn=$('header .headTools .srNav');if(sn){if($('#srPage'))sn.setAttribute('aria-current','page');else sn.removeAttribute('aria-current')}
  const st=$('#main .personal .consult .starter')
- if(st&&!$('.srStart',st)){const b=document.createElement('button');b.className='srStart';b.innerHTML='⌕ 搜他讲过的';b.onclick=()=>heiyongSearch();const last=st.lastElementChild;last?st.insertBefore(b,last):st.append(b)}
+ if(false&&st&&!$('.srStart',st)){const b=document.createElement('button');b.className='srStart';b.innerHTML='⌕ 搜他讲过的';b.onclick=()=>heiyongSearch();const last=st.lastElementChild;last?st.insertBefore(b,last):st.append(b)}
  const prof=$('#main .profile section')
  if(prof&&!$('.srProfile',prof)){const b=document.createElement('button');b.className='outline srProfile';b.textContent='搜黑勇讲过的 · 687 段视频';b.onclick=()=>heiyongSearch();prof.querySelector('button.outline')?.before(b)}
  const clips=$('#main .clipsReel .clNav')

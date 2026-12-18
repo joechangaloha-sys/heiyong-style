@@ -123,17 +123,11 @@ window.heiyongWeatherLocate=()=>{
  navigator.geolocation.getCurrentPosition(p=>{const la=Math.round(p.coords.latitude*10)/10,lo=Math.round(p.coords.longitude*10)/10;go(near(la,lo)||'你所在地',la,lo)},
   ()=>ask('没拿到位置（可能没有授权）。选一个城市也一样。'),{timeout:8000,maximumAge:36e5})
 }
-function chip(){const s=read();return s.w&&Date.now()-s.w.at<TTL?`${ICON(s.w.dcode)} <span class="wxPC">${esc(s.name)} </span>${s.w.now}°<span class="wxPL"> · 今天穿什么</span>`:'☀︎ 今天穿什么'}
+function line(){const s=read();if(s.w&&Date.now()-s.w.at<TTL){const w=s.w;return `<span aria-hidden="true">${ICON(w.dcode)}</span> ${esc(s.name)} ${w.now}°，${SKY(w.dcode)} · <u>看黑勇今天怎么穿 →</u>`}return `<span aria-hidden="true">☀︎</span> 按今天的天气 · <u>看黑勇怎么穿 →</u>`}
 function entry(){
- const consult=$('#main .personal .consult')
- if(consult){
-  let p=$('.wxPill',consult);if(!p){p=document.createElement('button');p.type='button';p.className='wxPill';p.setAttribute('aria-label','今天穿什么：按今天的天气看黑勇的建议');p.onclick=()=>heiyongWeather()}
-  const rib=$('.wkRibbon',consult);let row=$('.hyRibbons',consult)
-  if(!row){row=document.createElement('div');row.className='hyRibbons';const at=rib||$('h1',consult);at?at.before(row):consult.prepend(row)}
-  if(rib&&rib.parentNode!==row)row.prepend(rib)
-  if(p.parentNode!==row)row.append(p)
-  const t=chip();if(p.innerHTML!==t)p.innerHTML=t
- }
+ const h1=$('#main .personal .consult h1')
+ if(h1){let p=$('#main .personal .consult .wxLine');if(!p){p=document.createElement('button');p.type='button';p.className='wxLine';p.onclick=()=>heiyongWeather();h1.after(p)}
+  const t=line();if(p.innerHTML!==t)p.innerHTML=t}
  const prof=$('#main .profile section')
  if(prof&&!$('.wxProfile',prof)){const b=document.createElement('button');b.className='outline wxProfile';b.textContent='今天穿什么 · 按天气';b.onclick=()=>heiyongWeather();const at=$('.srProfile',prof)||$('button.outline',prof);at?at.before(b):prof.append(b)}
 }

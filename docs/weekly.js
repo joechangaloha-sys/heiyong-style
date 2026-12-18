@@ -65,7 +65,8 @@ function ribbon(){
 }
 function entry(){
  const consult=$('#main .personal .consult')
- if(consult&&!$('.wkRibbon',consult)){const h=$('h1',consult);h?h.insertAdjacentHTML('beforebegin',ribbon()):consult.insertAdjacentHTML('afterbegin',ribbon())}
+ const pair=consult&&$('.pkPair',consult)
+ if(pair&&!$('.wkTile',pair)){const I=issue(nowIndex());pair.insertAdjacentHTML('afterbegin',`<button type="button" class="pkEntry wkTile" onclick="heiyongWeekly()"><span class="wkTileNo" aria-hidden="true">${I.no}</span><span><b>每周一件</b><small>这周：${I.t.name}</small></span><em aria-hidden="true">→</em></button>`)}
  const pk=$('#pkPage .pkHead')
  if(pk&&!$('.wkRibbon',pk))pk.insertAdjacentHTML('beforeend',ribbon())
  const prof=$('#main .profile section')

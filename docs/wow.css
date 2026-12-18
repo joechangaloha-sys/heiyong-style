@@ -740,3 +740,46 @@ footer.siteEnd .abFoot:hover{color:var(--berry)}
  .wxCities button{flex:none}
  .wxPill{padding:8px 11px}.wxPill .wxPC{display:none}
 }
+
+/* ---------- clearer tabs: 试衣间 / 拍我的衣服 ---------- */
+#main .tabSub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-6px 0 12px;font-size:14px;color:var(--deep);opacity:.9}
+#main .tabSub button,#main .tabSwap{color:var(--brand);font-weight:600;font-size:14px;border-bottom:1px solid currentColor;padding:0}
+#main .tabSwap{display:block;margin:14px 0 0;background:none}
+
+/* ---------- calmer home (2026-12-18) ---------- */
+#main .personal .consult .wxLine{display:flex;align-items:center;gap:6px;margin:-4px 0 10px;padding:0;font-size:14px;color:var(--deep);opacity:.85;text-align:left}
+#main .personal .consult .wxLine u{text-decoration:none;color:var(--brand);font-weight:600}
+#main .personal .consult .wxLine:hover u{text-decoration:underline}
+#main .journal .personal .consult .dressMe{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand);height:46px;font-size:15px;font-weight:600;margin:10px 0 0}
+#main .journal .personal .consult .dressMe:hover{background:var(--brand);color:var(--paper)}
+.personal .starter{justify-content:flex-start}
+.personal .starter button:last-child{margin-left:0}
+.pkPair,.pkPair.fbTri{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.pkPair :is(.seasonEntry,.pkEntry),.pkPair.fbTri .fbEntry{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:104px;margin:0;padding:12px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--keyline);text-align:left}
+.pkPair :is(.seasonEntry,.pkEntry):hover{box-shadow:inset 0 0 0 1px var(--brand)}
+.pkPair :is(.seasonEntry,.pkEntry) b{font-size:14px}
+.pkPair :is(.seasonEntry,.pkEntry) small{display:block;font-size:11px;line-height:1.4;margin-top:2px}
+.pkPair :is(.seasonEntry,.pkEntry) em{display:none}
+.pkPair :is(.seasonEntryDots,.pkEntryArt,.fbEntryArt,.wkTileNo){height:26px;display:flex;align-items:center}
+.pkPair .seasonEntryDots i{width:16px;height:16px}
+.pkPair .pkEntryArt span{width:18px;height:24px}
+.pkPair .fbEntryArt i{width:12px;height:22px}
+.wkTileNo{font:italic 600 26px/1 Georgia,serif;color:var(--brand)}
+@media(max-width:760px){
+ .pkPair,.pkPair.fbTri{grid-template-columns:1fr 1fr}
+ .pkPair.fbTri .fbEntry{display:flex}
+ .pkPair :is(.seasonEntry,.pkEntry){min-height:0;flex-direction:row;align-items:center;padding:10px}
+ .pkPair :is(.seasonEntry,.pkEntry) small{display:block;font-size:10.5px}
+ .pkPair .seasonEntryDots i{width:11px;height:11px}
+ .wkTileNo{font-size:20px}
+}
+@media(max-width:760px){
+ .pkPair.pkPair :is(.seasonEntry,.pkEntry){flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;min-height:64px;padding:10px;text-align:left}
+ .pkPair.pkPair :is(.seasonEntryDots,.pkEntryArt,.fbEntryArt,.wkTileNo){flex:none;width:30px;height:auto;justify-content:center;overflow:hidden}
+ .pkPair .seasonEntryDots i{width:9px;height:9px;margin-right:-2px}
+ .pkPair .pkEntryArt span{width:12px;height:18px;margin-right:-3px}
+ .pkPair .fbEntryArt i{width:8px;height:18px;margin-right:2px}
+ .pkPair.pkPair :is(.seasonEntry,.pkEntry) b{font-size:13px}
+}
+.pkPair :is(.seasonEntry,.pkEntry),.pkPair :is(.seasonEntry,.pkEntry) *{text-align:left}
+#main .personal .consult .pkPair :is(.seasonEntry,.pkEntry) :is(span,b,small){text-align:left;margin-left:0}

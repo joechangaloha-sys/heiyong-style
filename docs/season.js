@@ -181,9 +181,9 @@ function result(s,note,old){
  <h3>可以少穿</h3><div class="seasonGrid avoid">${S.avoid.map(([n,h])=>'<span><i style="background:'+h+'"></i>'+n+'</span>').join('')}</div>
  <p class="seasonMetal">配饰金属 · ${S.metal}</p>
  <div class="styleNote seasonTip"><b>穿搭提示</b>${S.tip}</div>
- ${near.length?'<h3>造型室里适合你的单品</h3><div class="seasonItems">'+near.map(p=>'<button type="button" onclick="piece('+p+')">'+goods(p)+'<span>'+items[p][0]+'</span></button>').join('')+'</div>':''}
+ ${near.length?'<h3>试衣间里适合你的单品</h3><div class="seasonItems">'+near.map(p=>'<button type="button" onclick="piece('+p+')">'+goods(p)+'<span>'+items[p][0]+'</span></button>').join('')+'</div>':''}
  <button class="wowCardBtn seasonCard" type="button">生成我的色彩卡 ↗</button>
- <div class="seasonActions"><button class="outline" type="button" onclick="this.closest('dialog').close();wardrobe()">去造型室试试</button><button class="seasonAgain" type="button">重新测试</button></div>${fine}`)
+ <div class="seasonActions"><button class="outline" type="button" onclick="this.closest('dialog').close();wardrobe()">去试衣间试试</button><button class="seasonAgain" type="button">重新测试</button></div>${fine}`)
  const d=$('dialog.sheet')
  $('.seasonAgain',d).onclick=()=>window.seasonTest()
  $('.seasonCard',d).onclick=()=>seasonCard(s)
