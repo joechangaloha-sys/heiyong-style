@@ -580,3 +580,50 @@ footer.siteEnd .abFoot:hover{color:var(--berry)}
  .fbPage .pkPhoneHelp{display:block}
  .fbPager{flex-direction:column-reverse}.fbPager .fbNext{text-align:center}
 }
+
+/* ---------- 搜黑勇讲过的 search (search.js) ---------- */
+.headTools .srNav{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:40px;justify-content:center;color:var(--deep);font:500 15px system-ui;margin-right:clamp(4px,1.6vw,24px)}
+.headTools .srNav span{display:none}
+.headTools .srNav[aria-current],.headTools .srNav:hover{color:var(--berry)}
+@media(min-width:1041px){.headTools .srNav span{display:inline}}
+.liveHead .headTools .srNav{color:inherit;margin-right:2px}
+.personal .starter .srStart{white-space:nowrap}
+.srPage{max-width:980px;margin:0 auto;padding:clamp(22px,5vw,64px) clamp(16px,4.5vw,48px) 60px;color:var(--deep)}
+.srPage>.eyebrow{letter-spacing:.22em;font-size:12px;color:var(--berry)}
+.srPage h1{font:500 clamp(32px,4.6vw,60px)/1.15 var(--serif,serif);margin:10px 0 10px}
+.srLead{font-size:15px;line-height:1.7;opacity:.8;margin:0 0 22px}
+.srForm{display:flex;gap:8px;padding:6px;border-radius:32px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.srForm input{flex:1;min-width:0;border:0;background:transparent;padding:10px 16px;font:16px system-ui;color:var(--deep);outline:none}
+.srForm input::-webkit-search-cancel-button{opacity:.4}
+.srForm button{padding:10px 24px;border-radius:26px;background:var(--brand);color:var(--paper);font-weight:600;font-size:15px}
+.srSugg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.srSugg button{padding:7px 14px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--keyline);color:var(--deep);font-size:13px}
+.srSugg button:hover{box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand)}
+.srWait{margin:28px 0;opacity:.7}
+.srBar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 8px;padding-bottom:10px;border-bottom:1px solid var(--keyline);font-size:14px}
+.srBar b{color:var(--brand);font-size:18px}
+.srSort{display:flex;gap:4px}.srSort button{padding:5px 12px;border-radius:14px;font-size:13px;color:var(--deep)}.srSort button[aria-pressed=true]{background:var(--brand);color:var(--paper)}
+.srList{list-style:none;margin:0;padding:0}
+.srItem{border-bottom:1px solid var(--keyline);padding:4px 0 12px}
+.srItem>a{display:block;padding:14px 0 6px;color:var(--deep);text-decoration:none}
+.srTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.srTop strong{font:500 clamp(18px,1.8vw,22px)/1.4 var(--serif,serif)}
+.srTop small{flex:none;font-size:12px;opacity:.6}
+.srTopic{font-size:13px;color:var(--berry);margin-top:2px}
+.srSegs{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.srSegs li{display:grid;grid-template-columns:48px 1fr;gap:10px;font-size:14.5px;line-height:1.7}
+.srSegs time{font:600 12.5px ui-monospace,monospace;color:var(--brand);padding-top:3px}
+.srSegs li:not(:has(time)){grid-template-columns:1fr}
+.srBare{font-size:13px;opacity:.6;margin:6px 0 0}
+.srItem mark{background:color-mix(in srgb,var(--sun,#f2c94c) 45%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.srItem em{display:inline-block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600;color:var(--brand)}
+.srItem>a:hover strong{color:var(--brand)}
+.srTags{display:flex;flex-wrap:wrap;gap:6px}.srTags button{font-size:12px;color:var(--berry);opacity:.8}.srTags button:hover{opacity:1;text-decoration:underline}
+.srMore{display:block;margin:22px auto 0;padding:10px 26px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand);font-weight:600}
+.srEmpty{margin:30px 0;padding:22px 24px;border-radius:4px;background:var(--blend)}.srEmpty strong{font:500 20px var(--serif,serif)}.srEmpty p{font-size:14px;line-height:1.7;opacity:.85}
+.srPage .pkPhoneHelp{display:none}
+.srInline{margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--keyline)}
+.srInline h3{font:500 17px var(--serif,serif);margin:0 0 2px}
+.srInline .srItem>a{padding:10px 0 4px}.srInline .srTop strong{font-size:16px}.srInline .srTags{display:none}
+.clNav .srClips{color:var(--brand);font-weight:600;font-size:14px;margin-right:12px}
+@media(max-width:760px){.srPage .pkPhoneHelp{display:block}.srForm button{padding:10px 16px}.srTop{flex-direction:column;gap:2px}.personal .starter .srStart{font-size:inherit}}
