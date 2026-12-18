@@ -41,7 +41,7 @@ window.heiyongWeekly=(k=nowIndex())=>{
  const cur=nowIndex(),I=issue(k),t=I.t,list=looksFor(t),next=issue(cur+1)
  const total=videoEdits.reduce((n,v)=>n+v[4].filter(p=>t.shapes.includes(p[1])).length,0)
  const past=[...Array(cur+1).keys()].reverse().filter(x=>x!==k)
- show(`<div class="wkPage" id="wkPage">
+ show(`<div class="wkPage" id="wkPage" data-k="${k}">
  <div class="wkMast"><div class="eyebrow">THE WEEKLY PIECE　·　NO. ${I.no}</div><div class="wkDates">${md(I.from)} — ${md(I.to)}　·　每周一更新</div></div>
  <section class="wkHero"><div class="wkHeroArt" style="--pk:#${flatColors[heroPiece(t)[2]]}">${drawPiece(heroPiece(t))}</div>
  <div class="wkHeroText"><div class="wkSeries">每周一件</div><h1>${k===cur?'这周穿':'第 '+I.no+' 期'}：${t.name}</h1>

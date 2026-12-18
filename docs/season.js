@@ -182,7 +182,7 @@ function result(s,note,old){
  <p class="seasonMetal">配饰金属 · ${S.metal}</p>
  <div class="styleNote seasonTip"><b>穿搭提示</b>${S.tip}</div>
  ${near.length?'<h3>试衣间里适合你的单品</h3><div class="seasonItems">'+near.map(p=>'<button type="button" onclick="piece('+p+')">'+goods(p)+'<span>'+items[p][0]+'</span></button>').join('')+'</div>':''}
- <button class="wowCardBtn seasonCard" type="button">生成我的色彩卡 ↗</button>
+ <button class="wowCardBtn seasonCard" type="button">生成海报 ↗</button>
  <div class="seasonActions"><button class="outline" type="button" onclick="this.closest('dialog').close();wardrobe()">去试衣间试试</button><button class="seasonAgain" type="button">重新测试</button></div>${fine}`)
  const d=$('dialog.sheet')
  $('.seasonAgain',d).onclick=()=>window.seasonTest()
@@ -207,6 +207,7 @@ function paletteCanvas(S){
 }
 function seasonCard(s){
  const S=SEASONS[s]
+ if(window.heiyongPoster)return window.heiyongPoster({kicker:'四季色彩 · '+S.en,label:S.en+' · 我的四季色彩',title:'我是'+S.full,sub:S.mood+' · 配饰选'+S.metal,colors:S.best.map(x=>x[1]),accent:[S.best[1][1],S.best[0][1]],points:[['最衬我的颜色',S.best.slice(0,4).map(x=>x[0]).join('、')],['穿搭提示',S.tip]],link:'https://heiyongstyle.com/?p=season',cta:'扫码，测测你是哪一季 →',file:'season',foot:'四季色彩为本站小测试，仅供参考'})
  if(!window.wowPresentCard)return
  window.wowPresentCard({source:paletteCanvas(S),kicker:'四季色彩 · '+S.en,title:'我是'+S.full,sub:S.mood+' · 配饰选'+S.metal,colors:S.best.slice(0,4).map(x=>x[1]),chips:['四季色彩','测测你是哪一季']})
 }
