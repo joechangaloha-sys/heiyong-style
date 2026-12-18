@@ -51,6 +51,8 @@ const LESSONS=[
   q:['针织衫怎么收纳，黑勇的建议是？',['挂起来','叠放','塞进真空袋'],1,'他建议针织叠放防变形，换季洗净后用透气棉布收纳。'],
   look:null,adv:/洗|保养/}
 ]
+// Illustrative fabric photos, Unsplash License (unsplash.com/license); credited on the page.
+const PHOTO={"cashmere": ["engin akyurt", "YouWp12gBCQ"], "rare": ["Tijana Drndarski", "Ds4TsdS095U"], "wool": ["Victor Volkov", "kwpJY3RbObo"], "linen": ["Kateryna Hliznitsova", "2NDtPNiLcD0"], "cotton": ["Heather Green", "VYeNQq9SnnE"], "silk": ["Susan Wilkinson", "R_bv0S9MC8c"], "suede": ["Noah Kroes", "9Iju1D_znUw"], "care": ["Shiori Miyashita", "VdP7rIGWTLs"]}
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return []}}
 const mark=k=>{const r=read();if(!r.includes(k)){r.push(k);try{localStorage.setItem(KEY,JSON.stringify(r))}catch{}}}
 const toSec=t=>{const [m,s]=t.split(':').map(Number);return m*60+s}
@@ -74,7 +76,7 @@ window.heiyongFabric=(n=null)=>{
  <div class="fbProg" aria-label="已学 ${now.length} / ${LESSONS.length} 课"><b>${now.length}</b> / ${LESSONS.length} 课<i style="--p:${now.length/LESSONS.length*100}%"></i></div></div>
  <nav class="fbSyl" aria-label="课程目录">${LESSONS.map((x,i)=>`<button ${i===n?'aria-current="page"':''} class="${now.includes(x.k)?'fbDone':''}" onclick="heiyongFabric(${i})"><small>第 ${i+1} 课</small>${x.name}</button>`).join('')}</nav>
  <section class="fbLesson">
-  <div class="fbSwatch fbTex-${L.tex}" style="--c:${L.c}" aria-hidden="true"><span>${String(n+1).padStart(2,'0')}</span></div>
+  <figure class="fbPhoto">${PHOTO[L.k]?`<div class="fbSwatch fbImg" style="--c:${L.c};background-image:url(fabric-${L.k}.webp?v=1)" role="img" aria-label="${L.name}面料示意图"><span>${String(n+1).padStart(2,'0')}</span></div><figcaption>示意图 · 摄影：<a href="https://unsplash.com/photos/${PHOTO[L.k][1]}" target="_blank" rel="noopener noreferrer">${PHOTO[L.k][0]}</a> / Unsplash · 不是黑勇本人的衣服</figcaption>`:`<div class="fbSwatch fbTex-${L.tex}" style="--c:${L.c}" aria-hidden="true"><span>${String(n+1).padStart(2,'0')}</span></div>`}</figure>
   <div class="fbHead"><small>第 ${n+1} 课 · ${L.name}</small><h1>${L.title}</h1><p>${L.lead}</p></div>
  </section>
  <h2 class="fbH">黑勇这样讲</h2>

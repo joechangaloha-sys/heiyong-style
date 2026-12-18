@@ -627,3 +627,9 @@ footer.siteEnd .abFoot:hover{color:var(--berry)}
 .srInline .srItem>a{padding:10px 0 4px}.srInline .srTop strong{font-size:16px}.srInline .srTags{display:none}
 .clNav .srClips{color:var(--brand);font-weight:600;font-size:14px;margin-right:12px}
 @media(max-width:760px){.srPage .pkPhoneHelp{display:block}.srForm button{padding:10px 16px}.srTop{flex-direction:column;gap:2px}.personal .starter .srStart{font-size:inherit}}
+
+.fbPhoto{margin:0}
+.fbSwatch.fbImg{background-size:cover;background-position:center}
+.fbSwatch.fbImg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 55%,#0005)}
+.fbSwatch.fbImg span{z-index:1}
+.fbPhoto figcaption{margin-top:8px;font-size:11px;opacity:.6}.fbPhoto figcaption a{color:inherit;text-decoration:underline}
