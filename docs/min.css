@@ -1,3 +1,6 @@
+/* Noto Serif SC (SIL OFL 1.1, fonts/NotoSerifSC-OFL.txt), cut to the site's characters. Listed after Songti, so Apple devices never download it. */
+@font-face{font-family:'HY Serif';src:url('fonts/hy-serif-400.woff2?v=1') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF,U+2014,U+2018-2019,U+201C-201D,U+2026,U+00B7}
+@font-face{font-family:'HY Serif';src:url('fonts/hy-serif-600.woff2?v=1') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF,U+2014,U+2018-2019,U+201C-201D,U+2026,U+00B7}
 /* Minimal layer · everything is scoped to html.mn (see min.js) */
 html.mn{--paper:#f6f3ee;--milk:#f6f3ee;--ink:#1a1816;--deep:#1a1816;--brand:#1a1816;--berry:#8c2f22;--keyline:#e3ddd4;--hair:#e3ddd4;--night:#1a1816;--foot:env(safe-area-inset-bottom);--mute:#8a847c}
 html.mn body{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -77,3 +80,133 @@ html.mn header{padding:0!important;max-width:none!important;width:min(92%,1320px
 html.mn header .wordmark{margin:0!important}
 html.mn .liveHead>button:first-child,html.mn .liveHead>button:first-child i,html.mn .liveHead .mnBar button{color:var(--ink)!important;text-shadow:none!important}
 html.mn .liveHead{background:var(--paper)!important;padding-bottom:6px!important}
+
+/* ---------- Style School screens (school.js) ---------- */
+html.mn .mnScreen{height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--paper);color:var(--ink);display:flex;align-items:center;overflow:hidden;position:relative}
+html.mn .mnScreen .mnIn{width:min(88%,1180px);margin:0 auto;padding:80px 0 40px}
+html.mn .mnEye{display:flex;gap:18px;align-items:baseline;font:500 11px/1 system-ui;letter-spacing:.3em;color:var(--ink);padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:6vh}
+html.mn .mnEye span{letter-spacing:.2em;color:var(--mute)}
+html.mn .mnRules{list-style:none;margin:0;padding:0}
+html.mn .mnRules li{font:400 clamp(40px,6.4vw,96px)/1.18 var(--serif);letter-spacing:.01em;display:flex;align-items:baseline;gap:.5em}
+html.mn .mnRules li em{font:italic clamp(14px,1.3vw,18px)/1 Georgia,serif;color:var(--berry);width:2.2em;flex:none}
+html.mn .mnSmall{font-size:12.5px;color:var(--mute);letter-spacing:.06em;margin:4vh 0 0}
+html.mn .mnStats{display:grid;grid-template-columns:repeat(4,1fr);margin:5vh 0 0;border-top:1px solid var(--keyline)}
+html.mn .mnStats div{padding:18px 0 0}
+html.mn .mnStats dt{font:400 clamp(28px,3.2vw,44px)/1 Georgia,var(--serif)}
+html.mn .mnStats dd{margin:8px 0 0;font-size:12px;color:var(--mute);letter-spacing:.12em}
+html.mn .mnSchool h2{font:400 clamp(30px,3.6vw,52px)/1.2 var(--serif);margin:0 0 4vh}
+html.mn .mnCourses{display:grid;grid-template-columns:1fr 34%;gap:6%;align-items:start}
+html.mn .mnCourses ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--keyline)}
+html.mn .mnCourses li button{display:grid;grid-template-columns:44px minmax(120px,.9fr) 1.4fr auto;align-items:baseline;gap:12px;width:100%;padding:17px 0;border-bottom:1px solid var(--keyline);transition:padding .25s ease,color .25s ease}
+html.mn .mnCourses li button em{font:italic 13px Georgia,serif;color:var(--mute)}
+html.mn .mnCourses li button b{font:400 clamp(22px,2.1vw,30px)/1 var(--serif);display:flex;align-items:baseline;gap:12px}
+html.mn .mnCourses li button b i{font:500 10px/1 system-ui;font-style:normal;letter-spacing:.24em;color:var(--mute)}
+html.mn .mnCourses li button span{font-size:14px;color:var(--ink)}
+html.mn .mnCourses li button small{font-size:12px;color:var(--mute);letter-spacing:.06em;white-space:nowrap}
+html.mn .mnCourses li button>img{display:none}
+html.mn .mnCourses li button:hover{padding-left:12px;color:var(--berry)}
+html.mn .mnCourses li button:hover small{color:var(--berry)}
+html.mn .mnPeek{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#e9e4dc}
+html.mn .mnPeek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+html.mn .mnPeek img.on{opacity:1;transform:none}
+html.mn .mnPeek figcaption{position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:.14em;color:#fff;opacity:.8}
+html.mn .mnNote blockquote{margin:0;font:400 clamp(30px,4.4vw,64px)/1.32 var(--serif);max-width:18em;letter-spacing:.01em}
+html.mn .mnNote blockquote:before{content:"“";display:block;font:400 1.6em/0.6 Georgia,serif;color:var(--berry);margin-bottom:.15em}
+html.mn .mnActs{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:5vh}
+html.mn .mnActs button,html.mn .mnDown{font:500 12.5px/1 system-ui;letter-spacing:.18em;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--ink)}
+html.mn .mnActs button:hover,html.mn .mnDown:hover{color:var(--berry);border-color:var(--berry)}
+html.mn .mnDown{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);border:0;color:var(--mute)}
+html.mn .mnDown.on{transform:translateX(-50%)}
+html.mn .mnKick{display:flex;gap:14px;align-items:baseline;font:500 11px/1 system-ui;letter-spacing:.3em;color:var(--ink);margin-bottom:22px}
+html.mn .mnKick span{letter-spacing:.2em;color:var(--mute)}
+/* reveal */
+html.mn .mnRv{opacity:0;transform:translateY(22px);transition:opacity .9s ease var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+html.mn .mnRv.on{opacity:1;transform:none}
+html.mn .mnDown.mnRv{transform:translate(-50%,22px)}html.mn .mnDown.mnRv.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){html.mn .mnRv{opacity:1;transform:none;transition:none}}
+@media(max-width:760px){
+ html.mn .mnScreen .mnIn{width:88%;padding:76px 0 56px}
+ html.mn .mnEye{margin-bottom:4vh;flex-wrap:wrap;gap:8px 14px}
+ html.mn .mnRules li{font-size:clamp(30px,9vw,40px);line-height:1.3}
+ html.mn .mnStats{grid-template-columns:1fr 1fr;gap:0 16px}
+ html.mn .mnStats div{padding:14px 0}
+ html.mn .mnCourses{display:block}html.mn .mnPeek{display:none}
+ html.mn .mnSchool h2{font-size:26px;margin-bottom:2.4vh}
+ html.mn .mnCourses li button{grid-template-columns:28px 1fr 58px;grid-template-rows:auto auto;gap:3px 10px;padding:10px 0;align-items:center}
+ html.mn .mnCourses li button em{grid-row:span 2}
+ html.mn .mnCourses li button b{font-size:21px}
+ html.mn .mnCourses li button span{grid-column:2;font-size:12.5px;color:var(--mute)}
+ html.mn .mnCourses li button small{display:none}
+ html.mn .mnCourses li button>img{display:block;grid-column:3;grid-row:1/3;width:58px;height:58px;object-fit:cover}
+ html.mn .mnNote blockquote{font-size:clamp(26px,7.6vw,34px)}
+}
+#mnIndex .mnCursor{position:fixed;left:0;top:0;width:190px;height:240px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .25s ease,transform .18s cubic-bezier(.2,.7,.2,1);z-index:2}
+#mnIndex .mnCursor.on{opacity:1}
+@media(min-width:761px){html.mn .mnRules li{font-size:clamp(36px,5.2vw,80px)}}
+
+/* ================= 2026-12-19 · review round ================= */
+/* readable grey (4.85:1 on cream) */
+html.mn{--mute:#6f6a62}
+/* soft entrance on every page change */
+@keyframes hyIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.mn #main.hyIn>*{animation:hyIn .5s cubic-bezier(.2,.7,.2,1) both}
+dialog[open]{animation:hyIn .35s cubic-bezier(.2,.7,.2,1)}
+/* last colour from the old look */
+html.mn #main .wxHero{background:var(--ink)!important;color:var(--paper)}
+html.mn #main .wxHero:before,html.mn #main .wxHero:after{display:none!important}
+html.mn #main .sideGames b,html.mn #main .sideGames .winterEdit b,html.mn #main .gallery .art b{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)}
+html.mn #main .sideGames button:hover b{background:var(--ink)!important;color:var(--paper)!important}
+html.mn #main .runway svg circle{fill:var(--ink)}
+html.mn #main .runway svg text{fill:var(--paper)}
+html.mn #main .profile:before{display:none!important}
+@media(min-width:761px){html.mn #main .profile{grid-template-columns:1fr 1fr!important}}
+/* 目录 search */
+#mnIndex .mnFind{width:min(92%,1320px);margin:4vh auto 0;display:flex;flex-direction:column;gap:10px}
+#mnIndex .mnFind input{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:12px 0;font:400 clamp(18px,1.8vw,24px)/1.3 var(--serif);color:var(--ink);border-radius:0;outline:none;-webkit-appearance:none}
+#mnIndex .mnFind input::placeholder{color:var(--mute)}
+#mnIndex .mnVideo{align-self:flex-start;font:500 12.5px/1 system-ui;letter-spacing:.14em;padding:10px 0;color:var(--berry)}
+#mnIndex .mnVideo i{font-style:normal;margin-left:6px}
+#mnIndex [hidden]{display:none!important}
+#mnIndex .mnCols{margin-top:4vh}
+/* 今天 screen */
+html.mn .mnToday{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;align-items:end}
+html.mn .mnLabel{font:500 11px/1 system-ui;letter-spacing:.24em;color:var(--berry);margin-bottom:18px}
+html.mn .mnToday blockquote{font-size:clamp(26px,3.4vw,50px)!important}
+html.mn .mnDay{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+html.mn .mnDay button{display:grid;grid-template-columns:52px 1fr 18px;gap:12px;align-items:center;width:100%;padding:18px 0;border-bottom:1px solid var(--keyline);text-align:left;transition:padding .25s ease,color .25s}
+html.mn .mnDay button:hover{padding-left:10px;color:var(--berry)}
+html.mn .mnDay em{font:500 11px/1 system-ui;font-style:normal;letter-spacing:.2em;color:var(--mute)}
+html.mn .mnDay b{display:block;font:400 19px/1.35 var(--serif)}
+html.mn .mnDay span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.5}
+html.mn .mnDay i{font-style:normal;color:var(--mute)}
+@media(max-width:760px){
+ html.mn .mnToday{display:block}
+ html.mn .mnToday blockquote{font-size:24px!important}
+ html.mn .mnToday .mnActs{margin-top:2.4vh;gap:8px 24px}
+ html.mn .mnDay{margin-top:3vh}
+ html.mn .mnDay button{padding:11px 0;grid-template-columns:40px 1fr 14px}
+ html.mn .mnDay b{font-size:16px}
+ html.mn .mnDay span{font-size:12px;margin-top:2px}
+ html.mn .mnNote .mnIn{padding-top:70px}
+ html.mn .mnNote .mnEye{margin-bottom:2.6vh}
+ html.mn .mnNote .mnSmall{margin-top:1.6vh}
+ html.mn .mnDown{display:none}
+}
+/* welcome back */
+html.mn #main .mnBack{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:26px 0 0;padding:14px 0;border-top:1px solid var(--keyline);border-bottom:1px solid var(--keyline);font-size:13px}
+html.mn #main .mnBack span{font:500 11px/1 system-ui;letter-spacing:.22em;color:var(--berry)}
+html.mn #main .mnBack button{color:var(--ink);font-size:13px;text-decoration:underline;text-decoration-color:var(--keyline);text-underline-offset:5px}
+html.mn #main .mnBack button:hover{color:var(--berry);text-decoration-color:currentColor}
+html.mn #main .mnBack+.mnMore{margin-top:14px}
+/* add to home screen hint */
+.mnA2hs{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(92%,460px);display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--ink,#1a1816);color:#f6f3ee;z-index:900;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.mnA2hs.on{transform:translate(-50%,0)}
+.mnA2hs p{margin:0;flex:1;font-size:12.5px;line-height:1.5}
+.mnA2hs b{display:block;font:400 16px/1.3 var(--serif,serif);margin-bottom:2px}
+.mnA2hs i{font-style:normal}
+.mnA2hs .mnA2hsGo{color:#1a1816;background:#f6f3ee;padding:9px 14px;font-size:13px}
+.mnA2hs .mnA2hsX{color:#f6f3ee;opacity:.7;padding:6px;font-size:14px}
+html.mn #main .wxHero h1,html.mn #main .wxHero h1 *,html.mn #main .wxHero strong{color:#f6f3ee!important}
+html.mn #main .wxHero .wxTag{border-radius:0;background:transparent;border:1px solid #f6f3ee88}
+/* if min.js ever fails to load, keep the original menu */
+html.mn header:not(:has(.mnBar)) nav,html.mn header:not(:has(.mnBar)) .headTools{display:flex!important}

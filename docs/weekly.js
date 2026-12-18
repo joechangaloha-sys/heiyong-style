@@ -36,6 +36,7 @@ function look(l,t){
 function answers(t){
  return t.adv.map(i=>advice[i]).filter(Boolean).map(([url,q,,head,summary,,time])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span><small>问</small><strong>${esc(q)}</strong></span><span><small>黑勇说</small><b>${esc(head)}</b><em>${esc(summary)}</em></span><i>抖音 ${esc(time||'')} ↗</i></a></li>`).join('')
 }
+window.heiyongWeeklyNow=()=>{const I=issue(nowIndex());return {no:I.no,name:I.t.name}}
 window.heiyongWeekly=(k=nowIndex())=>{
  k=Math.max(0,Math.min(+k||0,nowIndex()))
  const cur=nowIndex(),I=issue(k),t=I.t,list=looksFor(t),next=issue(cur+1)

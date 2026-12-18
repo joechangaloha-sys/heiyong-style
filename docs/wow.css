@@ -155,7 +155,7 @@
 #main .personal .hostTouch:focus-visible{outline-offset:-5px}
 .hostCaption{display:block;text-shadow:0 1px 10px #1c100980}
 .hostCaption small{display:block;font:600 11px/1.6 system-ui;letter-spacing:.22em;color:inherit;opacity:.85}
-.hostCaption strong{display:block;font:500 clamp(40px,5vw,76px)/1.1 "Songti SC","Noto Serif SC",serif;letter-spacing:.04em;margin:4px 0 2px}
+.hostCaption strong{display:block;font:500 clamp(40px,5vw,76px)/1.1 "Songti SC","HY Serif","Noto Serif SC",serif;letter-spacing:.04em;margin:4px 0 2px}
 .hostCaption em{font:400 15px/1.6 system-ui;font-style:normal;letter-spacing:.18em}
 .hostPlay{flex:none;font:500 13px/2 system-ui;white-space:nowrap}
 #main .personal .hostPlay .welcomeState{display:inline-block;padding:0 13px;margin-right:2px;border:1px solid #fffc;border-radius:20px}

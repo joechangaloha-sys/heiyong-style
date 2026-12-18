@@ -1,0 +1,15 @@
+{
+ "name": "HEI YONG STYLE · 黑勇私人造型师",
+ "short_name": "黑勇",
+ "description": "跟黑勇学穿衣，学风格。依据黑勇已发布的视频整理 · 非官方演示。",
+ "lang": "zh-CN",
+ "start_url": "/?src=app",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#f6f3ee",
+ "theme_color": "#f6f3ee",
+ "icons": [
+  {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+ ]
+}

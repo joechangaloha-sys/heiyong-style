@@ -123,6 +123,7 @@ window.heiyongWeatherLocate=()=>{
  navigator.geolocation.getCurrentPosition(p=>{const la=Math.round(p.coords.latitude*10)/10,lo=Math.round(p.coords.longitude*10)/10;go(near(la,lo)||'你所在地',la,lo)},
   ()=>ask('没拿到位置（可能没有授权）。选一个城市也一样。'),{timeout:8000,maximumAge:36e5})
 }
+window.heiyongWeatherBrief=()=>{const s=read();if(!(s.w&&Date.now()-s.w.at<TTL))return s.name?{city:s.name}:null;const w=s.w,B=BANDS[bandOf(Math.round((w.hi*2+w.lo)/3))];return {city:s.name,now:w.now,lo:w.lo,hi:w.hi,sky:SKY(w.dcode),tip:B[3]}}
 function line(){const s=read();if(s.w&&Date.now()-s.w.at<TTL){const w=s.w;return `<span aria-hidden="true">${ICON(w.dcode)}</span> ${esc(s.name)} ${w.now}°，${SKY(w.dcode)} · <u>看黑勇今天怎么穿 →</u>`}return `<span aria-hidden="true">☀︎</span> 按今天的天气 · <u>看黑勇怎么穿 →</u>`}
 function entry(){
  const h1=$('#main .personal .consult h1')
