@@ -1370,7 +1370,7 @@ body.watch #main .journal{height:calc(var(--screen) - var(--mast,0px) - 45px)}
 @media(max-height:610px){body.watch #main .journal .folio{overflow-y:auto;justify-content:safe center}}
 #main .journal .reel.r0.personal{display:flex;align-items:center;justify-content:center;overflow:auto;padding:0;background:var(--paper);color:var(--deep)}
 .personal .salon{margin:auto;display:grid;grid-template-columns:minmax(0, .87fr) minmax(395px,1fr);gap:clamp(32px,6vw,105px);width:min(88%,1160px);align-items:center;height:92%;min-height:424px}
-.personal .portrait{position:relative;overflow:hidden;width:100%;height:100%;max-height:780px;background:#49271f url(host.jpg) center 30% / cover}
+.personal .portrait{position:relative;overflow:hidden;width:100%;height:100%;max-height:780px;background:#49271f url(host.jpg?v=2) center 30% / cover}
 #main .personal .portrait video.welcomeFilm{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 40%;filter:none}
 #main .personal .welcomeTouch{position:absolute;inset:0;display:flex;align-items:end;justify-content:space-between;padding:5%;width:100%;height:100%;background:linear-gradient(transparent 69%,#180c09aa);color:white;font:500 14px/2 system-ui}
 .personal .welcomeState{padding:0 13px;border:1px solid #fffc;border-radius:20px;font-weight:500}
@@ -1468,7 +1468,7 @@ body.watch #main .journal{height:calc(var(--screen) - var(--mast,0px) - 45px)}
 .coverNav button:hover{background:#fff4;text-decoration:none}
 #main .personal .consult{max-width:575px;min-width:0;justify-self:center}
 .hostLine{display:grid;grid-template-columns:62px 1fr;column-gap:14px;align-items:center;justify-items:start}
-.miniHost{display:block;position:relative;grid-row:1/3;width:100%;aspect-ratio:1;background:#d5c0ad url(host.jpg) center / cover;border-radius:50%}
+.miniHost{display:block;position:relative;grid-row:1/3;width:100%;aspect-ratio:1;background:#d5c0ad url(host.jpg?v=2) center / cover;border-radius:50%}
 #main .hostLine .miniHost video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:70% 45%;border-radius:50%}
 .miniHost i{position:absolute;bottom:0;right:0;color:white;border:2px solid var(--paper);font:10px/20px system-ui;background:var(--brand);height:24px;width:24px;border-radius:50%}
 #main .hostLine .signature,#main .hostLine .welcomeTouch{display:block;position:static;color:var(--brand);font:600 15px system-ui;background:none;padding:0;height:auto;min-height:30px;letter-spacing:.05em;width:auto}
@@ -1596,7 +1596,7 @@ dialog.sheet:has(.mixStudio){width:min(960px,96vw);max-height:94dvh;margin:auto;
  #main .personal .consult .hostLine .welcomeTouch{min-height:34px}
  #main .personal .consult .hostLine .miniHost{width:32px}
 }
-</style><link rel="stylesheet" href="wow.css?v=10"><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" aria-label="关注黑勇：抖音、微信视频号、小红书" onclick="showChannels()"><strong>关注黑勇</strong><em aria-hidden="true">↗︎</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
+</style><link rel="stylesheet" href="wow.css?v=11"><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="wardrobe()">造型室</button><button onclick="photoDesk()">我的衣橱</button></nav><div class=headTools><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" aria-label="关注黑勇：抖音、微信视频号、小红书" onclick="showChannels()"><strong>关注黑勇</strong><em aria-hidden="true">↗︎</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
 function applyPalette(warm){
@@ -2301,7 +2301,7 @@ function setupStories(){
  }
 }
 function greeting(){
- sheet('黑勇　/　无声开场','<div class="introPlayer"><video autoplay controls muted playsinline poster="host.jpg" src="welcome-lite.mp4"></video><button class="bookLink" onclick="about()">看懂黑勇这身搭配 ↗</button><button class="outline" onclick="this.closest(\'dialog\').close();jump(1)">看完整讲解 ↗</button></div>')
+ sheet('黑勇　/　无声开场','<div class="introPlayer"><video autoplay controls muted playsinline poster="host.jpg?v=2" src="welcome-lite.mp4"></video><button class="bookLink" onclick="about()">看懂黑勇这身搭配 ↗</button><button class="outline" onclick="this.closest(\'dialog\').close();jump(1)">看完整讲解 ↗</button></div>')
 }
 function beginRemix(ref=featuredRow()){
  const row=bookRows[ref]
@@ -3751,4 +3751,4 @@ function trackFirst(saved){
  }catch{}
 }
 
-if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><script src="wow.js?v=3" defer></script><script src="season.js?v=2" defer></script><script src="closet.js?v=1" defer></script><script src="clips.js?v=1" defer></script><script src="weekly.js?v=1" defer></script><script src="about.js?v=1" defer></script></html>
+if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><script src="wow.js?v=3" defer></script><script src="season.js?v=2" defer></script><script src="closet.js?v=1" defer></script><script src="clips.js?v=1" defer></script><script src="weekly.js?v=1" defer></script><script src="about.js?v=2" defer></script></html>

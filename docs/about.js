@@ -31,7 +31,7 @@ const facts=()=>{
 window.heiyongAbout=()=>{
  const max=TOPICS[0][1]
  show(`<div class="abPage" id="abPage">
- <section class="abHero"><figure><img src="host.jpg" alt="黑勇" width="828" height="1240"></figure>
+ <section class="abHero"><figure><img src="host.jpg?v=2" alt="黑勇" width="828" height="1240"></figure>
  <div class="abIntro"><div class="eyebrow">ABOUT　·　关于黑勇</div><h1>黑勇<span>Hei Yong</span></h1>
  <p class="abRole">私人造型师 · 「黑勇脱口秀」主讲</p>
  <p class="abLead">他在抖音讲西装、面料和配色，也讲设计师和品牌背后的故事。讲法很直接：先看场合，再看面料，最后留一点给自己的喜好。</p>
