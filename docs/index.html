@@ -3282,7 +3282,7 @@ function listBook(){
 }
 function readBook(n){
  const d=document.querySelector('dialog.sheet')
- if(d.querySelector('.bookIndex'))bookPos=d.scrollTop
+ if(d?.querySelector('.bookIndex'))bookPos=d.scrollTop
  bookIndex=n
  const {r,why}=bookSet[n]
  sheet('搭配手记　/　THE EDIT',`<section class=editBook>
