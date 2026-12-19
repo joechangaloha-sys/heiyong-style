@@ -45,7 +45,7 @@ window.heiyongWeekly=(k=nowIndex())=>{
  show(`<div class="wkPage" id="wkPage" data-k="${k}">
  <div class="wkMast"><div class="eyebrow">THE WEEKLY PIECE　·　NO. ${I.no}</div><div class="wkDates">${md(I.from)} — ${md(I.to)}　·　每周一更新</div></div>
  <section class="wkHero"><div class="wkHeroArt" style="--pk:#${flatColors[heroPiece(t)[2]]}">${drawPiece(heroPiece(t))}</div>
- <div class="wkHeroText"><div class="wkSeries">每周一件</div><h1>${k===cur?'这周穿':'第 '+I.no+' 期'}：${t.name}</h1>
+ <div class="wkHeroText"><div class="wkSeries">每周一件</div><button class="hyInline" onclick="HY.open(0)">只改一处 ↗</button><h1>${k===cur?'这周穿':'第 '+I.no+' 期'}：${t.name}</h1>
  <p class="wkIntro">${t.intro}</p>
  <p class="wkStat">在黑勇的 ${videoEdits.length} 段穿搭视频里，${t.name}出现了 <b>${total}</b> 次。</p>
  <div class="wkActs"><button class="wkPrimary" onclick="photoDesk()">拍我的${t.name}，配一身 ↗</button><button onclick="heiyongPicks(1)">看他最常穿的单品 ↗</button></div>

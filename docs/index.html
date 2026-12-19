@@ -1490,6 +1490,8 @@ body.watch #main .journal{height:calc(var(--screen) - var(--mast,0px) - 45px)}
 dialog.sheet:has(.mixStudio){width:min(960px,96vw);max-height:94dvh;margin:auto;padding:24px clamp(20px,3vw,42px);overflow:auto;overscroll-behavior:contain}
 .mixStudio{display:grid;grid-template-columns:40% 1fr;gap:5%;margin-top:20px}
 .mixPhoto{position:relative;min-height:300px}
+.originalPieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:12px;background:#eeeae2;padding:24px 18px 56px;min-height:100%}
+.originalPieces svg{width:100%;height:120px}
 .mixPhoto img{position:absolute;inset:0;object-fit:cover;object-position:center 12%;width:100%;height:100%}
 .mixPhoto>span{position:absolute;bottom:12px;left:12px;color:white;background:#25160ba8;padding:5px 10px;font:12px system-ui}
 .mixHeading,.mixActions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -2228,6 +2230,7 @@ function personal(){
  <h1>今天，怎么穿？</h1>
  <p>直播间刚到手的那件，或衣橱里的任何一件，配成今天的一身。</p>
  ${askForm().replace(/<button type="button" class="lens".*?<\/button>/,'').replace('问黑勇 · 穿搭或今晚 03','比如，明天见客户穿什么？').replace('>↗</button>','>提问</button>')}
+ <div class="hyStarts"><button onclick="HY.prompt(0)">我有一件…</button><button onclick="HY.prompt(1)">我要去…</button></div>
  <button class="dressMe" onclick="fromLive()">直播间买的那件，怎么穿　→</button>
  <div class="starter"><button onclick="jump(1)">看黑勇讲穿搭 ↓</button></div>
  <small>依据黑勇视频整理 · AI 辅助搭配 · 非官方演示</small>
@@ -2280,7 +2283,7 @@ const stories=[
 let storyIndex=0
 const starterId=()=>[0,29,32,31][storyIndex]
 const starterLabel=()=>['驼色大衣怎么搭？','衬衫外套怎么搭？','牛仔裤配什么？','亚麻长裤怎么搭？'][storyIndex]
-const mixScene=ref=>stories.find(s=>s[0]===editions.indexOf(ref))[1]
+const mixScene=ref=>stories.find(s=>s[0]===editions.indexOf(ref))?.[1]??bookRows[ref]?.occasion??'搭配'
 const featuredRow=()=>editions[stories[storyIndex][0]]
 function storyCard(){
  const [id,where,title,tip,colors]=stories[storyIndex]
@@ -2318,10 +2321,12 @@ function beginRemix(ref=featuredRow()){
 function paintRemix(){
  const {ref,parts}=currentFit,r=bookRows[ref]
  const changed=parts.some((p,i)=>p.name!==r.pieces[i][0])
- const photo=editions.indexOf(ref)
- sheet('试搭　/　LOOK 0'+(stories.findIndex(s=>s[0]===photo)+1),`<section class="mixStudio">
- <div class="mixPhoto"><img src="look-${photo}.webp" alt="原搭配，AI 示意"><span>原搭配 · AI 示意</span></div>
- <div class="mixDetails"><div class="mixHeading"><h2>${stories.find(s=>s[0]===photo)[2]}</h2>${lightPanel()}</div>
+ const photo=editions.indexOf(ref),story=stories.find(s=>s[0]===photo)
+ const label=story?'LOOK 0'+(stories.indexOf(story)+1):'黑勇心选 · '+esc(r.occasion)
+ const art=story?`<img src="look-${photo}.webp" alt="原搭配，AI 示意"><span>原搭配 · AI 示意</span>`:`<div class="originalPieces">${r.pieces.map(t=>'<div>'+drawPiece(t)+'</div>').join('')}</div><span>原搭配 · 单品示意</span>`
+ sheet('试搭　/　'+label,`<section class="mixStudio">
+ <div class="mixPhoto">${art}</div>
+ <div class="mixDetails"><div class="mixHeading"><h2>${esc(story?.[2]??r.title)}</h2>${lightPanel()}</div>
  <p>点一件换款，预览下方配色变化。</p>
  <div class="mixPieces">${parts.map((p,i)=>'<button onclick="cycleMix('+i+')" aria-label="替换'+esc(p.name)+'"><span class="swatchPic lit">'+drawPiece(p.art)+'</span><span>'+esc(p.name)+'</span><b>换一件 ↻</b></button>').join('')}</div>
  <div class="mixActions"><button onclick="beginRemix(${ref})" disabled>恢复原搭配</button><button class="mixSave" onclick="storeFit(this,true)">♡ 存到本机衣橱</button></div>
@@ -2339,6 +2344,7 @@ function cycleMix(i){
   (p.kind!==6||t[1]==='bag')&&
   (r.occasion!=='通勤'||!['tank','shorts','shortskirt','sandal'].includes(t[1]))&&
   (f.ref!==5||!['skirt','shortskirt','tank'].includes(t[1])))
+ if(!options.some(t=>t[0]!==p.name)){const b=document.querySelectorAll('.mixPieces button')[i];b.disabled=true;b.querySelector('b').textContent='暂无替换';return}
  const next=options[(options.findIndex(t=>t[0]===p.name)+1)%options.length]
  f.parts[i]=piecePart(next)
  const b=document.querySelectorAll('.mixPieces button')[i]
@@ -2354,7 +2360,7 @@ function cycleMix(i){
 
 function home(){
  pos=0;
- let m=main.querySelector('.stream');if(m){m.scrollTo({top:0,behavior:'smooth'});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)playWelcome(m.querySelector('.welcomeFilm'));return}
+ let m=main.querySelector('.stream');if(m){m.scrollTo({top:0,behavior:'smooth'});m.querySelector('.welcomeFilm')?.pause();return}
  show('<div class="stream fullbleed journal" tabindex="0">'+reels.map(([k,h,t,g,p],j)=>!j?personal():`<section class="reel r${j}" data-no="${j}">
  ${fashionPage(j)}
  <div class="filmPlate"><video playsinline muted loop preload="none" poster="poster-${media[j-1].replace('.mp4','')}.jpg"></video><button class=vidTouch aria-label="播放或暂停" onclick="pauseReel()"></button><span class=duration>▶︎ 回放 · ${['0:05','0:15','0:30','1:00'][j-1]}</span><div class=track></div></div>
@@ -2408,7 +2414,7 @@ function prepareWelcome(){
  v.onerror=()=>{v.style.visibility='hidden';welcomeState(v,'重新加载')}
  v.onloadeddata=()=>v.style.visibility='visible'
  if(v.error)v.onerror()
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData)playWelcome(v)
+ welcomeState(v,'播放')
 }
 function activeV(){return main.querySelector('.r'+pos+' video')}
 function activate(s){
@@ -3998,4 +4004,4 @@ function trackFirst(saved){
  }catch{}
 }
 
-if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><script src="wow.js?v=4" defer></script><script src="season.js?v=4" defer></script><script src="closet.js?v=2" defer></script><script src="clips.js?v=1" defer></script><script src="weekly.js?v=4" defer></script><script src="about.js?v=3" defer></script><script src="fabric.js?v=4" defer></script><script src="search.js?v=2" defer></script><script src="weather.js?v=3" defer></script><script src="poster.js?v=1" defer></script><script src="me.js?v=1" defer></script><script src="min.js?v=3" defer></script><script src="school.js?v=4" defer></script><script src="nav.js?v=2" defer></script><link rel="stylesheet" href="editorial.css"><script src="editorial.js" defer></script></html>
+if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><script src="wow.js?v=4" defer></script><script src="season.js?v=4" defer></script><script src="closet.js?v=2" defer></script><script src="clips.js?v=1" defer></script><script src="weekly.js?v=5" defer></script><script src="about.js?v=3" defer></script><script src="fabric.js?v=4" defer></script><script src="search.js?v=2" defer></script><script src="weather.js?v=3" defer></script><script src="poster.js?v=1" defer></script><script src="me.js?v=1" defer></script><script src="min.js?v=4" defer></script><script src="school.js?v=5" defer></script><script src="nav.js?v=2" defer></script><link rel="stylesheet" href="editorial.css"><script src="editorial.js" defer></script><link rel="stylesheet" href="atelier.css"><script src="atelier.js" defer></script></html>

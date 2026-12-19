@@ -73,7 +73,7 @@ function screens(){
  <div class="mnScreen mnNote"><div class="mnIn">
   <div class="mnEye mnRv">TODAY<span>今天 · ${d.getMonth()+1} 月 ${d.getDate()} 日</span></div>
   <div class="mnToday"><div>
-   <div class="mnLabel mnRv" style="--d:.1s">今日一课</div>
+   <div class="mnLabel mnRv" style="--d:.1s">今日一课　<button class="hyInline" onclick="HY.open(1)">节气衣橱 ↗</button></div>
    <blockquote class="mnRv" style="--d:.15s">${N[2]}</blockquote>
    <p class="mnSmall mnRv" style="--d:.35s">《${N[0]}》${N[1]}　·　笔记整理自黑勇的视频，不是原话</p>
    <div class="mnActs mnRv" style="--d:.45s"><button onclick="heiyongNoteGo()">看这一段 →</button><button onclick="heiyongSearch()">搜他讲过的全部 687 段 →</button></div>

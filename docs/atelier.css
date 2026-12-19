@@ -1,0 +1,64 @@
+html.mn .mnBar button.hyOpen,html.mn .hyInline,#main .hyStarts button{color:#782f38!important;font:500 14px/1.3 system-ui;letter-spacing:.05em;background:none;border:0;padding:0;min-height:40px}
+#main .hyStarts{display:flex;gap:26px;align-items:center;flex-shrink:0}
+html.mn #main .mnMore{margin:10px 0}
+html.mn #main .personal .consult{max-height:100%;overflow-y:auto}
+html.mn #main .personal .consult .dressMe{margin:0;min-height:38px}
+html.mn #main .personal .hostCover{background-position:55% 5%}
+.hyIssue{width:min(980px,96vw);max-width:none;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border:0;padding:0;margin:auto;background:#f7f6f2;color:#211e19;font:15px/1.65 system-ui;text-align:left}
+.hyIssue::backdrop{background:#211a14a6;backdrop-filter:blur(6px)}
+.hyIssue article{padding:18px clamp(20px,3vw,44px) 32px}
+.hyIssue :is(button,a){cursor:pointer;background:none;color:inherit;border:0;border-radius:0;padding:0;min-height:42px;font:inherit;letter-spacing:normal;text-decoration:none}
+.hyIssue :focus-visible{outline:2px solid #782f38;outline-offset:2px}
+.hyIssue .hyTop,.hyTabs,.hyNav,.hyBands{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hyIssue .hyTop{justify-content:space-between;font:16px Georgia,'Songti SC',serif;letter-spacing:.06em}
+.hyIssue .hyTop button{font:26px Georgia;width:42px}
+.hyTabs{border-bottom:1px solid #cec7bd;gap:clamp(14px,3vw,38px)}
+.hyIssue .hyTabs button{font:500 clamp(14px,1.7vw,18px) var(--serif);padding:8px 0 13px}
+.hyIssue button[aria-pressed=true]{box-shadow:inset 0 -2px #782f38;color:#782f38}
+.hyIssue button:hover,.hyIssue a,.hyIssue .hyNav button{color:#782f38}
+.hyIssue .hyNav button,.hyIssue .hyBands button{font-size:14px}
+.hyNav{margin:12px 0;gap:10px 22px}
+.hyBands{gap:4px 14px;margin-bottom:18px}
+.hySplit{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:5%;align-items:center;margin-top:22px}
+.hyImage{position:relative}
+.hyImage img{width:100%;height:clamp(350px,55vh,540px);object-fit:cover;object-position:center 22%;display:block}
+.hyIssue .hyImage small{position:absolute;bottom:12px;left:12px;padding:5px 10px;color:white;background:#281b0fbd}
+.hyIssue h2{font:400 clamp(29px,3.2vw,45px)/1.3 var(--serif);margin:10px 0 14px;text-align:left;color:#211e19}
+.hyIssue p{font:15px/1.75 system-ui;color:#61594f;margin:12px 0 18px}
+.hyIssue p:empty{margin:10px 0}
+.hyIssue small{display:block;font:12px/1.6 system-ui;color:#675e55;margin:7px 0}
+.hyIssue hr{border:0;border-top:1px solid #cec7bd;margin:22px 0}
+.hyChoices,.hyBoard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.hyIssue .hyChoices button{font-size:14px;padding-bottom:9px}
+.hyChoices svg,.hyBoard svg,.hyBoard img{display:block;width:100%;height:auto;max-height:145px;object-fit:contain;margin-bottom:9px}
+.hyBoard{grid-template-columns:1fr 1fr;gap:2px;background:#f7f6f2}
+.hyBoard>div{background:#eae6de;text-align:center;padding:14px 6px}
+.hyBoard .hyExtra{display:flex;flex-direction:column;justify-content:center;background:#e7d8ca;font-size:30px}
+.hyGallery{display:flex;overflow-x:auto;gap:8px}
+.hyGallery img{width:68px;height:80px;object-fit:cover}
+.hyIssue .hyAction{color:white;background:#23201d;padding:10px 19px;font-size:14px}
+.hyIssue .hyAction:hover{color:white;background:#782f38}
+@media(max-width:760px){
+ html.mn .mnBar{gap:11px}
+ html.mn .mnBar button.hyOpen{font-size:12px;letter-spacing:0}
+ html.mn #main .personal .hostCover{min-height:clamp(174px,35dvh,410px)}
+ html.mn #main .personal .consult{max-height:calc(100% - 35dvh);flex-shrink:1}
+ html.mn #main .personal .consult .mnMore{margin:3px 0;min-height:32px}
+ html.mn #main .personal .consult .mnBack{margin-top:4px}
+ .hyIssue{width:100vw;max-height:97dvh;margin:auto auto 0}
+ .hyIssue article{padding:8px 5vw calc(24px + env(safe-area-inset-bottom))}
+ .hyIssue .hyTabs{justify-content:space-between;gap:4px}
+ .hyIssue .hyTabs button{font-size:clamp(12px,3.6vw,16px)}
+ .hyIssue .hyNav{gap:3px 13px;margin:6px 0}
+ .hyIssue .hyNav button{font-size:13px}
+ .hySplit{display:block;margin-top:12px}
+ .hyImage img{height:min(27dvh,255px);object-position:50% 25%}
+ .hyIssue h2{font-size:26px;margin:16px 0 8px}
+ .hyIssue p{font-size:14px;margin:8px 0 12px}
+ .hyBoard{grid-template-columns:repeat(4,1fr);margin:0}
+ .hyBoard>div{padding:10px 2px}
+ .hyBoard svg,.hyBoard img{height:82px}
+ .hyBoard small{font-size:11px}
+ .hyChoices svg{max-height:92px}
+}
+@media(max-width:390px){html.mn .mnBar .mnMenu span{display:none}html.mn .mnBar{gap:9px}html.mn .mnBar .hyOpen{white-space:nowrap}html.mn .wordmark,html.mn .liveHead>button:first-child{font-size:16px}}

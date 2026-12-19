@@ -31,7 +31,7 @@ const INDEX=[
 ]
 const FLAT=INDEX.flatMap(g=>g[2])
 const ICON_SEARCH='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.4"/></svg>'
-function bar(){return `<div class="mnBar"><button class="mnSearch" aria-label="搜黑勇讲过的" onclick="heiyongSearch()">${ICON_SEARCH}</button><button class="mnMenu" aria-label="打开目录" aria-haspopup="dialog" onclick="heiyongIndex()"><span>目录</span><i></i></button></div>`}
+function bar(){return `<div class="mnBar"><button class="hyOpen" onclick="HY.open(0)">穿搭手记</button><button class="mnSearch" aria-label="搜黑勇讲过的" onclick="heiyongSearch()">${ICON_SEARCH}</button><button class="mnMenu" aria-label="打开目录" aria-haspopup="dialog" onclick="heiyongIndex()"><span>目录</span><i></i></button></div>`}
 let n=0
 window.heiyongIndex=()=>{
  if($('#mnIndex'))return
