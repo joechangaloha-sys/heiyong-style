@@ -1,0 +1,23 @@
+html.mn.editorial{--paper:#f7f6f2;--milk:#f7f6f2;--ink:#201e1b;--berry:#782f38;--keyline:#dad6ce;--mute:#665f58}
+.editorial #main .personal .hostCover{background:#c1ac96 url(portrait-ai.jpg) 58% 10%/cover}
+.editorial #main .personal .hostCover video.welcomeFilm.finished{opacity:0}
+html.mn.editorial .mnKick,html.mn.editorial #main .dressMe{color:#782f38}
+html.mn.editorial .mnMethod{overflow-y:auto}
+html.mn.editorial .mnMethod .mnIn{margin:auto;padding:76px 0 60px}
+html.mn.editorial .mnMethod .mnEye{margin-bottom:2.4vh}
+html.mn.editorial .mnMethod .mnStats{margin-top:2vh}
+html.mn.editorial .mnRules{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+html.mn.editorial .mnRules li{display:block;font-size:clamp(18px,1.8vw,30px);line-height:1.35}
+html.mn.editorial .mnRules li em{display:block;margin:12px 0 8px;width:auto;font-size:14px}
+html.mn.editorial .mnRules li:before{content:"";display:block;background:url(chapters-e4ab1d95.webp) 0 0/400% auto no-repeat;height:min(31vh,32vw)}
+html.mn.editorial .mnRules li:nth-child(2):before{background-position:33.33% 30%}
+html.mn.editorial .mnRules li:nth-child(3):before{background-position:100% 0}
+@media(max-width:760px){
+html.mn.editorial .mnRules{grid-template-columns:1fr;gap:1.5vh}
+html.mn.editorial .mnRules li{font-size:clamp(18px,5vw,22px)}
+html.mn.editorial .mnRules li:before{float:left;width:min(33vw,15vh);height:min(16vh,40vw);margin-right:5vw}
+html.mn.editorial .mnRules li em{padding-top:2vh;margin:0 0 8px}
+html.mn.editorial .mnMethod .mnStats{grid-template-columns:repeat(4,1fr);gap:4px}
+html.mn.editorial .mnMethod .mnStats dt{font-size:21px}
+html.mn.editorial .mnMethod .mnStats dd{font-size:11px}
+}
