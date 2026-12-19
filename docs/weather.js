@@ -70,7 +70,7 @@ const pt=([id,t,txt])=>`<li><a href="${V(id)}" target="_blank" rel="noopener nor
 function looksFor(re){return (typeof videoEdits!=='undefined'?videoEdits:[]).map((v,j)=>({v,j})).filter(({v})=>v[4].some(p=>re.test(p[0]))).slice(0,3)}
 function lookCard({v,j},re){
  const [url,time,occ,title,pieces]=v
- return `<article class="fbLook"><button class="fbLookArt" onclick="beginRemix(${j})" aria-label="试换单品：${esc(title)}">${pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}</button><div><small>${occ}　·　抖音 ${time}</small><strong>${esc(title)}</strong><ul>${pieces.map(p=>'<li'+(re.test(p[0])?' class="fbHit"':'')+'>'+esc(p[0])+'</li>').join('')}</ul><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">看抖音原片 ↗</a></div></article>`
+ return `<article class="fbLook"><button class="fbLookArt" onclick="beginRemix(${j})" aria-label="试换单品：${esc(title)}">${wearPhoto(videoEdits[j][0])}${pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}</button><div><small>${occ}　·　抖音 ${time}</small><strong>${esc(title)}</strong><ul>${pieces.map(p=>'<li'+(re.test(p[0])?' class="fbHit"':'')+'>'+esc(p[0])+'</li>').join('')}</ul><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">看抖音原片 ↗</a></div></article>`
 }
 const cityRow=cur=>`<div class="wxCities" role="list">${`<button class="wxLoc" onclick="heiyongWeatherLocate()">◎ 用我的位置</button>`}${CITIES.map(c=>`<button role="listitem" ${c[0]===cur?'aria-current="true"':''} onclick="heiyongWeatherCity('${c[0]}')">${c[0]}</button>`).join('')}</div>`
 const bandRow=cur=>`<div class="wxBands">${BANDS.map((b,i)=>`<button ${i===cur?'aria-current="true"':''} onclick="heiyongWeatherBand(${i})">${b[2]}</button>`).join('')}</div>`

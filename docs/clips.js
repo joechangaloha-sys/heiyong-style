@@ -19,7 +19,7 @@ function collect(){
 const fmt=d=>{const now=new Date();return (d.getFullYear()===now.getFullYear()?'':d.getFullYear()+'年')+(d.getMonth()+1)+'月'+d.getDate()+'日'}
 function art(c){
  if(c.poster)return `<span class="clArt clPoster"><img src="${c.poster}" alt="" loading="lazy"><b>▶︎ 在本站看</b></span>`
- if(c.pieces)return `<span class="clArt" style="--pk:#${flatColors[c.pieces[0][2]]}">${c.pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}</span>`
+ if(c.pieces)return `<span class="clArt" style="--pk:#${flatColors[c.pieces[0][2]]}">${wearPhoto(c.url)}${c.pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}</span>`
  const h=c.hex.length?c.hex:['e5d6bd','c99759','795038']
  return `<span class="clArt clBands">${h.map(x=>'<i style="background:#'+x+'"></i>').join('')}<em>${esc(c.tag)}</em></span>`
 }

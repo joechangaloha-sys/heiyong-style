@@ -63,7 +63,7 @@ function looksFor(L){
 function advFor(L){return advice.map((a,i)=>({a,i})).filter(({a})=>L.adv.test(a[1]+a[3])).slice(0,4)}
 function lookCard({v,j},L){
  const [url,time,occ,title,pieces]=v
- return `<article class="fbLook"><button class="fbLookArt" onclick="beginRemix(${j})" aria-label="试换单品：${esc(title)}">${pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}</button><div><small>${occ}　·　抖音 ${time}</small><strong>${esc(title)}</strong><ul>${pieces.map(p=>'<li'+(L.look.test(p[0])?' class="fbHit"':'')+'>'+esc(p[0])+'</li>').join('')}</ul><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">看抖音原片 ↗</a></div></article>`
+ return `<article class="fbLook"><button class="fbLookArt" onclick="beginRemix(${j})" aria-label="试换单品：${esc(title)}">${wearPhoto(videoEdits[j][0])}${pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}</button><div><small>${occ}　·　抖音 ${time}</small><strong>${esc(title)}</strong><ul>${pieces.map(p=>'<li'+(L.look.test(p[0])?' class="fbHit"':'')+'>'+esc(p[0])+'</li>').join('')}</ul><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">看抖音原片 ↗</a></div></article>`
 }
 window.heiyongFabricKeys=()=>LESSONS.map(L=>L.k)
 window.heiyongFabricNext=()=>{const d=read(),i=LESSONS.findIndex(L=>!d.includes(L.k));return {done:d.length,total:LESSONS.length,next:i<0?null:i,name:i<0?null:LESSONS[i].name}}

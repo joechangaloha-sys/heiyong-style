@@ -10,7 +10,7 @@ const COURSES=[
  ['面料','FABRIC','先摸，再看，再买。','面料课 · 8 节','heiyongFabric','school-fabric.webp'],
  ['颜色','COLOUR','找到最衬你的那几种颜色。','四季色彩 · 自拍测一测','seasonTest','school-colour.webp'],
  ['单品','THE PIECE','一周，讲透一件。','每周一件','heiyongWeekly','school-piece.webp'],
- ['搭配','THE LOOK','看他真穿过、真讲过的一身。','黑勇心选','heiyongPicks','school-look.webp'],
+ ['搭配','THE LOOK','看他穿过或讲过的一身。','黑勇心选','heiyongPicks','host.jpg'],
  ['练习','PRACTICE','每天六题，练出眼力。','每日挑战','magazine','school-practice.webp']
 ]
 const NOTES=[

@@ -19,7 +19,7 @@ const INDEX=[
   ['四季色彩','一张自拍，找出最衬你的颜色',['seasonTest'],'f5a72ce699daa8bc.jpg'],
   ['每日挑战','黑勇出题，你来接招',['magazine'],'815cad38663dbc99.jpg']]],
  ['阅读','READ',[
-  ['黑勇心选','他真穿过、真讲过的搭配',['heiyongPicks'],'look-3.webp'],
+  ['黑勇心选','他穿过或讲过的搭配',['heiyongPicks'],'host.jpg'],
   ['每周一件','每周讲透一件单品',['heiyongWeekly'],'2e8607af1bd6be92.jpg'],
   ['面料课','八节课，从羊绒到亚麻',['heiyongFabric'],'fabric-cashmere.webp'],
   ['最新视频','按时间排列的原片',['heiyongClips'],'host-cover.webp'],

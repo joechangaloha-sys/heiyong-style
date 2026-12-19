@@ -27,7 +27,7 @@ const heroPiece=t=>{for(const l of looksFor(t)){const p=l.pieces.find(p=>t.shape
 const saved=()=>{try{return JSON.parse(localStorage.getItem('hy-picks-v1'))||[]}catch{return []}}
 function look(l,t){
  const on=saved().includes(l.key)
- return `<article class="pkLook wkLook"><button class="pkArt" style="--pk:#${flatColors[l.pieces[0][2]]}" onclick="beginRemix(${l.j})" aria-label="试换单品：${esc(l.title)}">${l.pieces.map(p=>'<span class="'+(t.shapes.includes(p[1])?'wkStar':'')+'">'+drawPiece(p)+'</span>').join('')}<em>试换单品 ↻</em></button>
+ return `<article class="pkLook wkLook"><button class="pkArt" style="--pk:#${flatColors[l.pieces[0][2]]}" onclick="beginRemix(${l.j})" aria-label="试换单品：${esc(l.title)}">${l.pieces.map(p=>'<span class="'+(t.shapes.includes(p[1])?'wkStar':'')+'">'+drawPiece(p)+'</span>').join('')}${wearPhoto(l.key)}<em>试换单品 ↻</em></button>
  <div class="pkBody"><small>${l.occ}　·　抖音 ${l.time}</small><h3>${esc(l.title)}</h3>
  <ul>${l.pieces.map(p=>'<li'+(t.shapes.includes(p[1])?' class="wkHit"':'')+'><i style="background:#'+flatColors[p[2]]+'"></i>'+esc(p[0])+'</li>').join('')}</ul>
  <p>${esc(l.detail||l.lesson)}</p>
@@ -44,17 +44,17 @@ window.heiyongWeekly=(k=nowIndex())=>{
  const past=[...Array(cur+1).keys()].reverse().filter(x=>x!==k)
  show(`<div class="wkPage" id="wkPage" data-k="${k}">
  <div class="wkMast"><div class="eyebrow">THE WEEKLY PIECE　·　NO. ${I.no}</div><div class="wkDates">${md(I.from)} — ${md(I.to)}　·　每周一更新</div></div>
- <section class="wkHero"><div class="wkHeroArt" style="--pk:#${flatColors[heroPiece(t)[2]]}">${drawPiece(heroPiece(t))}</div>
+ <section class="wkHero"><div class="wkHeroArt" style="--pk:#${flatColors[heroPiece(t)[2]]}">${drawPiece(heroPiece(t))}${wearPhoto(t.key,false)}</div>
  <div class="wkHeroText"><div class="wkSeries">每周一件</div><button class="hyInline" onclick="HY.open(0)">只改一处 ↗</button><h1>${k===cur?'这周穿':'第 '+I.no+' 期'}：${t.name}</h1>
  <p class="wkIntro">${t.intro}</p>
  <p class="wkStat">在黑勇的 ${videoEdits.length} 段穿搭视频里，${t.name}出现了 <b>${total}</b> 次。</p>
  <div class="wkActs"><button class="wkPrimary" onclick="photoDesk()">拍我的${t.name}，配一身 ↗</button><button onclick="heiyongPicks(1)">看他最常穿的单品 ↗</button></div>
  <small>编辑按语 · 依据黑勇视频整理 · 非官方演示</small></div></section>
- <h2 class="wkH">黑勇这样穿　<span>${list.length} 身</span></h2>
+ <h2 class="wkH">黑勇讲搭配　<span>${list.length} 身</span></h2>
  <div class="pkGrid">${list.slice(0,6).map(l=>look(l,t)).join('')}</div>
  ${list.length>6?`<button class="wkMore" onclick="heiyongPicks(0,'全部','${t.shapes[0]}')">看全部 ${list.length} 身 ↗</button>`:''}
  ${t.adv.length?`<h2 class="wkH">黑勇答过　<span>${t.adv.length} 问</span></h2><ol class="wkQA">${answers(t)}</ol>`:''}
- <aside class="wkNext"><div><small>下周一 · ${md(next.from)}</small><strong>第 ${next.no} 期：${next.t.name}</strong><span>${next.t.intro}</span></div><span class="wkNextArt">${drawPiece(heroPiece(next.t))}</span></aside>
+ <aside class="wkNext"><div><small>下周一 · ${md(next.from)}</small><strong>第 ${next.no} 期：${next.t.name}</strong><span>${next.t.intro}</span></div><span class="wkNextArt">${drawPiece(heroPiece(next.t))}${wearPhoto(next.t.key,false)}</span></aside>
  ${past.length?`<div class="wkPast"><h3>${k===cur?'往期':'其他各期'}</h3>${past.map(x=>{const P=issue(x);return `<button onclick="heiyongWeekly(${x})">No. ${P.no}　${P.t.name}<small>${md(P.from)}</small></button>`}).join('')}</div>`:''}
  <small class="pkFine"><span class="pkPhoneHelp">打不开抖音原片？长按「看抖音原片」复制链接，到抖音 App 里打开。</span>每周一件 · 第 ${I.no} 期 · 内容来自黑勇已发布的视频 · 非官方演示</small></div>`,4)
  main.querySelectorAll('.wkQA .sourceHelp,.wkLook .sourceHelp').forEach(x=>x.remove())

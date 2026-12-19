@@ -15,7 +15,7 @@ const tint=p=>'#'+flatColors[p[0][2]]
 function card(l){
  const on=saved().includes(l.key)
  return `<article class="pkLook" data-key="${l.key}">
- <button class="pkArt" style="--pk:${tint(l.pieces)}" onclick="beginRemix(${l.j})" aria-label="试换单品：${esc(l.title)}">${l.pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}<em>试换单品 ↻</em></button>
+ <button class="pkArt" style="--pk:${tint(l.pieces)}" onclick="beginRemix(${l.j})" aria-label="试换单品：${esc(l.title)}">${l.pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}${wearPhoto(l.key)}<em>试换单品 ↻</em></button>
  <div class="pkBody"><small>${l.occ}　·　抖音 ${l.time}</small><h3>${esc(l.title)}</h3>
  <ul>${l.pieces.map(p=>'<li><i style="background:#'+flatColors[p[2]]+'"></i>'+esc(p[0])+'</li>').join('')}</ul>
  <p>${esc(l.lesson)}</p>
@@ -31,7 +31,7 @@ function popularTab(){
  looks().forEach(l=>l.pieces.forEach(p=>{(by[p[1]]=by[p[1]]||{n:0,names:new Map()}).n++;by[p[1]].names.set(p[0],p[2])}))
  const top=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,10)
  return `<p class="pkLead">在黑勇的 ${looks().length} 段穿搭视频里，这些单品出现得最多。先把它们配齐，大部分搭配就都能做。</p>
- <ol class="pkRank">${top.map(([k,v],i)=>`<li><button onclick="heiyongPicks(0,'全部','${k}')"><b>${String(i+1).padStart(2,'0')}</b><span class="pkRankArt">${drawPiece([[...v.names][0][0],k,[...v.names][0][1]])}</span><span><strong>${NAMES[k]}</strong><small>${[...v.names.entries()].slice(0,4).map(([n,c])=>'<i style="background:#'+flatColors[c]+'"></i>'+esc(n)).join('　')}</small></span><em>${v.n} 次 ↗</em></button></li>`).join('')}</ol>`
+ <ol class="pkRank">${top.map(([k,v],i)=>`<li><button onclick="heiyongPicks(0,'全部','${k}')"><b>${String(i+1).padStart(2,'0')}</b><span class="pkRankArt">${wearPhoto(k,false)}${drawPiece([[...v.names][0][0],k,[...v.names][0][1]])}</span><span><strong>${NAMES[k]}</strong><small>${[...v.names.entries()].slice(0,4).map(([n,c])=>'<i style="background:#'+flatColors[c]+'"></i>'+esc(n)).join('　')}</small></span><em>${v.n} 次 ↗</em></button></li>`).join('')}</ol>`
 }
 function shopTab(){
  return `<p class="pkLead">黑勇抖音橱窗里已核对的单品。价格、尺码和库存以抖音为准。</p>
@@ -40,15 +40,15 @@ function shopTab(){
 }
 function mineTab(){
  const keys=saved(),list=looks().filter(l=>keys.includes(l.key)),items=user().saved.length
- return (list.length?`<div class="pkGrid">${list.map(card).join('')}</div>`:`<div class="pkEmpty"><p>还没有收藏。在「黑勇穿过」里点 ♡，喜欢的整身就会留在这里。</p><button onclick="heiyongPicks(0)">去看黑勇穿过的搭配</button></div>`)+
+ return (list.length?`<div class="pkGrid">${list.map(card).join('')}</div>`:`<div class="pkEmpty"><p>还没有收藏。在「穿搭精选」里点 ♡，喜欢的整身就会留在这里。</p><button onclick="heiyongPicks(0)">去看穿搭精选</button></div>`)+
  (items?`<button class="pkItems" onclick="savedOnly()">我收藏的单品　${items} 件 ↗</button>`:'')
 }
 window.heiyongPicks=function(t=0,o='全部',s=''){
  tab=t;occ=o;shape=t===0?s:''
  const n=saved().length
- const tabs=[['黑勇穿过',looks().length],['出镜最多',''],['橱窗在售',1],['我的收藏',n||'']]
+ const tabs=[['穿搭精选',looks().length],['出镜最多',''],['橱窗在售',1],['我的收藏',n||'']]
  show(`<div class="pkPage" id="pkPage"><div class="pkHead"><div class="eyebrow">HEI YONG'S PICKS</div><h1>黑勇心选</h1>
- <p>他在视频里真穿过、真讲过的搭配。每一身都附抖音原片和时间点。</p>
+ <p>黑勇穿过或讲过的搭配。每一身都附抖音原片和讲解时间。</p>
  <nav class="pkTabs" role="tablist" aria-label="黑勇心选">${tabs.map(([name,c],i)=>`<button role="tab" aria-selected="${i===tab}" onclick="heiyongPicks(${i})">${name}${c!==''?'<sup>'+c+'</sup>':''}</button>`).join('')}</nav></div>
  <section class="pkPanel" role="tabpanel">${[wornTab,popularTab,shopTab,mineTab][tab]()}</section>
  <small class="pkFine"><span class="pkPhoneHelp">打不开抖音原片？长按「看抖音原片」复制链接，到抖音 App 里打开。</span>单品名称依据黑勇视频整理，示意图非实物 · 仅「橱窗在售」为抖音店铺商品 · 非官方演示</small></div>`,4)
@@ -76,7 +76,7 @@ function entry(){
  if(consult&&!$('.pkEntry',consult)){
   const b=document.createElement('button');b.type='button';b.className='pkEntry'
   const l=looks().slice(0,3)
-  b.innerHTML='<span class="pkEntryArt">'+l.map(x=>'<span>'+drawPiece(x.pieces[0])+'</span>').join('')+'</span><span><b>黑勇心选</b><small>他视频里穿过的 '+looks().length+' 身搭配</small></span><em aria-hidden="true">→</em>'
+  b.innerHTML='<span class="pkEntryArt">'+l.map(x=>'<span>'+drawPiece(x.pieces[0])+'</span>').join('')+'</span><span><b>黑勇心选</b><small>他视频里讲过的 '+looks().length+' 身搭配</small></span><em aria-hidden="true">→</em>'
   b.onclick=()=>heiyongPicks(0,'全部','')
   const season=$('.seasonEntry',consult)
   if(season){const row=document.createElement('div');row.className='pkPair';season.before(row);row.append(season,b)}
