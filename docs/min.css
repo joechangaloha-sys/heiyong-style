@@ -21,24 +21,6 @@ html.mn .liveHead>button:first-child i{color:#fff}
 
 /* ---- the index ---- */
 html.mnOpen,html.mnOpen body{overflow:hidden}
-#mnIndex{position:fixed;inset:0;z-index:1000;background:var(--paper);color:var(--ink);overflow:auto;opacity:0;transform:translateY(-8px);transition:opacity .26s ease,transform .26s ease;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
-#mnIndex.mnIn{opacity:1;transform:none}#mnIndex.mnBye{opacity:0}
-#mnIndex .mnTop{display:flex;justify-content:space-between;align-items:center;height:72px;width:min(92%,1320px);margin:0 auto;padding-top:env(safe-area-inset-top)}
-#mnIndex .mnWord{font:700 22px/1 Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:.02em}
-#mnIndex .mnWord i{font-weight:400}
-#mnIndex .mnClose{min-height:44px;font:500 13px/1 system-ui;letter-spacing:.2em;color:var(--ink)}
-#mnIndex .mnCols{width:min(92%,1320px);margin:6vh auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 5%}
-#mnIndex h3{display:flex;justify-content:space-between;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--ink);font:500 11px/1 system-ui;letter-spacing:.28em;color:var(--ink)}
-#mnIndex h3 span{letter-spacing:.2em;color:var(--mute)}
-#mnIndex ol{list-style:none;margin:0 0 48px;padding:0}
-#mnIndex li button{display:grid;grid-template-columns:34px 1fr;gap:2px 0;width:100%;padding:18px 0;border-bottom:1px solid var(--keyline);text-align:left;transition:padding .2s ease,color .2s ease}
-#mnIndex li button em{grid-row:span 2;font:italic 13px/2.2 Georgia,serif;color:var(--mute)}
-#mnIndex li button b{font:400 clamp(22px,2.2vw,30px)/1.2 var(--serif);letter-spacing:.02em}
-#mnIndex li button small{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
-#mnIndex li button:hover{padding-left:10px;color:var(--berry)}
-#mnIndex .mnFine{width:min(92%,1320px);margin:0 auto;font-size:11.5px;color:var(--mute);letter-spacing:.06em;line-height:1.9}
-#mnIndex .mnFine a{color:inherit}
-@media(max-width:760px){#mnIndex .mnCols{grid-template-columns:1fr;margin-top:3vh}#mnIndex ol{margin-bottom:34px}#mnIndex li button{padding:14px 0}#mnIndex li button b{font-size:22px}}
 
 /* ---- footer: one line; no phone dock ---- */
 html.mn #dock{display:none!important}
@@ -140,8 +122,6 @@ html.mn .mnDown.mnRv{transform:translate(-50%,22px)}html.mn .mnDown.mnRv.on{tran
  html.mn .mnCourses li button>img{display:block;grid-column:3;grid-row:1/3;width:58px;height:58px;object-fit:cover}
  html.mn .mnNote blockquote{font-size:clamp(26px,7.6vw,34px)}
 }
-#mnIndex .mnCursor{position:fixed;left:0;top:0;width:190px;height:240px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .25s ease,transform .18s cubic-bezier(.2,.7,.2,1);z-index:2}
-#mnIndex .mnCursor.on{opacity:1}
 @media(min-width:761px){html.mn .mnRules li{font-size:clamp(36px,5.2vw,80px)}}
 
 /* ================= 2026-12-19 · review round ================= */
@@ -161,13 +141,6 @@ html.mn #main .runway svg text{fill:var(--paper)}
 html.mn #main .profile:before{display:none!important}
 @media(min-width:761px){html.mn #main .profile{grid-template-columns:1fr 1fr!important}}
 /* 目录 search */
-#mnIndex .mnFind{width:min(92%,1320px);margin:4vh auto 0;display:flex;flex-direction:column;gap:10px}
-#mnIndex .mnFind input{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:12px 0;font:400 clamp(18px,1.8vw,24px)/1.3 var(--serif);color:var(--ink);border-radius:0;outline:none;-webkit-appearance:none}
-#mnIndex .mnFind input::placeholder{color:var(--mute)}
-#mnIndex .mnVideo{align-self:flex-start;font:500 12.5px/1 system-ui;letter-spacing:.14em;padding:10px 0;color:var(--berry)}
-#mnIndex .mnVideo i{font-style:normal;margin-left:6px}
-#mnIndex [hidden]{display:none!important}
-#mnIndex .mnCols{margin-top:4vh}
 /* 今天 screen */
 html.mn .mnToday{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;align-items:end}
 html.mn .mnLabel{font:500 11px/1 system-ui;letter-spacing:.24em;color:var(--berry);margin-bottom:18px}
@@ -210,3 +183,41 @@ html.mn #main .wxHero h1,html.mn #main .wxHero h1 *,html.mn #main .wxHero strong
 html.mn #main .wxHero .wxTag{border-radius:0;background:transparent;border:1px solid #f6f3ee88}
 /* if min.js ever fails to load, keep the original menu */
 html.mn header:not(:has(.mnBar)) nav,html.mn header:not(:has(.mnBar)) .headTools{display:flex!important}
+#mnIndex{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#f8f6f1;color:#251f1a;overflow:auto;overscroll-behavior:contain;text-align:left;font:15px/1.5 system-ui}
+#mnIndex [hidden]{display:none!important}
+#mnIndex .salon{width:min(90%,1080px);margin:auto;padding:max(12px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom))}
+#mnIndex button,#mnIndex a{display:flex;align-items:center;justify-content:space-between;min-height:44px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+#mnIndex button:hover,#mnIndex a:hover{color:#94442f}
+#mnIndex :focus-visible{outline:2px solid #904733;outline-offset:3px}
+#mnIndex .mnTop,#mnIndex .mnBase,#mnIndex form{display:flex;align-items:center;justify-content:space-between}
+#mnIndex .mnWord{font:bold 23px Georgia,serif;gap:.25em}
+#mnIndex .mnWord i{font-weight:400}
+#mnIndex form{gap:12px;border-bottom:1px solid #a59a8d;margin:1.5vh 0 3vh;color:#695d52}
+#mnIndex input{flex:1;min-width:0;border:0;padding:0;height:48px;background:none;color:#241f1a;font:16px system-ui}
+#mnIndex input::placeholder{color:#70675d}
+#mnIndex .mnPhotos,#mnIndex nav{display:grid;grid-template-columns:repeat(2,1fr);column-gap:3%;margin-bottom:2vh}
+#mnIndex .mnPhotos button{isolation:isolate;position:relative;overflow:hidden;align-items:end;min-height:clamp(235px,39vh,355px);padding:5%;background:#564335;color:white;font:400 clamp(26px,3vw,38px)/1.3 var(--serif)}
+#mnIndex img,#mnIndex .mnPhotos button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 5%;z-index:-2}
+#mnIndex .mnPhotos button:last-child img{object-position:50% 1%}
+#mnIndex .mnPhotos button:after{content:"";z-index:-1;background:linear-gradient(0deg,#160e09db,transparent 68%)}
+#mnIndex small{color:#fff!important;opacity:1!important;display:block;font:14px/1.5 system-ui;margin-top:6px}
+#mnIndex .mnPhotos i{font:28px Georgia}
+#mnIndex nav button{font:400 22px/1.4 var(--serif);min-height:64px;border-bottom:1px solid #d8d0c6}
+#mnIndex nav span{font:18px Georgia;color:#82644f}
+#mnIndex .mnBase{justify-content:center;gap:2em;font-size:14px}
+#mnIndex .mnFine{text-align:center;font-size:12px;color:#71675d}
+#mnIndex .mnVideo{overflow-wrap:anywhere;max-width:100%;color:#883e29}
+#mnIndex .mnBack{margin-bottom:10px}
+@media(max-width:690px){
+ #mnIndex form{margin:0 0 16px}
+ #mnIndex .mnPhotos{grid-template-columns:1fr;gap:12px;margin-bottom:8px}
+ #mnIndex .mnPhotos button{min-height:clamp(152px,21.5svh,240px);padding:16px}
+ #mnIndex small{font-size:13px;margin-top:3px}
+ #mnIndex nav{grid-template-columns:1fr;margin-bottom:8px}
+ #mnIndex nav button{font-size:19px;min-height:50px}
+ #mnIndex .mnBase{gap:1.5em;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ #mnIndex img{transition:transform .45s ease}
+ #mnIndex button:hover img{transform:scale(1.035)}
+}

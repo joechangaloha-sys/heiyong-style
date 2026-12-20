@@ -31,44 +31,63 @@ const INDEX=[
 const FLAT=INDEX.flatMap(g=>g[2])
 const ICON_SEARCH='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.4"/></svg>'
 function bar(){return `<div class="mnBar"><button class="hyOpen" onclick="HY.open(0)">穿搭手记</button><button class="mnSearch" aria-label="搜黑勇讲过的" onclick="heiyongSearch()">${ICON_SEARCH}</button><button class="mnMenu" aria-label="打开目录" aria-haspopup="dialog" onclick="heiyongIndex()"><span>目录</span><i></i></button></div>`}
-let n=0
+const groups={'穿搭课':['每周一件','面料课','每日挑战'],'视频库':['最新视频','搜黑勇讲过的']}
+const item=name=>FLAT.find(x=>x[0]===name)
+const row=name=>`<button data-go="${name}">${name}<span aria-hidden="true">→</span></button>`
+const hero=(name,img,sub)=>`<button data-go="${name}"><img alt="" src="${img}"><span>${name}<small>${sub}</small></span><i aria-hidden="true">→</i></button>`
 window.heiyongIndex=()=>{
  if($('#mnIndex'))return
- n=0
- const d=document.createElement('div');d.id='mnIndex';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','目录')
- d.innerHTML=`<div class="mnTop"><button class="mnWord" data-i="0">HEI <i>YONG</i></button><button class="mnClose" aria-label="关闭目录">关闭</button></div>
- <form class="mnFind" role="search"><input type="search" enterkeyhint="search" aria-label="找功能，或搜黑勇讲过的" placeholder="找功能，或搜黑勇讲过的：羊绒、婚礼、The Row…"><button type="button" class="mnVideo" hidden></button></form>
- <div class="mnCols">${INDEX.map(([zh,en,list])=>`<section><h3>${en}<span>${zh}</span></h3><ol>${list.map(([t,s])=>{const i=FLAT.findIndex(x=>x[0]===t);return `<li><button data-i="${i}" data-img="${FLAT[i][3]||''}"><em>${String(i+1).padStart(2,'0')}</em><b>${t}</b><small>${s}</small></button></li>`}).join('')}</ol></section>`).join('')}</div>
- <img class="mnCursor" alt="" aria-hidden="true"><div class="mnFine">黑勇 · 私人造型师　/　内容整理自黑勇已发布的视频　/　非官方演示　/　<a href="mailto:contact@heiyongstyle.com">意见反馈</a></div>`
- document.body.append(d);document.documentElement.classList.add('mnOpen')
- const close=()=>{d.classList.add('mnBye');document.documentElement.classList.remove('mnOpen');setTimeout(()=>d.remove(),260)}
- d.onclick=e=>{const b=e.target.closest('[data-i]');if(b){close();setTimeout(()=>call(FLAT[+b.dataset.i][2]),40);return}if(e.target.closest('.mnClose'))close()}
- d.onkeydown=e=>{if(e.key==='Escape')close()}
- const cur=$('.mnCursor',d)
- if(matchMedia('(hover:hover) and (min-width:900px)').matches){
-  d.addEventListener('pointermove',e=>{const b=e.target.closest('li [data-img]');if(!b||!b.dataset.img){cur.classList.remove('on');return}
-   if(cur.dataset.src!==b.dataset.img){cur.dataset.src=b.dataset.img;cur.src=b.dataset.img}
-   cur.classList.add('on');cur.style.transform=`translate(${e.clientX+28}px,${e.clientY-120}px)`})
-  d.addEventListener('pointerleave',()=>cur.classList.remove('on'))
+ const d=document.createElement('dialog')
+ d.id='mnIndex';d.setAttribute('aria-label','目录')
+ d.innerHTML=`<div class="salon">
+ <div class="mnTop"><button class="mnWord" data-go="问黑勇">HEI <i>YONG</i></button><button autofocus class="mnClose" aria-label="关闭目录">关闭　×</button></div>
+ <form role="search">${ICON_SEARCH}<input type="search" aria-label="搜索功能或视频" enterkeyhint="search" placeholder="搜索功能或视频，试试「羊绒」"></form>
+ <div class="mnStart">
+ <div class="mnPhotos">${hero('问黑勇','portrait-ai.jpg','告诉我去哪儿，帮你配一身')}${hero('拍我的衣服','look-0.webp','拍一件，看看怎么搭')}</div>
+ <nav>${['黑勇心选','穿搭课','视频库','我的穿搭笔记'].map(row).join('')}</nav></div>
+ <div class="mnSub" hidden><button class="mnBack">←　返回目录</button><nav></nav><button class="mnVideo" hidden></button></div>
+ <div class="mnBase"><button data-go="关于黑勇">关于黑勇</button><button data-go="关注黑勇">关注黑勇</button><a href="mailto:contact@heiyongstyle.com">意见反馈</a></div>
+ <div class="mnFine">非官方演示 · 内容整理自黑勇已发布的视频</div></div>`
+ const input=$('input',d),start=$('.mnStart',d),sub=$('.mnSub',d),vid=$('.mnVideo',d)
+ function close(){d.close();d.remove();document.documentElement.classList.remove('mnOpen')}
+ function show(names,q=''){
+  start.hidden=!!names;sub.hidden=!names;vid.hidden=!q
+  $('nav',sub).innerHTML=(names||[]).map(row).join('')
+  vid.textContent=q?'在视频里搜「'+q+'」 →':''
+  d.scrollTop=0
  }
- const inp=$('.mnFind input',d),vid=$('.mnVideo',d)
- const filter=()=>{const q=inp.value.trim().toLowerCase()
-  d.querySelectorAll('.mnCols li').forEach(li=>{li.hidden=!!q&&!li.textContent.toLowerCase().includes(q)})
-  d.querySelectorAll('.mnCols section').forEach(sec=>{sec.hidden=!!q&&!sec.querySelector('li:not([hidden])')})
-  vid.hidden=!q;if(q)vid.innerHTML=`在 687 段视频里搜「${q.replace(/[<>&"]/g,'')}」<i>→</i>`}
- inp.addEventListener('input',filter)
- const searchVideos=()=>{const q=inp.value.trim();close();setTimeout(()=>window.heiyongSearch?.(q),40)}
- vid.onclick=searchVideos
- $('.mnFind',d).onsubmit=e=>{e.preventDefault();const q=inp.value.trim();if(!q)return
-  const hit=FLAT.findIndex(x=>x[0]===q);if(hit>=0){close();setTimeout(()=>call(FLAT[hit][2]),40)}else searchVideos()}
- requestAnimationFrame(()=>{d.classList.add('mnIn');if(matchMedia('(hover:hover) and (min-width:900px)').matches)inp.focus();else $('.mnClose',d).focus()})
+ let prev
+ function back(){input.value='';show(null);(prev||input).focus();prev=null}
+ function open(name){
+  if(Object.hasOwn(groups,name)){
+   prev=$('.mnStart [data-go="'+name+'"]',d);input.value='';show(groups[name]);$('nav button',sub).focus();return
+  }
+  const fn=item(name)?.[2]||['heiyongSearch',input.value.trim()]
+  close();call(fn)
+  if(name==='问黑勇')$('#main .consult input[name=topic]')?.focus()
+ }
+ d.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  if(b.dataset.go)open(b.dataset.go)
+  else if(b===vid)open('')
+  else if(b.matches('.mnBack'))back()
+  else if(b.matches('.mnClose'))close()
+ }
+ d.oncancel=e=>{e.preventDefault();sub.hidden?close():back()}
+ input.oninput=()=>{
+  const q=input.value.trim();prev=null
+  const matches=FLAT.filter(([n,s])=>(n+s).toLowerCase().includes(q.toLowerCase())).map(x=>x[0])
+  show(q?[...Object.keys(groups).filter(k=>k.includes(q)),...matches]:null,q)
+ }
+ $('form',d).onsubmit=e=>{e.preventDefault();const q=input.value.trim();if(q)open(q)}
+ document.body.append(d);document.documentElement.classList.add('mnOpen');d.showModal()
 }
 function fit(){
  document.querySelectorAll('header, .liveHead').forEach(h=>{if(!$('.mnBar',h))h.insertAdjacentHTML('beforeend',bar())})
  const f=$('footer.siteEnd')
- if(f&&!$('.mnFoot',f))f.insertAdjacentHTML('beforeend','<div class="mnFoot"><span>HEI YONG　·　非官方演示</span><span><button onclick="heiyongAbout()">关于</button><button onclick="showChannels()">关注 ↗</button><button onclick="heiyongIndex()">目录</button></span></div>')
+ if(f&&!$('.mnFoot',f))f.insertAdjacentHTML('beforeend','<div class="mnFoot"><span>HEI YONG　·　非官方演示</span><span><button onclick="heiyongAbout()">关于黑勇</button><button onclick="showChannels()">关注黑勇 ↗</button><button onclick="heiyongIndex()">目录</button></span></div>')
  const c=$('#main .consult')
- if(c&&!$('.mnMore',c)){const fine=[...c.children].find(x=>x.tagName==='SMALL')||null;const a=document.createElement('button');a.className='mnMore';a.innerHTML='全部 '+FLAT.length+' 项 · 打开目录 <i>→</i>';a.onclick=()=>heiyongIndex();fine?c.insertBefore(a,fine):c.append(a)}
+ if(c&&!$('.mnMore',c)){const fine=[...c.children].find(x=>x.tagName==='SMALL')||null;const a=document.createElement('button');a.className='mnMore';a.innerHTML='打开目录 <i>→</i>';a.onclick=()=>heiyongIndex();fine?c.insertBefore(a,fine):c.append(a)}
 }
 /* add to home screen: a one-time hint from the second visit (not inside WeChat or once installed) */
 let deferred=null
