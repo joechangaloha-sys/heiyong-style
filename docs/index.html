@@ -1603,6 +1603,54 @@ dialog.sheet:has(.mixStudio){width:min(960px,96vw);max-height:94dvh;margin:auto;
  #main .personal .consult .hostLine .welcomeTouch{min-height:34px}
  #main .personal .consult .hostLine .miniHost{width:32px}
 }
+html body .mineTry,html body .wearDone{margin:12px 0 5px;width:100%;min-height:48px;border:1px solid var(--berry);border-radius:40px;background:var(--berry);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font:500 16px system-ui}
+.mineTry svg{width:21px;height:21px}
+body:has(.wearDialog[open]){overflow:hidden}
+html body dialog.wearDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(940px,96vw);max-width:100%;max-height:96dvh;background:var(--paper);color:var(--deep);padding:0 3vw 24px;border:none;border-radius:12px;overflow:auto;overscroll-behavior:contain}
+.wearDialog::backdrop{background:#181614a8;backdrop-filter:blur(7px)}
+.wearDialog .wearBar,.wearDialog label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wearDialog>.wearBar{background:var(--paper);position:sticky;top:0;z-index:1;font-size:13px;letter-spacing:.08em;color:var(--berry);border-bottom:1px solid var(--keyline)}
+.wearDialog button,.wearDialog summary{min-height:44px;min-width:44px;cursor:pointer}
+.wearClose{font:30px Georgia}
+.wearBody{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;align-items:center;margin-top:12px}
+.wearBody section{min-width:0}
+.wearBody h2{font:500 clamp(23px,2.5vw,34px)/1.25 var(--serif);margin:8px 0}
+.wearBody p{font:14px/1.55 system-ui;color:var(--mute);margin:9px 0}
+.wearBody canvas:not([hidden]){display:block;width:min(100%,47dvh);height:auto;margin:8px auto 0}
+.wearBody .wearMsg{text-align:center;color:var(--berry);font-size:13px}
+.wearBody .lights{margin:0}
+.wearBody .wearBar button{padding:0 10px;font:14px system-ui;border-radius:24px}
+.wearBody .wearModels button[aria-pressed=true]{background:var(--deep);color:var(--paper)}
+.wearList{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.wearList button{position:relative;padding:3px;border:1px solid var(--keyline);border-radius:6px}
+.wearList button.editing{border:2px solid var(--berry);padding:2px}
+.wearList img{display:block;width:60px;height:66px;object-fit:contain}
+.wearList span{background:#211e1bca;color:white;font-size:11px;position:absolute;bottom:3px;left:3px;padding:2px 5px;border-radius:4px}
+.wearBody label,.wearBody summary{font:15px/44px system-ui}
+.wearBody select,.wearBody input{margin:0;width:53%;height:40px;border:1px solid var(--keyline);border-radius:6px;padding:0 8px;background:transparent;font-size:16px;color:inherit;accent-color:var(--berry)}
+.wearBody details{border-block:1px solid var(--keyline);margin:10px 0}
+@media(max-width:760px){
+ html body dialog.wearDialog{width:100%;max-height:100dvh;padding:0 4vw calc(16px + env(safe-area-inset-bottom));border-radius:0}
+ .wearBody{display:block;margin-top:4px}
+ .wearBody canvas:not([hidden]){width:min(100%,36dvh)}
+ .wearBody h2{display:none}
+ .wearBody .wearBar button{padding:0 7px;font-size:13px}
+ .wearBody p{font-size:13px}
+ .wearList img{width:52px;height:56px}
+}
+
+.wearBody label[hidden],.wearBody.waiting .wearBar,.wearBody.waiting details,.wearBody.waiting h2{display:none}
+.wearBody.waiting{display:block;max-width:440px;margin:22px auto}
+.wearBody.waiting .wearMsg{font-size:18px}
+.wearBody.waiting .wearList img:only-of-type{width:82px;height:92px}
+.wearBody .wearCut{margin-top:4px}
+.wearBody .wearBar button{min-height:44px}
+.wearDialog :focus-visible{outline-offset:1px}
+
+.wearBody.waiting .wearList{justify-content:center}
+.wearBody.waiting section>p:not(.wearMsg){text-align:center}
+.wearDialog .wearBody .wearBar button:focus-visible{outline-offset:0}
+
 </style><link rel="stylesheet" href="wow.css?v=20261220a"><link rel="stylesheet" href="min.css?v=7"><script>try{if(localStorage.getItem("hy-classic")!=="1"&&!/classic=1/.test(location.search))document.documentElement.classList.add("mn")}catch(e){}</script><header><button class=wordmark onclick="home()" aria-label="黑勇首页">HEI <i>YONG</i></button><nav aria-label="主菜单"><button onclick="magazine()">挑战</button><button onclick="photoDesk()">拍我的衣服</button></nav><div class=headTools><button id=player aria-label="我的穿搭笔记与周榜" onclick="ranks()"></button></div></header><main id=main></main><noscript><div style="max-width:720px;margin:40px auto;padding:0 6%;font:16px/1.8 serif;color:#1a1816"><h1>HEI YONG STYLE · 跟黑勇学穿衣，学风格</h1><p>先看场合。再看面料。最后，留一点自己的喜好。跟黑勇学穿衣，学风格：先看场合，再看面料。面料课、每周一件、黑勇心选、按天气穿衣、四季色彩测试和拍衣试搭，依据黑勇已发布的 687 段视频整理 · 非官方演示。</p><ul><li><a href="/?p=picks">黑勇心选</a>：黑勇穿过或讲过的搭配，每一身都附抖音原片和讲解时间。</li><li><a href="/?p=fabric&amp;n=0">面料课 · 第 1 课 羊绒：先看细，再看长</a>：柔软不等于精细。黑勇讲羊绒，总是把「细度」和「长度」分开讲。</li><li><a href="/?p=fabric&amp;n=1">面料课 · 第 2 课 骆马、羊驼和驼绒</a>：最贵的纤维，贵在又细又少。</li><li><a href="/?p=fabric&amp;n=2">面料课 · 第 3 课 羊毛：不只是冬天的毛衣</a>：美丽诺羊毛能做 T 恤，也能去徒步。</li><li><a href="/?p=fabric&amp;n=3">面料课 · 第 4 课 亚麻、汉麻、苎麻</a>：三种麻其实亲缘很远。</li><li><a href="/?p=fabric&amp;n=4">面料课 · 第 5 课 棉和支数</a>：数字越大，纱越细。</li><li><a href="/?p=fabric&amp;n=5">面料课 · 第 6 课 桑蚕丝：看均匀，看姆米</a>：丝光滑、凉快，也难打理。</li><li><a href="/?p=fabric&amp;n=6">面料课 · 第 7 课 麂皮和皮衣</a>：Suede 说的是处理方式，不是哪种动物。</li><li><a href="/?p=fabric&amp;n=7">面料课 · 第 8 课 怎么选，怎么养</a>：没有最好的纤维，只有合适的场景。</li><li><a href="/?p=weekly&amp;k=0">每周一件</a>：每周讲透一件单品。</li><li><a href="/?p=weather">今天穿什么</a>：按你所在城市的天气，看黑勇的穿衣建议。</li><li><a href="/?p=myclothes">拍我的衣服</a>：拍一件自己的衣服，看它怎么搭。</li><li><a href="/?p=challenge">每日挑战</a>：每天六道穿搭题，从面料到配色。</li><li><a href="/?p=topic">搜黑勇讲过的</a>：在 687 段视频里搜单品、面料、品牌和场合。</li><li><a href="/?p=about">关于黑勇</a>：私人造型师，「黑勇脱口秀」主讲。</li></ul><p>本站需要开启 JavaScript。</p></div></noscript><footer class=siteEnd><button type="button" class=channelBar aria-haspopup="dialog" aria-label="关注黑勇：抖音、微信视频号、小红书" onclick="showChannels()"><strong>关注黑勇</strong><em aria-hidden="true">↗︎</em></button><span>HEI YONG　/　黑勇穿搭课　·　概念演示</span><span id=status></span></footer>
 <script>
 const paletteKey='hy-palette-v1'
@@ -1914,6 +1962,251 @@ const sizing=['XS','S','M','L','XL','XXL']
 const lensFor=()=>modelView==='pair'?['man','woman']:[modelView]
 const atelierImages=['0fe09e9e','4ab47bec','56179482','42870467','2b2584c2','5d804c87']
 let roomFiles
+// Image data and fitting adjustments live only in the preview dialog.
+function tryPhotoButton(list){
+ const ids=list.map(x=>x?closetPhotos.findIndex(y=>y===x||y.image===x.image):-1).filter(i=>i>=0&&!closetPhotos[i].demo&&closetPhotos[i].kind<=4&&![7,9].includes(closetPhotos[i].sub))
+ return ids.length?'<button type="button" class="mineTry" onclick="tryPhotos(['+ids.join(',')+'])">'+ico('hanger')+' 让模特穿上我的衣服　→</button>':list.some(x=>x&&!x.demo)?'<small>这类单品暂不支持上身预览，仍可用于搭配建议。</small>':''
+}
+async function garmentMap(x){
+ const im=new Image();im.src=x.image;await im.decode()
+ const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height))
+ const W=c.width=Math.round(im.width*s),H=c.height=Math.round(im.height*s)
+ if(Math.min(W,H)<36)throw Error()
+ const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H)
+ const pixels=g.getImageData(0,0,W,H).data
+ const median=a=>a.sort((a,b)=>a-b)[a.length>>1]
+ const corners=[]
+ for(let y of [1,H-2])for(let i of [1,W-2])for(let j=-1;j<=1;j++)corners.push((y*W+i+j)*4)
+ const bg=[0,1,2].map(i=>median(corners.map(j=>pixels[j+i])))
+ const mask=new Uint8Array(W*H),queue=new Uint32Array(W*H)
+ let tail=0
+ function add(i){
+  if(mask[i])return
+  const d=Math.hypot(pixels[i*4]-bg[0],pixels[i*4+1]-bg[1],pixels[i*4+2]-bg[2])
+  mask[i]=d<31?1:2
+  if(mask[i]===1)queue[tail++]=i
+ }
+ for(let i=0;i<W;i++){add(i);add(W*(H-1)+i)}
+ for(let i=0;i<H;i++){add(i*W);add(i*W+W-1)}
+ for(let n=0;n<tail;n++){
+  const i=queue[n]
+  if(i%W)add(i-1)
+  if(i%W<W-1)add(i+1)
+  if(i>=W)add(i-W)
+  if(i<W*(H-1))add(i+W)
+ }
+ // Reduce pale halos from a photographed garment’s cast shadow.
+ const contrast=median(Array.from({length:20},(_,i)=>{
+  const j=4*(Math.floor(H*(.3+i*.02))*W+Math.floor(W*.46))
+  return Math.hypot(...bg.map((v,k)=>v-pixels[j+k]))
+ }))
+ const edge=Math.min(105,Math.max(31,contrast*.32))
+ const near=(x,y)=>bg.every((v,k)=>Math.abs(pixels[(y*W+x)*4+k]-v)<edge*.63)
+ const rows=[]
+ for(let y=0;y<H;y++){
+  let l=0,r=W-1
+  while(l<r&&mask[y*W+l]===1)l++
+  while(r>l&&mask[y*W+r]===1)r--
+  while(l<r&&near(l,y))l++
+  while(r>l&&near(r,y))r--
+  if(r-l>W*.1)rows.push({y,l,r})
+ }
+ const auto=rows.length>H*.33&&tail>W*H*.06&&tail<W*H*.96
+ if(!auto){rows.length=0;for(let y=0;y<H;y++)rows.push({y,l:0,r:W-1})}
+ if(auto){
+  const typical=median(rows.map(r=>r.r-r.l))
+  while(rows.length>2&&rows[0].r-rows[0].l<typical*.2)rows.shift()
+  while(rows.length>2&&rows.at(-1).r-rows.at(-1).l<typical*.45)rows.pop()
+  // Extend nearby fabric into transparent spaces between sleeves and body.
+  for(const {y,l,r} of rows){
+   let i=l
+   while(i<r){
+    if(mask[y*W+i]!==1){i++;continue}
+    let a=i
+    while(i<r&&mask[y*W+i]===1)i++
+    if(a>l&&i<r&&i-a<W*.3)g.drawImage(c,a-1,y,1,1,a,y,i-a,1)
+   }
+  }
+ }
+ const at=v=>rows[Math.floor(v*rows.length)]
+ const short=auto&&(at(.34).r-at(.34).l)>1.25*(at(.7).r-at(.7).l)
+ return {c,rows,mask,auto,short,trim:0,zoom:100}
+}
+// Map the photograph into horizontal cross sections of the posed model.
+// Rear views use a side strip of fabric, never a duplicated front logo.
+function wearPixels(ctx,mine,w,rear,front,back){
+ const x=rear?back:front
+ function project(piece,path,y0,y1,width,split=false){
+  if(!piece)return
+  const {c,rows,mask,trim,zoom}=piece.map
+  const W=c.width,N=rows.length
+  // Rasterize before scaling so adjacent slices share a seam-free edge.
+  const panel=document.createElement('canvas')
+  panel.width=360;panel.height=y1-y0
+  const g=panel.getContext('2d')
+  g.translate(180-x,-y0)
+  ctx.save();ctx.clip(new Path2D(path))
+  for(let y=y0;y<y1;y++){
+   const v=(y-y0)/(y1-y0),index=Math.min(N-1,Math.floor(N*(trim/100+(1-trim/50)*v)))
+   const row=rows[rear?Math.floor(N*(.57+.21*v)):index],l=row.l,r=row.r,span=r-l
+   const half=width(v),mid=(l+r)/2
+   const draw=(a,b,dx,dw)=>{if(b>a)g.drawImage(c,a,row.y,b-a,1,dx,y,dw,1)}
+   if(rear){draw(l+.18*span,l+.37*span,x-half,2*half);continue}
+   if(split&&v>.23){
+    let a=Math.floor(mid),b=a
+    while(a>l&&mask[row.y*W+a]===1)a--
+    while(b<r&&mask[row.y*W+b]===1)b++
+    if(a-l>span*.12&&r-b>span*.12){
+     const gap=Math.max(0,(v-.27)*32)
+     draw(l+1,a,x-half,half-gap);draw(b,r-1,x+gap,half-gap);continue
+    }
+   }
+   const radius=Math.min(span*.5-1,span*47/zoom)
+   draw(mid-radius,mid+radius,x-half,half*2)
+  }
+  ctx.drawImage(panel,x-180,y0)
+  const h=width(.6),shade=ctx.createLinearGradient(x-h,0,x+h,0)
+  ;[[0,'#1c13104d'],[.13,'#160c0930'],[.19,'#1c100b5a'],[.26,'#24130710'],[.46,'#fff8ee09'],[.68,'#25160908'],[.8,'#100a0845'],[.91,'#20161110'],[1,'#1a110953']].forEach(([k,c])=>shade.addColorStop(k,c))
+  ctx.fillStyle=shade;ctx.fillRect(x-180,y0,360,y1-y0)
+  ctx.restore()
+ }
+ const top=mine[1],bottom=mine[2],dress=mine[3],coat=mine[4]
+ const skirt=dress||[8,9].includes(bottom?.sub)
+ const long=coat?.sub===11
+ if(rear){
+  const y=w?239:224,end=w?464:456
+  if(bottom||dress)project(dress||bottom,'M'+(x-96)+' '+end+'h192v250h-192Z',dress?y:end,skirt?657:699,()=>88)
+  const short=top&&!coat&&([2,5].includes(top.sub)||(!top.sub&&top.map.short))
+  const rearShape=short?'M'+(x-83)+' '+y+'h166v90h-34v150h-98v-150h-34Z':'M'+(x-85)+' '+y+'h170v350h-170Z'
+  project(coat||dress||top,rearShape,y,long?576:dress?657:end,()=>82)
+  return
+ }
+ const start=w?164:151,waist=w?380:394
+ const bottomShape=w?'M1112 380H1174L1228 509L1228 578L1240 579L1290 938H995L1036 578L1052 578L1050 507Z':'M333 394H415L460 506L458 575L473 576L530 933H218L267 576L284 576L280 508Z'
+ if(bottom)project(bottom,bottomShape,waist,skirt?879:934,v=>skirt?92+v*48:106-v*12,!skirt)
+ const torso=w?'M1114 165Q1140 187 1165 165L1248 191L1270 506L1229 505L1227 530Q1140 542 1050 530L1046 505L1009 506L1032 191Z':'M339 153Q369 174 398 153L485 184L509 502L463 502L460 525Q369 537 282 525L276 502L232 502L246 185Z'
+ const lower=w?' M1051 402H1227V576L1241 578L1280 877H996L1036 578L1050 576Z':' M283 403H457V575L473 576L517 878H225L267 576L283 575Z'
+ const width=v=>v<.09?62+v*840:(w?132:139)
+ if(dress)project(dress,torso+lower,start,877,v=>v<.06?36+v*1550:v<.49?127:90+90*(v-.49))
+ if(top){
+  // Keep a neutral base layer visible below short sleeves.
+  const short=[2,5].includes(top.sub)||(!top.sub&&top.map.short)
+  if(short){
+   ctx.save();ctx.clip(new Path2D(torso))
+   ctx.clip(new Path2D('M'+(x-155)+' 145h310v158l-62 9q-6 90 1 226h-188q7-136 1-226l-62-9Z'))
+  }
+  project(top,torso,start,536,width)
+  if(short)ctx.restore()
+ }
+ if(coat){
+  const open=top||dress
+  const coatPath=open?(w?'M1020 165H1110L1103 534H990Z M1168 165H1260L1280 534H1178Z':'M230 151H337L326 535H220Z M401 151H500L520 535H416Z'):torso
+  ctx.save();ctx.clip(new Path2D(torso+(long?lower:'')))
+  project(coat,coatPath+(long?' M'+(x-130)+' 510h260v241h-260Z':''),start,long?751:536,v=>width(long?v*1.6:v))
+  ctx.restore()
+ }
+}
+function tryPhotos(ids){
+ const dialog=document.createElement('dialog')
+ dialog.className='wearDialog'
+ dialog.setAttribute('aria-label','我的衣服上身预览')
+ const pieces=ids.map(i=>({i,x:closetPhotos[i]})).filter(p=>p.x&&!p.x.demo&&p.x.kind<=4&&![7,9].includes(p.x.sub))
+ if(!pieces.length)return
+ let current=pieces[0],role=['','man','woman'][stylePref]||(['man','woman'].includes(modelView)?modelView:'woman'),epoch=0
+ const active={}
+ function select(p){
+  current=p
+  const k=p.x.kind
+  if(!k)return
+  if(k===3){delete active[1];delete active[2]}
+  if(k===1||k===2)delete active[3]
+  active[k]=p
+ }
+ pieces.slice().reverse().forEach(select)
+ dialog.innerHTML=`<div class="wearBar"><span>HEI YONG　 /　我的衣服</span><button aria-label="关闭上身预览" class="wearClose">×</button></div>
+ <div class="wearBody"><section><div class="wearBar"><div class="wearModels"><button>男模</button><button>女模</button></div>${lightPanel()}</div>
+ <canvas width="768" height="1024" aria-label="我的衣物正面试搭与模拟背面"></canvas><p class="wearMsg" role="status"></p></section>
+ <section><h2>穿上我的衣服</h2><p>点照片切换单品。正面用照片图案，背面为模拟。版型、袖长和未选部位沿用示例。</p>
+ <div class="wearList"></div><label>这件是<select class="wearKind" aria-label="试穿类别"></select></label>
+ <label class="wearCut">具体款式<select aria-label="试穿款式"></select></label>
+ <details><summary>调整照片与身形</summary>
+ <label>上下裁剪<input type="range" min="0" max="30" value="0"></label>
+ <label>图案放大<input type="range" min="100" max="175" value="100"></label>
+ <label>身高（厘米）<input type="number" min="140" max="210"></label>
+ <label>尺码<select class="wearSize"></select></label></details>
+ <p>尽量用纯色背景，平铺拍下单件衣服的完整正面。照片在本机处理，无法预测实际合身度。</p>
+ <button class="wearDone">返回搭配</button></section></div>`
+ document.body.append(dialog)
+ const q=s=>dialog.querySelector(s),msg=q('.wearMsg'),cv=q('canvas'),kind=q('.wearKind')
+ const cut=q('.wearCut select')
+ const [trim,zoom,cm]=dialog.querySelectorAll('input'),size=q('.wearSize')
+ function sync(){
+  dialog.querySelectorAll('.wearModels button').forEach((b,i)=>b.setAttribute('aria-pressed',role===(i?'woman':'man')))
+  q('.wearList').innerHTML=pieces.map((p,i)=>`<button aria-pressed="${active[p.x.kind]===p}" class="${p===current?'editing':''}" aria-label="第${p.i+1}件，${kinds[p.x.kind]}"><img src="${p.x.image}" alt=""><span>${active[p.x.kind]===p?'✓ ':''}${p.i+1}</span></button>`).join('')
+  q('.wearList').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   const p=pieces[i]
+   if(p===current&&active[p.x.kind]===p){delete active[p.x.kind]}else select(p)
+   sync()
+  })
+  kind.innerHTML=pickList(kinds.slice(0,5),current.x.kind)
+  const k=current.x.kind
+  cut.parentElement.hidden=!k||k===3
+  cut.innerHTML='<option value="0">默认版型</option>'+garmentTypes.map((t,i)=>i&&kindCode(silhouettes[i])===k&&![7,9].includes(i)?'<option value="'+i+'">'+t+'</option>':'').join('')
+  cut.value=current.x.sub||0
+  const locked=!!document.querySelector('dialog.sheet[open]')
+  kind.parentElement.hidden=locked
+  if(locked)cut.parentElement.hidden=true
+  trim.value=current.map?.trim||0;zoom.value=current.map?.zoom||100
+  cm.value=fittingSizes[role].cm;size.innerHTML=pickList(sizing,sizing.indexOf(fittingSizes[role].size))
+  render()
+ }
+ async function render(){
+  const token=++epoch,chosen=Object.values(active)
+  cv.style.visibility='hidden'
+  q('.wearBody').classList.toggle('waiting',!chosen.length)
+  if(!chosen.length){
+   msg.textContent=current.x.kind?'点照片重新穿上':'选择类别，查看上身效果'
+   cv.hidden=true;return
+  }
+  cv.hidden=false;msg.textContent='正在试搭…'
+  try{
+   const [photos]=await Promise.all([roomReady(),...chosen.map(async p=>{
+    if(!p.map){p.pending??=garmentMap(p.x);try{p.map=await p.pending}finally{p.pending=null}}
+   })])
+   if(!dialog.open||token!==epoch)return
+   const mine={}
+   for(const p of chosen)mine[p.x.kind]={map:p.map,sub:p.x.sub}
+   const skirt=mine[3]||[8,9].includes(mine[2]?.sub)
+   paintRoom(cv,role,photos,[mine[4]?.sub===11?7:0,4,skirt?11:3,null],fittingSizes[role],night,mine)
+   cv.style.visibility='visible'
+   msg.textContent=(chosen.some(p=>!p.map.auto)?'背景较难分离，建议用纯色背景重拍。':'')+'已穿上第 '+chosen.map(p=>p.i+1).join('、')+' 件 · 镜像仅示意'
+  }catch{if(token===epoch){cv.hidden=true;msg.innerHTML='图片未能加载，请换清晰的正面照。<button>重试</button>';q('.wearMsg button').onclick=render}}
+ }
+ dialog.querySelectorAll('.wearModels button').forEach((b,i)=>b.onclick=()=>{role=i?'woman':'man';sync()})
+ dialog.querySelectorAll('.lights button').forEach((b,i)=>b.onclick=()=>{setLamp(i);render()})
+ cut.onchange=()=>{
+  const el=document.querySelectorAll('#main .pieceRow')[current.i]?.querySelector('.tailoring')
+  if(el){el.value=cut.value;tagPiece(current.i,'sub',cut.value)}
+  else current.x.sub=+cut.value
+  select(current);sync()
+ }
+ kind.onchange=()=>{
+  const k=+kind.value,p=current
+  if(k===p.x.kind)return
+  if(active[p.x.kind]===p)delete active[p.x.kind]
+  const row=document.querySelectorAll('#main .pieceRow')[p.i]
+  if(row){row.querySelector('select').value=k;tagPiece(p.i,'kind',k)}
+  else{p.x.kind=k;p.x.sub=0}
+  select(p);sync()
+ }
+ trim.oninput=zoom.oninput=()=>{if(current.map&&current.x.kind){current.map.trim=+trim.value;current.map.zoom=+zoom.value;select(current);render()}}
+ cm.onchange=()=>{cm.value=fittingSizes[role].cm=Math.min(210,Math.max(140,Math.round(+cm.value||fittingSizes[role].cm)));render()}
+ size.onchange=()=>{fittingSizes[role].size=sizing[+size.value];render()}
+ q('.wearDone').onclick=q('.wearClose').onclick=()=>dialog.close()
+ dialog.onclose=()=>{epoch++;dialog.remove()}
+ dialog.showModal();sync()
+}
+
 function roomReady(){
  if(!roomFiles)roomFiles=Promise.all(atelierImages.map(async key=>{
   const im=new Image();im.src='studio-'+key+'.webp';await im.decode();return im
@@ -2005,7 +2298,7 @@ function shadeLook(ctx){
  ctx.fillStyle=g;ctx.fillRect(0,0,768,1024)
  ctx.restore()
 }
-function paintRoom(canvas,role,photos,selection,measure,dinner=false){
+function paintRoom(canvas,role,photos,selection,measure,dinner=false,mine=null){
  const ctx=canvas.getContext('2d'),w=role==='woman',offset=w?768:0
  const [j,t,b,a]=selection
  const long=j===7,skirt=b===11
@@ -2055,6 +2348,7 @@ function paintRoom(canvas,role,photos,selection,measure,dinner=false){
  if(a===10)clip(w?'M1393 259Q1398 204 1467 244V263Z':'M615 248Q636 184 691 225L696 252Z',3)
  if(a===8&&skirt)clip(w?'M1391 700L1447 708L1474 714L1465 723L1390 720Z':'M600 698L640 704L694 714L695 722L600 717Z',2,'#29252b')
  if(a===8&&!skirt)clip(w?'M1387 694L1412 694L1418 703L1451 700L1474 716L1470 724L1418 722L1418 716L1386 718Z':'M597 697L629 694L643 705L678 702L711 709L712 721L644 726L642 713L598 715Z',0,'#252428')
+ if(mine)wearPixels(ctx,mine,w,true,front,back)
  end()
  ctx.restore()
  }
@@ -2095,6 +2389,7 @@ function paintRoom(canvas,role,photos,selection,measure,dinner=false){
  if(skirt&&a===8){
   clip(w?'M1059 978Q1090 984 1112 941L1107 982Q1084 1019 1060 989Z M1160 938Q1183 981 1223 977Q1225 1014 1183 992L1167 978Z':'M265 976Q297 987 325 940L322 971Q301 1009 266 991Z M404 940Q428 978 476 977Q480 1011 424 985L407 969Z',2,'#303038')
  }
+ if(mine)wearPixels(ctx,mine,w,false,front,back)
  end();ctx.restore()
  if(dinner)shadeLook(ctx)
 }
@@ -3263,6 +3558,8 @@ function tagPiece(i,key,val){
  d.querySelector('.notice').textContent='';const k=d.querySelector('.keep select');if(k)k.innerHTML=pickList(closetPhotos.map((x,j)=>(j+1)+' · '+tagName(x)),focusItem)
  const area=d.querySelector('.aiArea')
  if(area)area.innerHTML=deskAI(closetPhotos)
+ const launch=d.querySelector('.mineLaunch')
+ if(launch)launch.innerHTML=tryPhotoButton(closetPhotos)
 }
 function needed(){
  let a=closetPhotos.map(x=>x.kind)
@@ -3289,9 +3586,10 @@ function photoDesk(note=''){
  trackFirst(false)
  if(!a[focusItem])focusItem=0
  deskSheet('拍我的衣服',`<div class="photoDesk singleDesk ${a.length?'hasPics':'noPics'}"><section>${a.length?'':entry()}<div><h2>${a.length?'选好主角，搭一身。':'拍一件，看看怎么搭'}</h2>
- <p>用你自己的衣服搭。一张照片就能开始，最多十件，未保存的照片刷新后清空。</p>
+ <p>每张拍一件，正面平铺在纯色背景上。最多十件，未保存的照片刷新后清空。</p>
  <div class=photoActions>${a.length<10?`<label>${lensIcon} 拍照<input type=file accept="image/*" capture="environment" onchange="intake(this)" ${readingPhotos?'disabled':''}></label><label>从相册选<input type=file accept="image/*" multiple onchange="intake(this)" ${readingPhotos?'disabled':''}></label>`:''}${a.length?'<button onclick="resetPieces()">清空本页</button>':''}</div>
- <button class="samplePath" onclick="modelView=['pair','man','woman'][stylePref];wardrobe()"><span>${ico('hanger')} 模特试搭</span><span>用示例单品试搭　→</span></button>
+ <div class="mineLaunch">${readingPhotos?'':tryPhotoButton(a)}</div>
+ ${a.some(x=>!x.demo)?'':`<button class="samplePath" onclick="modelView=['pair','man','woman'][stylePref];wardrobe()"><span>${ico('hanger')} 没有照片？</span><span>用示例单品试搭　→</span></button>`}
  ${a.length?'':controls()}<div class=aiArea>${readingPhotos?'':deskAI(a)}</div>
  ${!a.length?'<button class=liveCode onclick="showCodes()">直播单品　/　逛橱窗 ↗</button>':''}</div></section><section>
  ${a.length?'<p class=sampleHelp role=status>点照片取色，也可手动选择款式和颜色。</p>':''}
@@ -3299,7 +3597,7 @@ function photoDesk(note=''){
  <p class=notice role=status>${note||''}</p>
  </section><section class=rightPane>${a.length&&!readingPhotos?wardrobeActions():''}${vaultPanel()}
  ${a.length>1?`<details class=multi ${a.length>1?'open':''}><summary>多件衣物 · AI 选搭与本机配色</summary><div class=occasion>多件选搭场合<select aria-label="穿着场合" onchange="closetMood=Number(this.value)">${pickList(moods,closetMood)}</select></div>${readingPhotos?'':deskChoice()}<button class=localOnly onclick="recommend()" ${readingPhotos?'disabled':''}>仅用本机配色试搭 ↗</button></details>`:''}
- <small>本机试搭只看类别、场合和颜色。AI 建议参考视频整理，不代表黑勇本人点评，尺码与面料请核对实物。</small></section></div>`)
+ <small>上身预览支持上衣、外套、长裤、半裙与连衣裙。短裤、短裙、鞋和配饰只参与搭配建议。AI 建议参考视频整理，不代表黑勇本人点评，尺码与面料请核对实物。</small></section></div>`)
  if(!a.length)renderRoom()
 }
 function rateOutfit(set,mood){
@@ -3914,7 +4212,7 @@ async function chooseOwn(b){
   const r=bookRows.find(x=>!x.ids&&x.key===key)
   if((!source&&!r)||!Array.isArray(ids)||ids.length<2||ids.some(i=>!Number.isInteger(i)||!closetPhotos[i])||!reason)throw Error()
   const cards=ids.map(i=>{const x=closetPhotos[i];return '<figure><img src="'+x.image+'" alt="单品 '+(i+1)+'"><figcaption>'+hues[x.color]+(x.sub?garmentTypes[x.sub]:kinds[x.kind])+'</figcaption></figure>'}).join('')
-  sheet('拍我的衣服　/　STYLED FOR YOU','<div class="photoDesk ownLook"><small>'+moods[closetMood]+'　/　'+(closetPhotos.some(x=>x.demo)?'含示例单品':'选自你的衣橱')+'</small><h2>今天，就穿这一身。</h2><div class=flatlay>'+cards+'</div><h3>AI 搭配建议</h3><p>'+esc(reason)+'</p><div class=evidence><small>视频依据 · AI 建议并非本人原话</small>'+videoEvidence(source||{key:r.key,title:r.title,time:r.time})+'</div>'+gapPanel()+'<button class=primary onclick="photoDesk()">换单品或场合</button><button class=textbtn onclick="resetPieces()">清空本页照片</button></div>')
+  sheet('拍我的衣服　/　STYLED FOR YOU','<div class="photoDesk ownLook"><small>'+moods[closetMood]+'　/　'+(closetPhotos.some(x=>x.demo)?'含示例单品':'选自你的衣橱')+'</small><h2>今天，就穿这一身。</h2><div class=flatlay>'+cards+'</div>'+tryPhotoButton(ids.map(i=>closetPhotos[i]))+'<h3>AI 搭配建议</h3><p>'+esc(reason)+'</p><div class=evidence><small>视频依据 · AI 建议并非本人原话</small>'+videoEvidence(source||{key:r.key,title:r.title,time:r.time})+'</div>'+gapPanel()+'<button class=primary onclick="photoDesk()">换单品或场合</button><button class=textbtn onclick="resetPieces()">清空本页照片</button></div>')
  }catch(e){state.textContent=failedAI(e,'style')}finally{b.disabled=false}
 }
 
@@ -4144,7 +4442,7 @@ function paintFit(){
  const cards=parts.map((p,i)=>'<figure><div class="swatchPic lit">'+(p.x?'<img src="'+p.x.image+'" alt="">':drawPiece(p.art))+'</div><figcaption><small>'+(p.x?p.x.demo?'示例':'我的':'建议')+(i?'':' · 已保留')+'</small>'+esc(p.name)+'</figcaption></figure>').join('')
  sheet('拍我的衣服　 /　今日造型',`<section class=fitBoard>
  <div><div class=fitTitle><h2>${dayParts[useCase]}怎么穿</h2>${lightPanel()}</div><div class="fitGrid qty${parts.length}">${cards}</div><small>晚间模拟暖光，实物颜色以现场为准。</small></div>
- <div>${controls()}<p class=why>${why}</p><div class=swaps>${parts.slice(1).map((p,i)=>'<button onclick="swapPart('+(i+1)+')">换'+kinds[p.kind]+' ↻</button>').join('')}<button onclick="relaxFit()">再休闲一点</button></div>
+ <div>${tryPhotoButton(parts.map(p=>p.x))}${controls()}<p class=why>${why}</p><div class=swaps>${parts.slice(1).map((p,i)=>'<button onclick="swapPart('+(i+1)+')">换'+kinds[p.kind]+' ↻</button>').join('')}<button onclick="relaxFit()">再休闲一点</button></div>
  <button class=goFit onclick="storeFit(this,true)">保存这套 · 仅限本机　♡</button>
  <button class=editMine onclick="photoDesk()">← 调整衣物</button>
  <div class=lesson><small>搭配灵感 · 原片讲的是「${r.title}」</small><p>${r.lesson}</p>${videoEvidence(r)}</div>
