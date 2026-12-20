@@ -2527,7 +2527,7 @@ function personal(){
  ${askForm().replace(/<button type="button" class="lens".*?<\/button>/,'').replace('问黑勇 · 穿搭或今晚 03','比如，明天见客户穿什么？').replace('>↗</button>','>提问</button>')}
  <div class="hyStarts"><button onclick="HY.prompt(0)">我有一件…</button><button onclick="HY.prompt(1)">我要去…</button></div>
  <button class="dressMe" onclick="fromLive()">直播间买的那件，怎么穿　→</button>
- <div class="starter"><button onclick="jump(1)">看黑勇讲穿搭 ↓</button></div>
+ <div class="salonTools"><button type="button" onclick="HYPlus.open('swap')">只换一件</button><button type="button" onclick="HYPlus.open('buy')">值得买吗？</button><button type="button" onclick="HYPlus.open('qa')">黑勇答衣间</button></div><div class="starter"><button onclick="jump(1)">看黑勇讲穿搭 ↓</button></div>
  <small>依据黑勇视频整理 · AI 辅助搭配 · 非官方演示</small>
  </div></div></section>`
 }
@@ -2562,7 +2562,7 @@ function missingPiece(b,camel){
 }
 function approvedNote(q){
  const norm=t=>t.toLowerCase().replace(/[？?。\s]/g,'')
- const a=approvedAnswers.find(x=>norm(x.question)===norm(q))
+ const a=(window.HYPlus?.answers||[]).concat(approvedAnswers).find(x=>norm(x.question)===norm(q))
  if(!a)return false
  sheet('黑勇亲答','<h2>'+esc(a.question)+'</h2><p>'+esc(a.answer)+'</p>'+(a.scope?'<p>适用条件与例外 · '+esc(a.scope)+'</p>':'')+'<small>本人确认 · '+esc(a.date.slice(0,10))+'</small>'+gapPanel()+askForm())
  return true
@@ -3588,7 +3588,7 @@ function photoDesk(note=''){
  deskSheet('拍我的衣服',`<div class="photoDesk singleDesk ${a.length?'hasPics':'noPics'}"><section>${a.length?'':entry()}<div><h2>${a.length?'选好主角，搭一身。':'拍一件，看看怎么搭'}</h2>
  <p>每张拍一件，正面平铺在纯色背景上。最多十件，未保存的照片刷新后清空。</p>
  <div class=photoActions>${a.length<10?`<label>${lensIcon} 拍照<input type=file accept="image/*" capture="environment" onchange="intake(this)" ${readingPhotos?'disabled':''}></label><label>从相册选<input type=file accept="image/*" multiple onchange="intake(this)" ${readingPhotos?'disabled':''}></label>`:''}${a.length?'<button onclick="resetPieces()">清空本页</button>':''}</div>
- <div class="mineLaunch">${readingPhotos?'':tryPhotoButton(a)}</div>
+ <div class="salonTools"><button type="button" onclick="HYPlus.open('swap')">只换一件</button><button type="button" onclick="HYPlus.open('buy')">这件值得买吗？</button></div><div class="mineLaunch">${readingPhotos?'':tryPhotoButton(a)}</div>
  ${a.some(x=>!x.demo)?'':`<button class="samplePath" onclick="modelView=['pair','man','woman'][stylePref];wardrobe()"><span>${ico('hanger')} 没有照片？</span><span>用示例单品试搭　→</span></button>`}
  ${a.length?'':controls()}<div class=aiArea>${readingPhotos?'':deskAI(a)}</div>
  ${!a.length?'<button class=liveCode onclick="showCodes()">直播单品　/　逛橱窗 ↗</button>':''}</div></section><section>
@@ -3891,7 +3891,7 @@ function findStyle(q){
  return best
 }
 function consult(q){
- q=q.trim();if(!q)return askStyle();if(approvedNote(q))return
+ if(window.HYPlus){const tool=({"只换一件":"swap","这件值得买吗":"buy","黑勇答衣间":"qa","风格记忆":"memory","一周穿搭":"week","帮我收行李":"trip"})[q.trim().replace(/[?？]$/,"")];if(typeof tool==="string")return HYPlus.open(tool)}q=q.trim();if(!q)return askStyle();if(approvedNote(q))return
  if(/大衣/.test(q)&&/之禾|max\s*mara|两件|二选一/i.test(q))return compareCoats()
  if(/香云纱/.test(q)&&/老气|显老/.test(q)&&/上衣|裙|套装/.test(q))return photoDesk('先拍这件香云纱，再选择场合试搭。')
  if(/香云纱/.test(q)&&/老气|显老/.test(q))return sheet('私人造型师','<h2>你想搭的是上衣、裙子，还是一整套？</h2><p>现有工艺讲解不足以判断穿着效果。拍下这一件，或补充款式和场合。</p><button class=bookLink onclick="photoDesk()">拍衣服问搭配 ↗</button>'+askForm())
@@ -4393,7 +4393,7 @@ function makeFit(){
  const parts=v[4].map(piecePart)
  const same=parts.find(p=>p.kind===a.kind)
  let score=(v[2]===['通勤','周末','约会'][useCase]?6:0)+(same?5:0)+(same?.shape===anchor.shape?6:0)+(same?.color===a.color?4:0)
- if(useCase===2&&[1,3,7,19].includes(j))score+=5
+ score+=window.HYPlus?.score?.(v[4])||0;if(useCase===2&&[1,3,7,19].includes(j))score+=5
  if(stylePref===2&&[3,7,13,15,19,23].includes(j))score+=4
  if(parts.some(p=>!accepts(p)&&p.kind!==anchor.kind))score-=30
  if((a.kind===3)!==parts.some(p=>p.kind===3))score-=16
@@ -4443,7 +4443,7 @@ function paintFit(){
  sheet('拍我的衣服　 /　今日造型',`<section class=fitBoard>
  <div><div class=fitTitle><h2>${dayParts[useCase]}怎么穿</h2>${lightPanel()}</div><div class="fitGrid qty${parts.length}">${cards}</div><small>晚间模拟暖光，实物颜色以现场为准。</small></div>
  <div>${tryPhotoButton(parts.map(p=>p.x))}${controls()}<p class=why>${why}</p><div class=swaps>${parts.slice(1).map((p,i)=>'<button onclick="swapPart('+(i+1)+')">换'+kinds[p.kind]+' ↻</button>').join('')}<button onclick="relaxFit()">再休闲一点</button></div>
- <button class=goFit onclick="storeFit(this,true)">保存这套 · 仅限本机　♡</button>
+ <div class="salonTools"><button type="button" onclick="HYPlus.open('feedback')">记录穿着感受</button><button type="button" onclick="HYPlus.open('week')">一周穿搭</button><button type="button" onclick="HYPlus.open('trip')">帮我收行李</button></div><button class=goFit onclick="storeFit(this,true)">保存这套 · 仅限本机　♡</button>
  <button class=editMine onclick="photoDesk()">← 调整衣物</button>
  <div class=lesson><small>搭配灵感 · 原片讲的是「${r.title}」</small><p>${r.lesson}</p>${videoEvidence(r)}</div>
  <div class=checkFit><small>AI 会将单品名称、场合、偏好和相关视频要点发给 DeepSeek，不发照片。</small><button onclick="checkFit(this)">查黑勇视频库，点评这套 ↗</button><div role=status></div></div>
@@ -4481,4 +4481,4 @@ function trackFirst(saved){
  }catch{}
 }
 
-if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><link rel="stylesheet" href="wear.css"><script src="wear.js" defer></script><script src="wow.js?v=20261220a" defer></script><script src="season.js?v=20261220a" defer></script><link rel="stylesheet" href="trio.css"><script src="trio.js" defer></script><script src="closet.js?v=22" defer></script><script src="clips.js?v=21" defer></script><script src="weekly.js?v=22" defer></script><script src="about.js?v=3" defer></script><script src="fabric.js?v=21" defer></script><script src="search.js?v=2" defer></script><script src="weather.js?v=21" defer></script><script src="poster.js?v=22" defer></script><script src="me.js?v=1" defer></script><script src="min.js?v=20261220salon" defer></script><script src="school.js?v=20261220a" defer></script><script src="nav.js?v=20261220a" defer></script><link rel="stylesheet" href="editorial.css"><script src="editorial.js" defer></script><link rel="stylesheet" href="atelier.css"><script src="atelier.js" defer></script></html>
+if(new URLSearchParams(location.search).get('play')==='1'){document.title='黑勇穿搭挑战 · 今天，你能答对几题？';magazine()}else home()</script><link rel="stylesheet" href="wear.css"><script src="wear.js" defer></script><script src="wow.js?v=20261220a" defer></script><script src="season.js?v=20261220a" defer></script><link rel="stylesheet" href="trio.css"><script src="trio.js" defer></script><script src="closet.js?v=22" defer></script><script src="clips.js?v=21" defer></script><script src="weekly.js?v=22" defer></script><script src="about.js?v=3" defer></script><script src="fabric.js?v=21" defer></script><script src="search.js?v=2" defer></script><script src="weather.js?v=21" defer></script><script src="poster.js?v=22" defer></script><script src="me.js?v=1" defer></script><script src="min.js?v=20261220salon" defer></script><script src="school.js?v=20261220a" defer></script><script src="nav.js?v=20261220a" defer></script><link rel="stylesheet" href="editorial.css"><script src="editorial.js" defer></script><link rel="stylesheet" href="atelier.css"><script src="atelier.js" defer></script><link rel="stylesheet" href="companion.css?v=20261221a"><script defer src="companion.js?v=20261221a"></script></html>
