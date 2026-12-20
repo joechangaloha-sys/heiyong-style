@@ -10,6 +10,7 @@ const ROUTES=[
  ['fitting','wardrobe','试衣间'],
  ['myclothes','photoDesk','拍我的衣服'],
  ['me','ranks','我的穿搭笔记'],
+ ['look','heiyongLook','黑勇心选','id'],
  ['picks','heiyongPicks','黑勇心选'],
  ['fabric','heiyongFabric','面料课','n'],
  ['weekly','heiyongWeekly','每周一件','k'],
@@ -20,7 +21,7 @@ const ROUTES=[
 ]
 const SITE='HEI YONG STYLE · 黑勇私人造型师'
 const BASE=document.title||SITE
-const KEEP=['p','k','n','q','c']
+const KEEP=['p','k','n','q','c','id']
 let depth=0,restoring=false
 const orig={}
 function href(route,arg,val){
@@ -50,6 +51,7 @@ function canonicalFor(route,a){
  const m=document.getElementById('main'),q=new URLSearchParams()
  if(route==='home')return ORIGIN
  q.set('p',route)
+ if(route==='look'&&a)q.set('id',a)
  if(route==='fabric'){const k=m&&m.querySelector('#fbPage')?.dataset.k,keys=window.heiyongFabricKeys?.()||[];const n=keys.indexOf(k);q.set('n',n<0?(+a||0):n)}
  else if(route==='weekly'){const k=m&&m.querySelector('#wkPage')?.dataset.k;q.set('k',k??(+a||0))}
  else if(route==='weather'&&a&&typeof a==='string')q.set('c',a)
@@ -63,8 +65,9 @@ function meta(route,t,a){
  if(!route||route==='home'){title=HOME.title;desc=HOME.desc}
  else{
   title=(route==='fabric'||route==='weekly')&&h1?`${h1} · ${t}`:(route==='topic'&&a?`「${String(a).slice(0,16)}」· ${t}`:t)
+  if(route==='look')title=(document.querySelector('.trSolo h3')?.textContent||'穿搭精选')+' · 黑勇心选'
   title+=' · HEI YONG STYLE'
-  desc=((route==='fabric'||route==='weekly')&&lead?lead+' ':'')+(DESC[route]||'')+' '+TAIL
+  desc=((route==='fabric'||route==='weekly')&&lead?lead+' ':'')+(route==='look'?document.querySelector('.trSolo .pkBody p')?.textContent:DESC[route]||'')+' '+TAIL
  }
  desc=desc.slice(0,160)
  const url=canonicalFor(route||'home',a)
@@ -91,7 +94,7 @@ function wrap([route,fn,t,arg]){
    if(depth===0&&!restoring){
     try{
      const to=href(route,arg,a[0]),now=location.pathname+location.search+location.hash
-     const st={hyP:route,fn,a:a.slice(0,2).map(x=>typeof x==='object'?null:x)}
+     const st={hyP:route,fn,a:a.slice(0,3).map(x=>typeof x==='object'?null:x)}
      const same=to===now||(route==='topic'&&history.state&&history.state.hyP==='topic')
      history[same?'replaceState':'pushState'](st,'',to)
     }catch(e){}

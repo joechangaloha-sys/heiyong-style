@@ -144,7 +144,7 @@ window.heiyongPosterSearch=()=>{
 /* ---------------- links that open a page (from a poster QR) ---------------- */
 function route(){
  const u=new URLSearchParams(location.search),p=u.get('p');if(!p)return
- const go={season:()=>window.seasonTest?.(),weekly:()=>window.heiyongWeekly?.(+u.get('k')||0),weather:()=>{const c=u.get('c');c?window.heiyongWeatherCity?.(c):window.heiyongWeather?.()},topic:()=>window.heiyongSearch?.(u.get('q')||''),fabric:()=>window.heiyongFabric?.(+u.get('n')||0),about:()=>window.heiyongAbout?.(),picks:()=>window.heiyongPicks?.()}[p]
+ const go={season:()=>window.seasonTest?.(),weekly:()=>window.heiyongWeekly?.(+u.get('k')||0),weather:()=>{const c=u.get('c');c?window.heiyongWeatherCity?.(c):window.heiyongWeather?.()},topic:()=>window.heiyongSearch?.(u.get('q')||''),fabric:()=>window.heiyongFabric?.(+u.get('n')||0),about:()=>window.heiyongAbout?.(),look:()=>window.heiyongLook?.(u.get('id')),picks:()=>window.heiyongPicks?.()}[p]
  if(go)setTimeout(()=>{try{go()}catch(e){console.warn(e)}},60)
 }
 

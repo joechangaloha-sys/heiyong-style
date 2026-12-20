@@ -28,7 +28,7 @@ const saved=()=>{try{return JSON.parse(localStorage.getItem('hy-picks-v1'))||[]}
 function look(l,t){
  const on=saved().includes(l.key)
  return `<article class="pkLook wkLook"><button class="pkArt" style="--pk:#${flatColors[l.pieces[0][2]]}" onclick="beginRemix(${l.j})" aria-label="试换单品：${esc(l.title)}">${l.pieces.map(p=>'<span class="'+(t.shapes.includes(p[1])?'wkStar':'')+'">'+drawPiece(p)+'</span>').join('')}${wearPhoto(l.key)}<em>试换单品 ↻</em></button>
- <div class="pkBody"><small>${l.occ}　·　抖音 ${l.time}</small><h3>${esc(l.title)}</h3>
+ <div class="pkBody"><small>${l.occ}　·　抖音 ${l.time}</small>${HYTrio.button(l.key)}<h3>${esc(l.title)}</h3>
  <ul>${l.pieces.map(p=>'<li'+(t.shapes.includes(p[1])?' class="wkHit"':'')+'><i style="background:#'+flatColors[p[2]]+'"></i>'+esc(p[0])+'</li>').join('')}</ul>
  <p>${esc(l.detail||l.lesson)}</p>
  <div class="pkActs"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">看抖音原片 ↗</a><button class="pkSave" aria-pressed="${on}" onclick="heiyongPick('${l.key}',this)">${on?'♥︎ 已收藏':'♡ 收藏这身'}</button></div></div></article>`

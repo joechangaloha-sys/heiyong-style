@@ -16,7 +16,7 @@ function card(l){
  const on=saved().includes(l.key)
  return `<article class="pkLook" data-key="${l.key}">
  <button class="pkArt" style="--pk:${tint(l.pieces)}" onclick="beginRemix(${l.j})" aria-label="试换单品：${esc(l.title)}">${l.pieces.map(p=>'<span>'+drawPiece(p)+'</span>').join('')}${wearPhoto(l.key)}<em>试换单品 ↻</em></button>
- <div class="pkBody"><small>${l.occ}　·　抖音 ${l.time}</small><h3>${esc(l.title)}</h3>
+ <div class="pkBody"><small>${l.occ}　·　抖音 ${l.time}</small>${HYTrio.button(l.key)}<h3>${esc(l.title)}</h3>
  <ul>${l.pieces.map(p=>'<li><i style="background:#'+flatColors[p[2]]+'"></i>'+esc(p[0])+'</li>').join('')}</ul>
  <p>${esc(l.lesson)}</p>
  <div class="pkActs"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">看抖音原片 ↗</a><button class="pkSave" aria-pressed="${on}" onclick="heiyongPick('${l.key}',this)">${on?'♥︎ 已收藏':'♡ 收藏这身'}</button></div></div></article>`
@@ -24,7 +24,7 @@ function card(l){
 function wornTab(){
  let list=looks().filter(l=>(occ==='全部'||l.occ===occ)&&(!shape||l.pieces.some(p=>p[1]===shape)))
  return `<div class="pkChips" role="group" aria-label="场合">${OCC.map(o=>`<button aria-pressed="${o===occ}" onclick="heiyongPicks(0,'${o}','${shape}')">${o}</button>`).join('')}${shape?`<button class="pkClear" onclick="heiyongPicks(0,'${occ}','')">${NAMES[shape]} ✕</button>`:''}</div>
- <p class="pkCount">${list.length} 身搭配${shape?' · 含'+NAMES[shape]:''}</p><div class="pkGrid">${list.map(card).join('')}</div>`
+ ${occ==="全部"&&!shape?HYTrio.feature():""}<p class="pkCount">${list.length} 身搭配${shape?' · 含'+NAMES[shape]:''}</p><div class="pkGrid">${list.map(card).join('')}</div>`
 }
 function popularTab(){
  const by={}
@@ -52,6 +52,15 @@ window.heiyongPicks=function(t=0,o='全部',s=''){
  <nav class="pkTabs" role="tablist" aria-label="黑勇心选">${tabs.map(([name,c],i)=>`<button role="tab" aria-selected="${i===tab}" onclick="heiyongPicks(${i})">${name}${c!==''?'<sup>'+c+'</sup>':''}</button>`).join('')}</nav></div>
  <section class="pkPanel" role="tabpanel">${[wornTab,popularTab,shopTab,mineTab][tab]()}</section>
  <small class="pkFine"><span class="pkPhoneHelp">打不开抖音原片？长按「看抖音原片」复制链接，到抖音 App 里打开。</span>单品名称依据黑勇视频整理，示意图非实物 · 仅「橱窗在售」为抖音店铺商品 · 非官方演示</small></div>`,4)
+ document.querySelector(".trLinks .sourceHelp")?.remove()
+ window.scrollTo(0,0)
+}
+window.heiyongLook=function(id){
+ const l=looks().find(x=>x.key===id)
+ if(!l){window.heiyongPicks();return}
+ tab=0
+ show(`<div class="pkPage"><section class="trSolo"><h1>黑勇心选</h1>${card(l)}<button onclick="heiyongPicks()">看全部搭配 ↗</button></section></div>`,4)
+ document.querySelector(".trLinks .sourceHelp")?.remove()
  window.scrollTo(0,0)
 }
 window.heiyongPick=(key,b)=>{
