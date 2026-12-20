@@ -14,8 +14,7 @@ const INDEX=[
  ['造型','STYLE',[
   ['问黑勇','说一个场合，配今天的一身',['home'],'coach-240ec35d.webp'],
   ['今天穿什么','按你所在城市的天气',['heiyongWeather'],'look-0.webp'],
-  ['试衣间','用本站的单品搭一身',['wardrobe'],'studio-0fe09e9e.webp'],
-  ['拍我的衣服','用你自己的衣服搭',['photoDesk'],'img-f69e1b3d9f2e.webp'],
+  ['拍我的衣服','拍照搭配，或用示例单品试搭',['photoDesk'],'img-f69e1b3d9f2e.webp'],
   ['四季色彩','一张自拍，找出最衬你的颜色',['seasonTest'],'f5a72ce699daa8bc.jpg'],
   ['每日挑战','黑勇出题，你来接招',['magazine'],'815cad38663dbc99.jpg']]],
  ['阅读','READ',[
@@ -69,7 +68,7 @@ function fit(){
  const f=$('footer.siteEnd')
  if(f&&!$('.mnFoot',f))f.insertAdjacentHTML('beforeend','<div class="mnFoot"><span>HEI YONG　·　非官方演示</span><span><button onclick="heiyongAbout()">关于</button><button onclick="showChannels()">关注 ↗</button><button onclick="heiyongIndex()">目录</button></span></div>')
  const c=$('#main .consult')
- if(c&&!$('.mnMore',c)){const fine=[...c.children].find(x=>x.tagName==='SMALL')||null;const a=document.createElement('button');a.className='mnMore';a.innerHTML='全部 14 项 · 打开目录 <i>→</i>';a.onclick=()=>heiyongIndex();fine?c.insertBefore(a,fine):c.append(a)}
+ if(c&&!$('.mnMore',c)){const fine=[...c.children].find(x=>x.tagName==='SMALL')||null;const a=document.createElement('button');a.className='mnMore';a.innerHTML='全部 '+FLAT.length+' 项 · 打开目录 <i>→</i>';a.onclick=()=>heiyongIndex();fine?c.insertBefore(a,fine):c.append(a)}
 }
 /* add to home screen: a one-time hint from the second visit (not inside WeChat or once installed) */
 let deferred=null

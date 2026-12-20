@@ -7,7 +7,7 @@ const ROUTES=[
  // route, function, title, url parameter for the first argument
  ['home','home',''],
  ['challenge','magazine','每日挑战'],
- ['fitting','wardrobe','试衣间'],
+ ['fitting','wardrobe','示例试搭'],
  ['myclothes','photoDesk','拍我的衣服'],
  ['me','ranks','我的穿搭笔记'],
  ['look','heiyongLook','黑勇心选','id'],
@@ -34,7 +34,7 @@ const ORIGIN='https://heiyongstyle.com/'
 const TAIL='依据黑勇已发布的视频整理 · 非官方演示'
 const DESC={
  challenge:'黑勇出题，你来接招：每天六道穿搭题，从面料到配色，练出眼力。',
- fitting:'试衣间：用本站的单品按场合搭一身，看黑勇式的搭配点评。',
+ fitting:'示例试搭：用本站的单品按场合搭一身，看黑勇式的搭配点评。',
  myclothes:'拍我的衣服：拍一件自己的衣服，按场合看它怎么搭。',
  me:'我的穿搭笔记：收藏的整身和单品、面料课进度、我的四季色彩。',
  picks:'黑勇心选：黑勇穿过或讲过的搭配，每一身都附抖音原片和讲解时间。',

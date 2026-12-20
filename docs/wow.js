@@ -200,7 +200,7 @@ function lookPieces(){try{return kit.filter(Number.isInteger)}catch{return[]}}
 window.wowStudioCard=()=>{
  try{
   const b=briefs[bi],p=lookPieces(),canvas=$('#main .roomCanvas')
-  presentCard({source:canvas||'look-0.webp',kicker:'试衣间 · '+b[0],title:'我的'+b[0]+'造型',sub:p.map(i=>items[i][0]).join(' · '),colors:p.map(i=>items[i][2]),chips:[b[0],'4 / 4 完成']})
+  presentCard({source:canvas||'look-0.webp',kicker:'示例试搭 · '+b[0],title:'我的'+b[0]+'造型',sub:p.map(i=>items[i][0]).join(' · '),colors:p.map(i=>items[i][2]),chips:[b[0],'4 / 4 完成']})
  }catch(e){console.warn(e)}
 }
 
@@ -214,7 +214,7 @@ if(basePut)window.put=function(p){
   const m=$('#main .mirrorSet');if(m&&!RM){m.classList.remove('wowSwap');void m.offsetWidth;m.classList.add('wowSwap')}
   if(before<4&&complete()){
    const looks=store.get('looks',[]);looks.push({b:bi,k:lookPieces(),d:day});store.set('looks',looks.slice(-30))
-   setTimeout(()=>{confetti();const t=toast('<b>整身完成</b><button type="button">生成造型卡</button>',4200);t.querySelector('button').onclick=()=>{t.remove();wowStudioCard()}},350)
+   setTimeout(()=>{if($('#main .studioEdit')&&complete())confetti()},350)
   }
  })()
  return r
@@ -245,7 +245,7 @@ function profileHTML(){
  const top=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0])
  const vibe=Object.entries(moods).sort((a,b)=>b[1]-a[1])[0]?.[0]
  const answers=u.log.length,s=streak()
- if(!top.length)return `<section class="wowProfile"><div class=eyebrow>STYLE PROFILE</div><h2>我的风格档案</h2><p class="wowLead">收藏几件单品，或在试衣间搭完一整身，就能看到你的主色和风格。</p><button class=outline onclick="wardrobe()">去试衣间搭一身</button></section>`
+ if(!top.length)return `<section class="wowProfile"><div class=eyebrow>STYLE PROFILE</div><h2>我的风格档案</h2><p class="wowLead">收藏几件单品，或用示例单品搭完一整身，就能看到你的主色和风格。</p><button class=outline onclick="wardrobe()">去示例试搭搭一身</button></section>`
  return `<section class="wowProfile"><div class=eyebrow>STYLE PROFILE</div><h2>我的风格档案</h2><div class="wowSwatches">${top.map(f=>'<i title="'+f+'" style="background:'+swatch[f]+'"></i>').join('')}</div><p class="wowLead">你的主色：${top.slice(0,2).join(' · ')}${vibe?'<br>风格：'+vibe:''}</p><ul><li>心选 ${u.saved.length} 件</li><li>完成造型 ${looks.length} 套</li><li>答题 ${answers} 次</li>${s>1?'<li>连续 '+s+' 天</li>':''}</ul><button class="wowCardBtn" onclick="wowProfileCard()">生成我的风格卡</button><small>根据本机的心选、造型和答题估算 · 仅保存在这台设备</small></section>`
 }
 window.wowProfileCard=()=>{

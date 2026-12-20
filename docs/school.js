@@ -6,7 +6,7 @@
 if(!document.documentElement.classList.contains('mn'))return
 const $=(q,r=document)=>r.querySelector(q)
 const COURSES=[
- ['场合','OCCASION','去哪里，就穿成那里的样子。','今天穿什么 · 试衣间','heiyongWeather','school-occasion.webp'],
+ ['场合','OCCASION','去哪里，就穿成那里的样子。','今天穿什么 · 示例试搭','heiyongWeather','school-occasion.webp'],
  ['面料','FABRIC','先摸，再看，再买。','面料课 · 8 节','heiyongFabric','school-fabric.webp'],
  ['颜色','COLOUR','找到最衬你的那几种颜色。','四季色彩 · 自拍测一测','seasonTest','school-colour.webp'],
  ['单品','THE PIECE','一周，讲透一件。','每周一件','heiyongWeekly','school-piece.webp'],
